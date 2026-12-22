@@ -1,5 +1,5 @@
 # incident-view: Review
-Status: **Proposed; open questions answered (D-031); Gate B not requested.** External checklists do not exist here (DEC-001); this is my own design-level reading, not a formal checklist run. Findings are Proposed until you agree. Critical findings block Gate B.
+Status: **Proposed; open questions answered (D-031); Gate B requested, awaiting your approval.** External checklists do not exist here (DEC-001); this is my own design-level reading, not a formal checklist run. Findings are Proposed until you agree. Critical findings block Gate B.
 
 ## Reviews done
 | Review | Result |
@@ -50,3 +50,12 @@ Data inventory: nothing new is stored. The pages show incident text, names of th
 
 ## Result
 No Critical or High finding. The four Medium findings IV-F01 to IV-F04 are closed by your answers (D-031); the Medium security and UX findings are designed in. No question is open; Gate B can be requested.
+## Gate B request (2026-12-22)
+State for your decision:
+- **Documents:** all seven are present (`plan`, `requirements`, `spec`, `design`, `tests`, `tasks`, `review`), written to the approved baseline (REQ-005, REQ-008, BR-006, EC-004, EC-006) and your answers D-031. Nine requirements, 23 test scenarios (IV-T01 to T23), 8 tasks (IV-K1 to K8).
+- **Questions:** none open. OQ-27 to OQ-30 are answered (D-031).
+- **Findings:** no Critical or High. IV-F01 to IV-F04 (Medium) are closed by D-031. The Medium security and UX findings IV-S02, IV-S03, IV-U01 and IV-U02 are designed in. Approving Gate B approves these as designed in and accepts the Low findings as proposed: IV-F05 to IV-F10, IV-S01, IV-S04 to IV-S06, IV-U03 to IV-U07.
+- **Dependencies:** MOD-01, MOD-02, MOD-03 and MOD-06 are built and accepted; no new function is needed in any of them.
+- **Change to a complete module (task IV-K5, D-031):** MOD-01's detail page and change forms move to `/incidents/{id}/manage`, its list page is replaced by this module's, its redirects point at the overview, and its temporary "Actions" link (AC-F05) is dropped. About 13 existing test lines request `/incidents/{id}` or the list page and about 30 tests in `tests/incidents/` touch MOD-01's pages, so they move to the new address in the same task; nothing else about MOD-01's behaviour changes. Approving Gate B approves this change.
+- **Limits you would be accepting:** this is my own design-level review, not a formal checklist run (DEC-001); no real browser or screen-reader check will be possible from here, only structure and text; the page is a snapshot with no auto-refresh (IV-F06); the list reads incidents one by one (IV-F07, measured in IV-T22); the review and its "not done" marker come with MOD-05 (IV-F09).
+Status: **awaiting your approval.**

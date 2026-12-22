@@ -1,5 +1,5 @@
 # incident-view: Tasks
-Status: Proposed. Gate B is not requested. Order follows dependencies; MOD-01, MOD-02, MOD-03 and MOD-06 are complete, so nothing waits on another module.
+Status: Proposed. Gate B requested 2026-12-22, awaiting approval. Order follows dependencies; MOD-01, MOD-02, MOD-03 and MOD-06 are complete, so nothing waits on another module.
 
 | ID | Task | Depends on | Tests | State |
 |---|---|---|---|---|

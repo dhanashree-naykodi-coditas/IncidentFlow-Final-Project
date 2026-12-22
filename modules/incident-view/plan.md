@@ -1,5 +1,5 @@
 # incident-view: Plan
-Module: MOD-04 (approved G3). Status: **Proposed** (drafted 2026-12-22; open questions answered, D-031; Gate B not requested). Structure follows CLAUDE.md; FDE workspace templates do not exist (DEC-001).
+Module: MOD-04 (approved G3). Status: **Proposed** (drafted 2026-12-22; open questions answered, D-031; Gate B requested, awaiting approval). Structure follows CLAUDE.md; FDE workspace templates do not exist (DEC-001).
 
 ## Purpose
 The one place where anyone in the organisation sees an incident's status, who is doing what, when it was last updated and what has happened (REQ-005, REQ-008, D-008, PP-01). It reads what MOD-01, MOD-02 and MOD-03 own and combines it; it writes nothing and owns no table (`DEPENDENCIES.md`).
@@ -21,7 +21,7 @@ Writing anything (each module keeps its own forms), the review and its "not done
 | Tests | `tests.md` | Drafted |
 | Tasks | `tasks.md` | Drafted |
 | Review | `review.md` | Design-level self-review, security/privacy and UX done (own review, DEC-001) |
-| Gate B | `review.md` | Not requested yet; no open question |
+| Gate B | `review.md` | Requested 2026-12-22; awaiting your approval |
 
 ## Risks
 - The front door choice (D-031) changes the complete MOD-01: route move, redirects, tests (task IV-K5).
