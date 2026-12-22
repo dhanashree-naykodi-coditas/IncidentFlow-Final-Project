@@ -16,13 +16,13 @@ Owner of: how MOD-04 is built. Status: Proposed. Stack DEC-016, store DEC-010, a
 - **One read transaction.** The service opens an explicit read transaction, reads everything, and ends it. In SQLite's default mode this makes all the reads agree and holds the read lock for milliseconds. Not WAL (not chosen in DEC-010).
 - **Existing read functions only.** No new function is needed in MOD-01, MOD-02 or MOD-03. The board calls `last_updated` and `open_for_incident` once per incident (many small queries): fine at evaluation scale (D-012, A-09); noted as IV-F07.
 - **Clock injected** (`now`), as in the other services, so elapsed words can be tested exactly.
-- **Front door (OQ-27, recommended C).** MOD-04 owns `GET /incidents/{id}` and `GET /incidents`. MOD-01's change forms move unchanged to `GET /incidents/{id}/manage`; MOD-01's change routes keep their addresses and, after a change, redirect to the overview with the result message (the page already shows the fixed result messages). If you choose option A instead, the overview lives at `/incidents/{id}/overview`, the list stays MOD-01's, and nothing in MOD-01 changes except a link.
+- **Front door (D-031, option C).** MOD-04 owns `GET /incidents/{id}` and `GET /incidents`. MOD-01's change forms move unchanged to `GET /incidents/{id}/manage`; MOD-01's change routes keep their addresses and, after a change, redirect to the overview with the result message (the page already shows the fixed result messages).
 - **No script, no inline style.** Plain HTML and the existing stylesheet (XC-14).
 
 ## Interfaces
 - Provides: the two pages; `overview` and `board` (read only).
 - Requires: MOD-01 repository `get`, `list_all`; MOD-02 `list_for_incident`, `open_for_incident`, `domain.is_overdue`; MOD-03 `list_entries`, `last_updated`, `describe`; MOD-06 `get_service` (who is looking). It never calls a write function.
-- Changes to complete modules (only if OQ-27 = C, task IV-K5): MOD-01's detail route and template move to `/incidents/{id}/manage`, its list page is replaced by this module's, the redirects after changes point to the overview, and its tests move to the new address. Also removes the temporary "Actions" link on the incident page (AC-F05), which the overview replaces.
+- Changes to complete modules (D-031, task IV-K5): MOD-01's detail route and template move to `/incidents/{id}/manage`, its list page is replaced by this module's, the redirects after changes point to the overview, and its tests move to the new address. Also removes the temporary "Actions" link on the incident page (AC-F05), which the overview replaces.
 
 ## Review findings incorporated (proposals until Gate B is approved)
 | Finding | Design response |

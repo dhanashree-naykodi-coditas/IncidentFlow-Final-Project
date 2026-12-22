@@ -1,5 +1,5 @@
 # incident-view: Tests
-Owner of: scenarios and (later) results. Status: Proposed. No tests are run before implementation. Scenarios marked (OQ-n) follow the recommended answer.
+Owner of: scenarios and (later) results. Status: Proposed. No tests are run before implementation. Scenarios marked (OQ-n) follow your answers D-031.
 
 | ID | Scenario | Expected | Covers |
 |---|---|---|---|
@@ -25,4 +25,4 @@ Owner of: scenarios and (later) results. Status: Proposed. No tests are run befo
 | IV-T20 | Structure: one h1, h2 per section in order, captions, header scopes, status and "Overdue" as words | Present | IV-U01 |
 | IV-T21 | Six readers load the overview and list while six responders post updates and change actions on a real server | No server errors; every page complete; no page shows a half-applied change | R01, R02 |
 | IV-T22 | 200 incidents with 10 actions each: load the list | Loads within 5 seconds (generous bound; measured time is recorded) | IV-F07 |
-| IV-T23 | Change forms at the new address (OQ-27 = C): each MOD-01 change works from `/incidents/{id}/manage` and lands on the overview with its result message; a reader sees the sign-in note | As before the move | R07, IV-F01 |
+| IV-T23 | Change forms at the new address (D-031): each MOD-01 change works from `/incidents/{id}/manage` and lands on the overview with its result message; a reader sees the sign-in note | As before the move | R07, IV-F01 |

@@ -1,5 +1,5 @@
 # incident-view: Review
-Status: **Proposed; Gate B not requested.** External checklists do not exist here (DEC-001); this is my own design-level reading, not a formal checklist run. Findings are Proposed until you agree. Critical findings block Gate B.
+Status: **Proposed; open questions answered (D-031); Gate B not requested.** External checklists do not exist here (DEC-001); this is my own design-level reading, not a formal checklist run. Findings are Proposed until you agree. Critical findings block Gate B.
 
 ## Reviews done
 | Review | Result |
@@ -12,10 +12,10 @@ Status: **Proposed; Gate B not requested.** External checklists do not exist her
 ## Findings
 | ID | Finding | Severity | Proposed fix | Status |
 |---|---|---|---|---|
-| IV-F01 | Two pages already show an incident: MOD-01's list and detail pages (the detail page carries the change forms). A combined read-only view either replaces them as the front door or sits beside them as a third page. Replacing means changing the complete MOD-01 | Medium | OQ-27: recommend option C (this module owns `/incidents/{id}` and `/incidents`; MOD-01's forms move to `/incidents/{id}/manage`). Option A: a new page `/incidents/{id}/overview`, nothing in MOD-01 changes but a link | Open (OQ-27) |
-| IV-F02 | REQ-008 says "current owner(s)". An incident has one lead (MOD-01) and actions have owners (MOD-02); the baseline does not say which is meant. PP-01 (people cannot see who is doing what) suggests both | Medium | OQ-28: show the lead and the owners of open actions with counts, and flag actions nobody owns | Open (OQ-28) |
-| IV-F03 | The timeline order was deferred to this module (TL-U05). An incident that runs for hours has a long timeline | Medium | OQ-29: newest first, latest 20 on the overview, link to the full timeline (which stays oldest first) | Open (OQ-29) |
-| IV-F04 | The approved architecture says times are "shown in viewer's local time"; every page built so far shows UTC, labelled, and you accepted that for MOD-03 (TL-N03). The combined view is where times matter most | Medium | OQ-30: keep UTC, labelled, and add elapsed words; record the difference from ARCHITECTURE | Open (OQ-30) |
+| IV-F01 | Two pages already show an incident: MOD-01's list and detail pages (the detail page carries the change forms). A combined read-only view either replaces them as the front door or sits beside them as a third page. Replacing means changing the complete MOD-01 | Medium | OQ-27: recommend option C (this module owns `/incidents/{id}` and `/incidents`; MOD-01's forms move to `/incidents/{id}/manage`). Option A: a new page `/incidents/{id}/overview`, nothing in MOD-01 changes but a link | Closed: recommended answer accepted by you (D-031) |
+| IV-F02 | REQ-008 says "current owner(s)". An incident has one lead (MOD-01) and actions have owners (MOD-02); the baseline does not say which is meant. PP-01 (people cannot see who is doing what) suggests both | Medium | OQ-28: show the lead and the owners of open actions with counts, and flag actions nobody owns | Closed: recommended answer accepted by you (D-031) |
+| IV-F03 | The timeline order was deferred to this module (TL-U05). An incident that runs for hours has a long timeline | Medium | OQ-29: newest first, latest 20 on the overview, link to the full timeline (which stays oldest first) | Closed: recommended answer accepted by you (D-031) |
+| IV-F04 | The approved architecture says times are "shown in viewer's local time"; every page built so far shows UTC, labelled, and you accepted that for MOD-03 (TL-N03). The combined view is where times matter most | Medium | OQ-30: keep UTC, labelled, and add elapsed words; record the difference from ARCHITECTURE | Closed: recommended answer accepted by you (D-031) |
 | IV-F05 | "Last status update" moves only on status updates (D-021). An incident with many field or action changes but no status update shows an old time | Low | Accept; one indicator only (D-014), the timeline shows everything else | Proposed |
 | IV-F06 | The page is a snapshot. A page left open during an incident goes stale | Low | "Shown as of" line and a reload instruction; no auto-refresh in the baseline (it also affects screen readers) | Proposed |
 | IV-F07 | The list reads each incident's last update and actions one by one (many small queries) | Low | Accept at evaluation scale (D-012, A-09); test IV-T22 measures it | Proposed |
@@ -49,4 +49,4 @@ Data inventory: nothing new is stored. The pages show incident text, names of th
 | IV-U07 | Laptop width only (D-026) | Low | No narrow-screen layout | Proposed |
 
 ## Result
-No Critical or High finding. Four Medium findings (IV-F01 to IV-F04) wait on your answers to OQ-27 to OQ-30; the Medium security and UX findings are designed in. Gate B is not requested until those are answered.
+No Critical or High finding. The four Medium findings IV-F01 to IV-F04 are closed by your answers (D-031); the Medium security and UX findings are designed in. No question is open; Gate B can be requested.

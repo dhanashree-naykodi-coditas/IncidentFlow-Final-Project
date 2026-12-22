@@ -1,5 +1,5 @@
 # incident-view: Plan
-Module: MOD-04 (approved G3). Status: **Proposed** (drafted 2026-12-22; Gate B not requested). Structure follows CLAUDE.md; FDE workspace templates do not exist (DEC-001).
+Module: MOD-04 (approved G3). Status: **Proposed** (drafted 2026-12-22; open questions answered, D-031; Gate B not requested). Structure follows CLAUDE.md; FDE workspace templates do not exist (DEC-001).
 
 ## Purpose
 The one place where anyone in the organisation sees an incident's status, who is doing what, when it was last updated and what has happened (REQ-005, REQ-008, D-008, PP-01). It reads what MOD-01, MOD-02 and MOD-03 own and combines it; it writes nothing and owns no table (`DEPENDENCIES.md`).
@@ -16,14 +16,14 @@ Writing anything (each module keeps its own forms), the review and its "not done
 | Step | File | Status |
 |---|---|---|
 | Requirements | `requirements.md` | Drafted |
-| Specification | `spec.md` | Drafted; points that depend on OQ-27..OQ-30 are marked |
+| Specification | `spec.md` | Drafted; OQ-27..OQ-30 answered (D-031) |
 | Design | `design.md` | Drafted |
 | Tests | `tests.md` | Drafted |
 | Tasks | `tasks.md` | Drafted |
 | Review | `review.md` | Design-level self-review, security/privacy and UX done (own review, DEC-001) |
-| Gate B | `review.md` | Not requested: OQ-27..OQ-30 are open |
+| Gate B | `review.md` | Not requested yet; no open question |
 
 ## Risks
-- The biggest choice is which page is the front door (OQ-27); one option changes the complete MOD-01.
-- "Owner(s)" in REQ-008 is ambiguous (OQ-28); PP-01, the main pain point, depends on the answer.
+- The front door choice (D-031) changes the complete MOD-01: route move, redirects, tests (task IV-K5).
+- "Owner(s)" in REQ-008 was ambiguous; D-031 reads it as the lead plus owners of open actions (PP-01).
 - A page left open during an incident goes stale; the baseline has no auto-refresh (IV-F06).
