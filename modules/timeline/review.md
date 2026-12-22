@@ -1,5 +1,5 @@
 # timeline: Review
-Status: **Gate B not requested.** External checklists do not exist here (DEC-001); the review below is my own reading, not a formal checklist run. Critical findings block Gate B.
+Status: **Gate B requested 2026-12-22, awaiting approval.** External checklists do not exist here (DEC-001); the review below is my own reading, not a formal checklist run. Critical findings block Gate B.
 
 ## Reviews done
 | Review | Result |
@@ -37,3 +37,10 @@ Method and shared findings (XC-01..XC-12) are owned by `modules/incident-core/re
 ### Result
 No Critical findings. No module-specific High findings; the shared High (XC-01) applies.
 
+## Gate B request (2026-12-22)
+**Requested; awaiting your decision.** Present state:
+- Documents: all seven present; the `record` contract and the OQ-17 points are accepted (D-021); design, tests and tasks updated for the review findings (design section "Review findings incorporated", tests TL-T13..T17, task TL-K7).
+- Dependencies: needs MOD-01 (Gate B approved, not yet built) and MOD-06 (built, Gate C accepted). Build order puts MOD-01's domain and table first, then this module.
+- Questions: none open.
+- Findings: no Critical or High open. Still open and for you to accept at this gate: **TL-F03** (Medium: the `action_*` event types come from MOD-02, which has no spec yet; proposal: MOD-03 owns the event-type list and MOD-02 will request any change to it, so the names are treated as provisional until then) and **TL-U05** (Low: timeline order is decided in MOD-04's spec). TL-F04 (Low, sensitive text) is covered by the hint in the design. Approving Gate B approves the Proposed Medium/UX findings as designed in (TL-S01, TL-U01..U04, XC-03..XC-06, XC-11) and accepts the Low items as they are.
+Approval line (user, date) is added only when you approve.

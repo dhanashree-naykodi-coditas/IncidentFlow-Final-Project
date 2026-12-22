@@ -17,3 +17,12 @@ Owner of: scenarios and (later) results. Status: Proposed. No tests are run befo
 | TL-T12 | List for an incident with MOD-01 and MOD-02 events | All shown in time order | R02 |
 
 Results: none yet.
+
+Added after the security/UX review (proposed with the design update):
+| ID | Scenario | Expected | Covers |
+|---|---|---|---|
+| TL-T13 | Form submits another person as author | Ignored; the signed-in person is the actor | TL-S01, XC-03 |
+| TL-T14 | Update posted without or with a wrong token | Rejected, nothing saved | XC-04 |
+| TL-T15 | Update text containing markup | Shown as text, not run | XC-05 |
+| TL-T16 | Open an update page for a closed incident | No form; the reason is shown | TL-U01 |
+| TL-T17 | Timeline page read without signing in | Works (D-024) | XC-06 |
