@@ -22,7 +22,7 @@ One deployable web application (modular monolith) with a single relational datab
 | Review | MOD-05 | incident_id (one per incident), summary, impact, root_cause, went_well, went_badly | Follow-ups are Actions, not copied text (one owner per fact) |
 
 Relationships: Incident 1—n Action, Incident 1—n TimelineEvent, Incident 1—0..1 Review, Person 1—n of each "who" field.
-Status transitions (REQ-012, EC-004): investigating → mitigating → resolved; resolved → reopened (back to investigating or mitigating). Then resolved → closed (D-019, REQ-013 Proposed); a resolved incident can still be reopened before closing.
+Status transitions (REQ-012, EC-004): investigating → mitigating → resolved; resolved → reopened (back to investigating or mitigating). Then resolved → closed (D-019, REQ-013 Approved); a resolved incident can still be reopened before closing.
 Time: all timestamps stored in UTC; shown in viewer's local time. Audit: the timeline is the audit trail (append-only, no edit/delete). Retention: keep everything (A-09); no deletion feature in baseline.
 Concurrency: first claim wins on action owner and lead (EC-001, conditional write); simultaneous updates are both kept, ordered by time (EC-007).
 

@@ -4,7 +4,7 @@ Owner of: `MOD-NN` and module dependencies. Status: **Approved** by the user at 
 ## Modules
 | ID | Module (folder name) | Responsibility | Requirements | Rules | Edge cases | Status |
 |---|---|---|---|---|---|---|
-| MOD-01 | `incident-core` | Incident record and lifecycle: declare, severity, affected service/impact, status (investigating/mitigating/resolved), reopen, close, lead role | REQ-001, 002, 012, 003 (lead role) | BR-001, 002 | EC-003, 004, 005 (note only) | Approved |
+| MOD-01 | `incident-core` | Incident record and lifecycle: declare, severity, affected service/impact, status (investigating/mitigating/resolved), reopen, close, lead role | REQ-001, 002, 012, 013, 003 (lead role) | BR-001, 002 | EC-003, 004, 005 (note only) | Approved |
 | MOD-02 | `actions` | Actions: one owner, open/done, optional due date, reassignment, follow-ups after close | REQ-006, 007, 003 (action self-assign) | BR-003, 004 | EC-001, 002, 006 | Approved |
 | MOD-03 | `timeline` | Status updates and the automatic event timeline, ordered by time | REQ-004, 009 | BR-002 (recording of changes) | EC-007 | Approved |
 | MOD-04 | `incident-view` | Read-only combined view of owner(s), status, timeline and last-updated for all org members | REQ-005, 008 | BR-006 (read side) | none | Approved |

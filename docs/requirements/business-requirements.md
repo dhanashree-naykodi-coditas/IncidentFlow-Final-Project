@@ -18,7 +18,7 @@ Owner of: `REQ-NNN`. Baseline approved by the user at G2, 2026-12-22. Actor is t
 
 Non-functional requirements (availability, performance, audit) are not yet defined: OQ-11.
 
-Post-baseline addition (from D-019, answers OQ-14):
+Post-baseline addition (from D-019, answers OQ-14); approved by the user 2026-12-22:
 | ID | Requirement | Source | Blocked by | Status |
 |---|---|---|---|---|
-| REQ-013 | A responder can close a resolved incident; closing is recorded in the timeline and does not close open actions (BR-004). Closed is a state after resolved. | D-019 | | Proposed |
+| REQ-013 | A responder can close a resolved incident; closing is recorded in the timeline and does not close open actions (BR-004). Closed is a state after resolved. | D-019 | | Approved |
