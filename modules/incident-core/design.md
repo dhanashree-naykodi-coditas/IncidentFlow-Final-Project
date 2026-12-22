@@ -33,4 +33,4 @@ id (integer key), title, severity (constrained to three values), status (constra
 | XC-06 | Every write route uses `responder_dep`; hiding buttons is only a convenience |
 | XC-11 | Controls keyboard-usable, fields labelled, severity and status shown as text, not colour alone |
 | IC-U01..U04 | Short declare form; only valid next statuses offered; confirmation before closing; conflict result and last-changed time shown |
-| XC-12 / OQ-19 | Pages built for a narrow screen first until OQ-19 is answered |
+| XC-12 / OQ-19 | Laptop only (D-026): pages are designed for a laptop-width screen; no narrow-screen layout |

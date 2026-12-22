@@ -46,7 +46,7 @@ No financial or government identifiers are expected.
 | XC-09 | Security | No rate limiting or abuse controls | Low | Accept (single org, evaluation scale, A-09) | Proposed |
 | XC-10 | Privacy | Person names are kept indefinitely; no removal process (DEC-015) | Low | Accept; revisit if a compliance regime appears | Proposed |
 | XC-11 | UX/accessibility | No accessibility requirement exists in any spec | Medium | Baseline: all controls keyboard-usable, form fields labelled, severity and status never shown by colour alone. No compliance claim | Proposed |
-| XC-12 | UX | Users' devices, network and time of use are unknown (on-call responders may use phones at night) | Medium | Answer in OQ-19; until then design pages to be usable on a narrow screen | Open |
+| XC-12 | UX | Users' devices, network and time of use are unknown (on-call responders may use phones at night) | Medium | Answer in OQ-19; until then design pages to be usable on a narrow screen | Closed: laptop only (D-026) |
 
 ### MOD-01 UX findings
 | ID | Finding | Severity | Proposed fix | Status |
@@ -64,5 +64,5 @@ No Critical findings. One High (XC-01) must be resolved or explicitly accepted b
 - Documents: all seven present; spec, design, tests and tasks updated for the accepted answers (D-020, D-021) and for the review findings (design section "Review findings incorporated", tests IC-T14..T18, task IC-K8).
 - Dependencies: MOD-06 `access` is built and accepted (Gate C); the MOD-03 `record` contract is accepted (D-021) but MOD-03 itself has no Gate B yet, so IC-K4 cannot be built before MOD-03 is.
 - Findings: no Critical or High open. IC-F01, IC-F02 closed; IC-F03 noted; IC-F04 (placeholder severity criteria, OQ-08) open and accepted as a placeholder per G2. Medium shared findings XC-03..XC-06, XC-11 and UX findings IC-U01..IC-U04 are Proposed and now designed in; approving Gate B approves them. XC-07..XC-10 (Low) are proposed to be accepted as they are.
-- **Open question: OQ-19 (phone or laptop use).** It is the one question still blocking this gate. Interim: pages are designed narrow-screen first; please answer it or accept that interim.
+- OQ-19 answered by you: laptop only (D-026). No open question remains for this gate.
 Approval line (user, date) is added only when you approve.
