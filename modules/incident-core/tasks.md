@@ -10,3 +10,4 @@ Status: Proposed. Implementation is blocked until Gate B for this module. Order 
 | IC-K5 | Responder check from access layer | DEC-012 | IC-T11 | Not started |
 | IC-K6 | Web pages: declare, edit, status, lead | K3 | IC-T01..T11 (end-to-end subset) | Not started |
 | IC-K7 | Concurrency tests (claims, severity) | K3 | IC-T08, T13 | Not started |
+| IC-K8 | Apply MOD-06 guards (`responder_dep`, `csrf_dep`) to every write route; escape all output; confirmation before close; offer only valid next statuses | K6, MOD-06 | IC-T14..T18 | Not started |

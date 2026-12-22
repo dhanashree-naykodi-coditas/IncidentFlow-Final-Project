@@ -21,7 +21,7 @@ Actions (MOD-02), status updates and timeline storage (MOD-03), combined read vi
 | Tests | `tests.md` | Drafted |
 | Tasks | `tasks.md` | Drafted |
 | Review | `review.md` | Self-review done; security/privacy and UX reviews not yet run |
-| Gate B | `review.md` | Not requested; waits on the pending reviews |
+| Gate B | `review.md` | Requested 2026-12-22; awaiting user approval |
 
 ## Risks
 - Placeholder severity criteria (OQ-08) appear in the UI text.

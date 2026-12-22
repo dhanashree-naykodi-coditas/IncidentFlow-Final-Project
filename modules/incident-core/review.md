@@ -1,5 +1,5 @@
 # incident-core: Review
-Status: **Gate B not requested.** External checklists do not exist here (DEC-001); the reviews below are my own reading of the documents, not a formal checklist run. Severity: Critical blocks Gate B.
+Status: **Gate B requested 2026-12-22, awaiting approval.** External checklists do not exist here (DEC-001); the reviews below are my own reading of the documents, not a formal checklist run. Severity: Critical blocks Gate B.
 
 ## Reviews done
 | Review | Result |
@@ -59,3 +59,10 @@ No financial or government identifiers are expected.
 ### Result
 No Critical findings. One High (XC-01) must be resolved or explicitly accepted by the user before Gate B.
 
+## Gate B request (2026-12-22)
+**Requested; awaiting your decision.** Present state:
+- Documents: all seven present; spec, design, tests and tasks updated for the accepted answers (D-020, D-021) and for the review findings (design section "Review findings incorporated", tests IC-T14..T18, task IC-K8).
+- Dependencies: MOD-06 `access` is built and accepted (Gate C); the MOD-03 `record` contract is accepted (D-021) but MOD-03 itself has no Gate B yet, so IC-K4 cannot be built before MOD-03 is.
+- Findings: no Critical or High open. IC-F01, IC-F02 closed; IC-F03 noted; IC-F04 (placeholder severity criteria, OQ-08) open and accepted as a placeholder per G2. Medium shared findings XC-03..XC-06, XC-11 and UX findings IC-U01..IC-U04 are Proposed and now designed in; approving Gate B approves them. XC-07..XC-10 (Low) are proposed to be accepted as they are.
+- **Open question: OQ-19 (phone or laptop use).** It is the one question still blocking this gate. Interim: pages are designed narrow-screen first; please answer it or accept that interim.
+Approval line (user, date) is added only when you approve.

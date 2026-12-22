@@ -18,3 +18,12 @@ Owner of: test scenarios and (later) results. Status: Proposed. Layers: unit for
 | IC-T13 | Two simultaneous severity changes | Both applied in order, events list true old values | spec Concurrency |
 
 Results: none yet.
+
+Added after the security/UX review (proposed with the design update):
+| ID | Scenario | Expected | Covers |
+|---|---|---|---|
+| IC-T14 | Form submits another person as declarer, lead or actor | Ignored; the signed-in person is used | XC-03 |
+| IC-T15 | State-changing request without or with a wrong token | Rejected, nothing saved | XC-04 |
+| IC-T16 | Title, service or impact containing markup | Shown as text, not run | XC-05 |
+| IC-T17 | Close an incident: no confirmation vs confirmation | Close only happens after confirmation | IC-U03 |
+| IC-T18 | Status page for a given status | Offers only the valid next statuses | IC-U02 |
