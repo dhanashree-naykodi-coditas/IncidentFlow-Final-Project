@@ -1,0 +1,22 @@
+# Discovery Q&A Log
+Owner of: discovery statements (`D-NNN`). Source: structured Q&A, user acting as client (DEC-007). Date: 2026-12-22. Statements are what the user selected; anything built on them is tagged `Assumed` in `assumptions.md` until G1 approval.
+
+## Round 1
+| ID | Statement (user's selection) | Question asked |
+|---|---|---|
+| D-001 | Client profile chosen: mid-size SaaS (~100-300 engineers, ~20-50 services, 24/7 customer-facing, few Sev1/Sev2 per month, on-call rotation exists). | Org context and scale |
+| D-002 | Primary user: on-call engineer / responder. | Primary users |
+| D-003 | Incident commander, communications lead and executives are not selected; user declared commander/comms **out of scope**. | Primary users; scope follow-up |
+| D-004 | Current coordination: ad hoc chat + calls; actions/timeline in chat or memory; postmortem written later from recollection. | Current state |
+| D-005 | Most severe pain: unclear ownership / who is doing what. Other pain options not selected. | Pain points |
+| D-006 | Standalone first: incidents created manually; integrations are later candidates, not baseline. | Integrations |
+| D-007 | Lifecycle stage selected: declare and triage only. Coordinate/communicate, track actions and post-incident docs were not selected. | Lifecycle scope |
+| D-008 | Success is qualitative: everyone sees owner, status and timeline in one place; documentation as by-product; no numeric targets. | Success criteria |
+
+## Round 2 (resolves OQ-02, OQ-03, OQ-04, OQ-06)
+| ID | Statement (user's selection) | Question asked |
+|---|---|---|
+| D-009 | Scope: all five problem-statement areas (coordinate people, understand what's broken, communicate updates, track actions, document). Supersedes D-007. | OQ-02 |
+| D-010 | Ownership: responders self-assign actions and the lead role in the tool; no separate commander persona. | OQ-03 |
+| D-011 | Severity: Sev1-Sev3, set by the declarer, changeable by anyone; definitions are placeholders until the client supplies them. | OQ-04 |
+| D-012 | Constraints: single organisation, simple access, no compliance regime, evaluation-scale data, no budget/timeline beyond this engagement. "Web app" was offered but is not a decision; technology is G4. | OQ-06 |

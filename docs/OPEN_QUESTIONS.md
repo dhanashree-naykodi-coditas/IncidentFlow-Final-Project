@@ -1,0 +1,13 @@
+# Open Questions
+Owner of: every ambiguity, contradiction or gap. Status: Open / Answered / Deferred / Closed.
+
+| ID | Question | Source | Blocks | Owner | Status | Answer |
+|---|---|---|---|---|---|---|
+| OQ-01 | Is there any real client/company context or source material (transcript, notes, persona), or is discovery a structured Q&A with the user acting as client? | Phase 0 | G1 | User | Answered | No real material supplied; discovery by structured Q&A with user as client (DEC-007) |
+| OQ-02 | Lifecycle scope: only "declare and triage" was selected (D-007), but F-01 lists coordinate, communicate, track actions and document. Is the scope narrowed, or were those stages omitted by accident? | D-007, F-01 | G2 | User | Answered | All five areas in scope (D-009); supersedes D-007 |
+| OQ-03 | PP-01 (ownership) is the top pain, yet the incident commander is out of scope (D-003). Who assigns/holds ownership during an incident: the responder themselves? | D-003, D-005 | G2 | User | Answered | Responders self-assign (D-010) |
+| OQ-04 | Is there a severity model (e.g. Sev1-Sev3) and who sets it? | D-001 | G2 | User | Answered | Sev1-Sev3, set by declarer, changeable by anyone; definitions are placeholders (D-011) |
+| OQ-05 | Which tool raises alerts today, and where do people chat? Needed only to decide whether integration is ever a candidate. | D-004, D-006 | G4 | User | Deferred | Defer to G4; standalone first (A-04) |
+| OQ-06 | Constraints: users count, access/auth model, hosting, timeline, budget, compliance. | Phase 1 | G4 | User | Answered | Single org, simple access, no compliance regime, evaluation-scale data (D-012). Hosting/technology (incl. "web app") remains a G4 decision |
+| OQ-07 | "Communicate updates" is in scope (D-009) but the communications lead persona is out of scope (D-003). Who writes updates (responder?) and who reads them (other engineers, support, execs)? | D-003, D-009 | G2 | User | Deferred | G1 approved with this deferred to G2 |
+| OQ-08 | Severity definitions (criteria per Sev1-Sev3): client-supplied or placeholder? | D-011 | G2 | User | Deferred | Placeholders at G2; client definitions would replace them |
