@@ -44,3 +44,21 @@ No Critical findings. No module-specific High findings; the shared High (XC-01) 
 - Questions: none open.
 - Findings: no Critical or High open. Still open and for you to accept at this gate: **TL-F03** (Medium: the `action_*` event types come from MOD-02, which has no spec yet; proposal: MOD-03 owns the event-type list and MOD-02 will request any change to it, so the names are treated as provisional until then) and **TL-U05** (Low: timeline order is decided in MOD-04's spec). TL-F04 (Low, sensitive text) is covered by the hint in the design. Approving Gate B approves the Proposed Medium/UX findings as designed in (TL-S01, TL-U01..U04, XC-03..XC-06, XC-11) and accepts the Low items as they are.
 Approval line: user, 2026-12-22. This also approves the Proposed Medium/UX findings as designed in, accepts the Low items as they are, accepts TL-F03 (MOD-03 owns the event-type list; MOD-02 requests changes) and defers TL-U05 to MOD-04's spec.
+
+## Code review (2026-12-22)
+Scope: `src/incidentflow/timeline/` and `tests/timeline/`, `tests/test_live_concurrency.py` against `spec.md`, `design.md`, `tasks.md`. Own review, not a formal checklist run (DEC-001). I did not change the code. Tests: 96 passed (whole suite). Method and shared checks are in [incident-core/review.md](../incident-core/review.md) (Code review section); shared findings XC-13 to XC-15 and the closed-incident question (IC-CR-01) are owned there, not repeated here. Probe: a posted update on a closed incident is refused; entries cannot be edited or deleted even with direct SQL (triggers).
+
+Checked and no finding: `record` validates type, incident and actor, never commits and rolls back with the caller; `post_update` enforces the responder, 2000-character, blank and closed rules; list order is occurred_at then id; `last_updated` follows D-021; output is escaped; no new dependencies.
+
+| ID | Where | Finding | Severity | Proposed fix | Status |
+|---|---|---|---|---|---|
+| TL-CR-01 | `service.py:79-81` (describe), `details_changed` | **The timeline does not show what a details change was.** The new impact or service text is stored (probe payload shows old and new) but the entry reads only "Details updated: impact changed". The timeline is the record of what happened, so the new value should be visible | Medium | Show old and new values in the description (shortened to a sensible length); data is already stored, so no schema change | Open |
+| TL-CR-02 | `web.py:26` | The remaining-characters counter is an `aria-live="polite"` region updated on every keystroke, so screen readers announce each change | Low | Announce only at milestones (for example 100 and 0 left) or drop the live region | Open |
+| TL-CR-03 | `service.py:9,48` | MOD-03 reads MOD-01's repository directly to check an incident exists and its status. The design says MOD-03 asks MOD-01 for this, and this couples the two modules' storage | Low | Accept and record the deviation (TL-N08), or later move the check behind a small read function owned by MOD-01 | Open, needs your acceptance |
+| TL-CR-04 | `web.py:58` | The web page tells "incident not found" apart from other rejections by comparing message text | Low | Use a separate exception class | Open |
+| TL-CR-05 | `service.py:84` (describe, last line) | Entries of the MOD-02 `action_*` types print the raw payload dictionary | Low | Deferred: MOD-02 supplies readable wording when it is built (TL-F03) | Deferred |
+| TL-CR-06 | `db.py` (`utcnow`), `repository.py` (list_for) | Times come from the app clock. If the clock steps backwards, a later entry can sort before an earlier one (order is by time, then id) | Low | Accept at evaluation scale (single server) | Open, proposed accept |
+
+### Result
+No Critical or High findings. One Medium (TL-CR-01) and five Low. Gate C is not requested.
+
