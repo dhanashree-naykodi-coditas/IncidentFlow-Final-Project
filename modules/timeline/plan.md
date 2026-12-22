@@ -1,5 +1,5 @@
 # timeline: Plan
-Module: MOD-03 (approved G3). Status: **Approved** (Gate B approved by the user 2026-12-22; implementation not started). Structure follows CLAUDE.md; FDE workspace templates do not exist (DEC-001).
+Module: MOD-03 (approved G3). Status: **Complete** (Gate B approved 2026-12-22; implemented; Gate C accepted by the user 2026-12-22). Structure follows CLAUDE.md; FDE workspace templates do not exist (DEC-001).
 
 ## Purpose
 Owns status updates and the automatic, append-only event timeline (scope: `DEPENDENCIES.md`). It also owns the `record` contract that other modules use to write events (DEC-011), which resolves OQ-15 (D-021).

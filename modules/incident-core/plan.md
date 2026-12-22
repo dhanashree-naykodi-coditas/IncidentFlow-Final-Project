@@ -1,5 +1,5 @@
 # incident-core: Plan
-Module: MOD-01 (approved G3). Status: **Approved** (Gate B approved by the user 2026-12-22; implementation not started). Templates from the FDE workspace do not exist (DEC-001); structure follows CLAUDE.md.
+Module: MOD-01 (approved G3). Status: **Complete** (Gate B approved 2026-12-22; implemented; Gate C accepted by the user 2026-12-22). Templates from the FDE workspace do not exist (DEC-001); structure follows CLAUDE.md.
 
 ## Purpose
 Owns the incident record and its lifecycle (see `DEPENDENCIES.md` for the module's scope and the REQ/BR/EC it covers). It is the root that MOD-02 to MOD-05 refer to.
