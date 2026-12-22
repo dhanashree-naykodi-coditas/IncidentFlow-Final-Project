@@ -49,3 +49,5 @@ CR-01 fixed by opening connections with `check_same_thread=False` (one connectio
 ### Gate C status
 No Critical or High finding is open. CR-03 fixed (rows older than the 10-minute window are deleted on every sign-in check; names over 100 characters are rejected and never stored; the admin script refuses them too; 3 new tests, 27 pass). Residual: within one 10-minute window rows still grow with the request rate, which is bounded and accepted at evaluation scale. CR-02 accepted by the user (D-025). No Medium or higher finding is open; CR-09 is noted. CR-09 is noted. Gate C is not yet requested.
 
+## Gate C
+**Requested from the user 2026-12-22; awaiting acceptance.** Evidence (re-run just before the request): `pytest tests` gives 27 passed, 0 failed. All 10 tasks Done. No Critical, High or Medium finding open; CR-01..CR-08 fixed or accepted, CR-09 noted. Known limits: `implementation-notes.md` IN-01..IN-12. Not covered: no browser/keyboard session was run (AX-T13 checks structure only); behind a TLS proxy sign-in would be refused until proxy headers are handled (IN-02). Approval line (user, date) is added only when the user accepts.
