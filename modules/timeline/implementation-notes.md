@@ -10,5 +10,5 @@ Owner of: deviations and decisions made while building MOD-03. Code: `src/incide
 | TL-N05 | `last_updated` uses `update` entries only, else declaration time (D-021) | OQ-17 |
 | TL-N06 | `record` never commits; callers' transactions decide. `post_update` opens its own transaction | DEC-011 |
 | TL-N07 | No paging: a very long timeline is shown in full | A-09 |
-| TL-N08 | Deviation from design: `record` and `post_update` read MOD-01's repository directly (existence and status of an incident) instead of asking a MOD-01 interface. Found in code review (TL-CR-03); awaiting your acceptance | design Requires |
+| TL-N08 | Deviation from design: `record` and `post_update` read MOD-01's repository directly (existence and status of an incident) instead of asking a MOD-01 interface. Found in code review (TL-CR-03); accepted by you 2026-12-22 (D-028) | design Requires |
 | TL-N09 | `describe` shows old and new values for details changes, each shortened to 120 characters with "..."; the full values stay in the stored entry | TL-CR-01 |

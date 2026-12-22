@@ -47,3 +47,4 @@ Owner of: discovery statements (`D-NNN`). Source: structured Q&A, user acting as
 | D-025 | Risk accepted for evaluation use: anyone who can reach the app can temporarily lock a known responder out by failing 5 sign-ins (code review CR-02). No per-address throttling is added. | CR-02 |
 | D-026 | Responders use laptops only; a phone or narrow-screen layout is not required. Resolves OQ-19. | OQ-19 |
 | D-027 | A closed incident is a finished record: severity, details and lead can no longer be changed (status was already terminal). You chose to fix the Medium code-review finding with the proposed behaviour. Resolves OQ-23. | OQ-23, IC-CR-01 |
+| D-028 | Accepted as they are (code review): IC-CR-04 (no severity criteria text shown until the client supplies it), TL-CR-03 (MOD-03 reads MOD-01's repository for incident existence and status), TL-CR-06 (timeline order uses the server clock). | IC-CR-04, TL-CR-03, TL-CR-06 |
