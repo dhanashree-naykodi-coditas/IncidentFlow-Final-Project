@@ -21,7 +21,7 @@ Stored with it: a version number, who saved it last and when, who completed it a
 | reopen | responder | Complete becomes in progress; records `review_reopened`. Allowed while the incident is resolved or closed |
 | export | any org member | Plain-text snapshot of the incident, its timeline, its review and its actions (format below) |
 
-## Export format (Proposed; plain text, times UTC)
+## Export format (plain text, times UTC)
 ```
 INCIDENT <id>: <title>
 Exported <time> UTC. A snapshot: later changes are not included.
@@ -29,8 +29,9 @@ Exported <time> UTC. A snapshot: later changes are not included.
 SUMMARY
 Status, severity, lead, affected service, impact, declared by and at
 
-TIMELINE (oldest first)
-<time>  <person>  <what happened, MOD-03 wording>
+TIMELINE (oldest first; times UTC)
+<time>  <person>  <event type>
+    <what happened, MOD-03 wording; every line of text indented>
 
 REVIEW (<not started | in progress | complete>)
 Summary / Impact / Root cause / What went well / What went badly, each with its text

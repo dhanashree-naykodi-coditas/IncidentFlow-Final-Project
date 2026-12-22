@@ -1,12 +1,13 @@
 """MOD-04 read models. Reads only, through the other modules' read functions; one read transaction per page."""
-from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import Callable
 
 from ..actions import domain as action_domain
 from ..actions import service as actions
-from ..db import utcnow
+from ..db import read_snapshot, utcnow
 from ..incidents import repository as incidents
+from ..review import domain as review_domain
+from ..review import repository as review_repo
 from ..timeline import service as timeline
 from . import domain
 from .domain import NotFound
@@ -35,6 +36,7 @@ class Overview:
     done_count: int = 0
     entries: list = field(default_factory=list)          # newest first, at most TIMELINE_SHOWN
     total_entries: int = 0
+    review_state: str = "not started"      # MOD-05: shown on the overview (EC-008)
 
 
 @dataclass
@@ -46,19 +48,6 @@ class BoardRow:
     overdue_count: int
 
 
-@contextmanager
-def _one_read(conn):
-    """All reads of a page see the same state (IV-F08). Joins a transaction that is already open."""
-    if conn.in_transaction:
-        yield
-        return
-    conn.execute("BEGIN")
-    try:
-        yield
-    finally:
-        conn.rollback()
-
-
 def _stamp(now) -> str:
     return now.strftime("%Y-%m-%dT%H:%M:%S")
 
@@ -66,13 +55,14 @@ def _stamp(now) -> str:
 def overview(conn, incident_id: int, now: Callable = utcnow) -> Overview:
     moment = now()
     today = moment.date()
-    with _one_read(conn):
+    with read_snapshot(conn):
         incident = incidents.get(conn, incident_id)
         if incident is None:
             raise NotFound("incident not found")
         everything = actions.list_for_incident(conn, incident_id)
         entries = timeline.list_entries(conn, incident_id)
         last = timeline.last_updated(conn, incident_id)
+        review_state = review_domain.state_of(review_repo.get(conn, incident_id))
     open_actions = [(a, action_domain.is_overdue(a.status, a.due_date, today))
                     for a in everything if a.status == "open"]
     loads: dict = {}
@@ -93,14 +83,14 @@ def overview(conn, incident_id: int, now: Callable = utcnow) -> Overview:
         people=sorted(loads.values(), key=lambda p: (-p.open_count, p.name)),
         unowned_open=unowned, open_actions=open_actions,
         done_count=len(everything) - len(open_actions),
-        entries=list(reversed(entries))[:TIMELINE_SHOWN], total_entries=len(entries))
+        entries=list(reversed(entries))[:TIMELINE_SHOWN], total_entries=len(entries), review_state=review_state)
 
 
 def board(conn, now: Callable = utcnow) -> list[BoardRow]:
     moment = now()
     today = moment.date()
     rows = []
-    with _one_read(conn):
+    with read_snapshot(conn):
         for incident in incidents.list_all(conn):
             last = timeline.last_updated(conn, incident.id)
             open_ones = actions.open_for_incident(conn, incident.id)

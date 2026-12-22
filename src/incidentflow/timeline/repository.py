@@ -5,6 +5,7 @@ from dataclasses import dataclass
 EVENT_TYPES = (
     "declared", "severity_changed", "details_changed", "status_changed", "reopened", "lead_changed",
     "update", "action_created", "action_owner_changed", "action_status_changed", "action_details_changed",
+    "review_completed", "review_reopened",
 )
 
 SCHEMA = """

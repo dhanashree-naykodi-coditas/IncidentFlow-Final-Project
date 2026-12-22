@@ -10,7 +10,7 @@ from ..db import connect
 from .service import AccessService, NotAllowed, SignInError, Throttled
 
 COOKIE = "session"
-DRAFT_FIELDS = ("title", "text", "affected_service", "impact")
+DRAFT_FIELDS = ("title", "text", "affected_service", "impact", "summary", "root_cause", "went_well", "went_badly")
 DRAFT_LIMIT = 5000
 NO_STORE = {"Cache-Control": "no-store"}  # pages may carry a token (CR-08)
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "[::1]"}

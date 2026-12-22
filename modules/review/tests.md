@@ -32,3 +32,14 @@ Owner of: scenarios and (later) results. Status: Approved (Gate B, 2026-12-23). 
 | RV-T27 | New wording in the timeline for the two review events, and an older database rebuilt with the new types | Readable sentences; entries copied unchanged; append-only still holds (as TL migration tests) | R07, D-033 |
 | RV-T28 | Structure: one h1, h2 per section, labelled textareas, state as words, buttons named by what they do | Present | RV-U01..U03 |
 | RV-T29 | Six responders and six readers at once on a real server: saves, completes, reads and exports | No server errors; every page complete; exactly one winner per conflicting save | R09 |
+## Results (2026-12-23)
+Whole suite: **258 passed** (208 before this module, 50 new in `tests/review/`). The real-server test RV-T29 runs six responders saving from the same version at once and six readers loading the review page, the export and the overview: exactly one save wins (303), five get 409, no server error, 180 complete pages, one review row at version 1. Twelve deliberate mutations in a temporary copy were each caught (`implementation-notes.md` RVN-11).
+
+| Scenario | Where | Result |
+|---|---|---|
+| RV-T01..T03, T05..T10, T13..T15, T19, T25, T27 | `test_review_service.py` | Pass |
+| RV-T11 (two real threads, same version) | `test_review_service.py` | Pass |
+| RV-T20..T22 (export layout, empty export, forged structure) | `test_review_service.py` | Pass |
+| RV-T04, T06, T12, T14, T16..T19, T23..T26, T28 | `test_review_web.py` | Pass |
+| RV-T29 | `test_live_review.py` | Pass |
+| Not checked | real browser, screen reader | not possible here |

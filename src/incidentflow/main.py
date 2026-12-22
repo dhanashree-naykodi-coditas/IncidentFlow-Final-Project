@@ -14,6 +14,8 @@ from .access.web import SignInRequired
 from .db import connect
 from .incidents import repository as incident_repo
 from .incidents import web as incident_web
+from .review import repository as review_repo
+from .review import web as review_web
 from .timeline import repository as timeline_repo
 from .timeline import web as timeline_web
 
@@ -35,6 +37,7 @@ def create_app(db_path: str | None = None) -> FastAPI:
     incident_repo.init_schema(conn)
     timeline_repo.init_schema(conn)
     action_repo.init_schema(conn)
+    review_repo.init_schema(conn)
     conn.close()
 
     def draft(request):               # text the person typed, kept by access.web.draft_dep
@@ -75,4 +78,5 @@ def create_app(db_path: str | None = None) -> FastAPI:
     app.include_router(timeline_web.router)
     app.include_router(action_web.router)
     app.include_router(view_web.router)
+    app.include_router(review_web.router)
     return app

@@ -99,6 +99,10 @@ def describe(entry: Entry) -> str:
         return f"Lead changed from {p.get('old') or 'nobody'} to {p.get('new') or 'nobody'}"
     if t.startswith("action_"):
         return _describe_action(t, p)
+    if t == "review_completed":
+        return "Review marked complete"
+    if t == "review_reopened":
+        return "Review reopened for changes"
     return t.replace("_", " ").capitalize() + (f": {p}" if p else "")
 
 

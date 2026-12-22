@@ -156,7 +156,7 @@ def test_close_without_review(svc, conn, team):
     iid = declared(svc, team)
     put_in_status(svc, team, iid, "closed")
     assert svc.get(iid).status == "closed"
-    assert [r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE name = 'review'")] == []
+    assert conn.execute("SELECT count(*) FROM review").fetchone()[0] == 0   # closing never creates a review (EC-008)
 
 
 # IC-T11

@@ -21,6 +21,7 @@ label{display:inline-block;min-width:9rem} fieldset{margin:1rem 0} .note{color:#
 [role=alert]{border:2px solid #900;padding:.5rem} [role=status]{border:2px solid #060;padding:.5rem}
 .sr-only{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 textarea{max-width:100%}
+.pre{white-space:pre-wrap}
 """
 
 # Remaining-characters counter. The visible count updates on every key; the screen-reader
@@ -71,6 +72,9 @@ NOTICES = {
     "action-owner": "Owner changed.", "action-owner-same": "No change: that was already the owner.",
     "action-status": "Status changed.", "action-status-same": "No change: the status was already that.",
     "action-edited": "Changes saved.", "action-edited-same": "No change to the action.",
+    "review-saved": "Review saved.", "review-same": "No change: the review was already like that.",
+    "review-completed": "Review marked complete.",
+    "review-reopened": "Review reopened for changes.", "review-reopen-same": "No change: the review was not complete.",
 }
 
 
@@ -91,7 +95,9 @@ def render(name: str, request: Request, svc: AccessService, status_code: int = 2
                         status_code=status_code, headers=NO_STORE)
 
 
-_DRAFT_LABELS = {"title": "Title", "text": "Update text", "affected_service": "Affected service", "impact": "Impact"}
+_DRAFT_LABELS = {"title": "Title", "text": "Update text", "affected_service": "Affected service", "impact": "Impact",
+                 "summary": "Summary", "root_cause": "Root cause", "went_well": "What went well",
+                 "went_badly": "What went badly"}
 
 
 def error_html(status_code: int, message: str, draft: dict | None = None, signin: bool = False) -> HTMLResponse:

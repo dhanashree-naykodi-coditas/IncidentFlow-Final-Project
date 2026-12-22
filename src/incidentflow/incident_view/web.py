@@ -5,6 +5,7 @@ from fastapi.responses import RedirectResponse
 from .. import ui
 from ..access.service import AccessService
 from ..access.web import get_service
+from ..review import domain as review_domain
 from ..timeline import service as timeline
 from . import domain, service
 from .domain import NotFound
@@ -23,7 +24,8 @@ OVERVIEW = ui.template("incident_overview.html", """
 <tr><th scope="row">Lead</th><td>{{ i.lead_name or "nobody" }}</td></tr>
 <tr><th scope="row">Affected service</th><td>{{ i.affected_service or "not recorded" }}</td></tr>
 <tr><th scope="row">Impact</th><td>{{ i.impact or "not recorded" }}</td></tr>
-<tr><th scope="row">Declared by</th><td>{{ i.declared_by_name }} at {{ i.declared_at }} UTC</td></tr></table>
+<tr><th scope="row">Declared by</th><td>{{ i.declared_by_name }} at {{ i.declared_at }} UTC</td></tr>
+<tr><th scope="row">Review</th><td>{{ review_text }} (<a href="/incidents/{{ i.id }}/review">open the review</a>)</td></tr></table>
 <h2>Last status update</h2>
 {% if o.latest_update %}<p>{{ o.last_update_at }} UTC ({{ o.last_update_words }}), by {{ o.latest_update.actor_name }}:</p>
 <blockquote>{{ o.latest_update.payload.get("text", "") }}</blockquote>
@@ -48,6 +50,7 @@ OVERVIEW = ui.template("incident_overview.html", """
 {% else %}<p>No entries.</p>{% endif %}
 <h2>More</h2>
 <ul><li><a href="/incidents/{{ i.id }}/timeline">Full timeline</a></li><li><a href="/incidents/{{ i.id }}/actions">All actions</a></li>
+<li><a href="/incidents/{{ i.id }}/review">Review</a></li><li><a href="/incidents/{{ i.id }}/export.txt">Export as text</a></li>
 {% if person and person.is_responder %}<li><a href="/incidents/{{ i.id }}/manage">Change this incident</a></li>
 <li><a href="/incidents/{{ i.id }}/timeline#text">Post an update</a></li>
 <li><a href="/incidents/{{ i.id }}/actions">Add or change actions</a></li>{% endif %}</ul>
@@ -85,4 +88,5 @@ def overview_page(request: Request, incident_id: int, svc: AccessService = Depen
     except NotFound as e:
         return ui.error_html(404, str(e))
     return ui.render("incident_overview.html", request, svc, o=o, i=o.incident,
-                     describe=timeline.describe, count=domain.count_words)
+                     describe=timeline.describe, count=domain.count_words,
+                     review_text=review_domain.state_words(o.review_state))

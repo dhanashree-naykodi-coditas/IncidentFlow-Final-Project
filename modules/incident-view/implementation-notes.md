@@ -12,3 +12,4 @@ Owner of: deviations and decisions made while building MOD-04. Code: `src/incide
 | IVN-07 | No new styles were needed (IV-K6): the existing stylesheet covers the tables and sections. The overview uses no script | XC-14 |
 | IVN-08 | The overview shows "All actions" twice (under the open actions and in the links at the end), both to the same page | IV-U05 |
 | IVN-09 | The board calls `last_updated` and `open_for_incident` once per incident, as designed; at 200 incidents with 10 actions each it stays within the test's bound | IV-F07 |
+| IVN-10 | MOD-05 change (RV-K6, approved at its Gate B): the overview shows a Review row and two links, and reads the review state in the same read transaction. The private read helper moved to `db.read_snapshot` (RVN-03). All MOD-04 tests pass unchanged | RV-F09 |

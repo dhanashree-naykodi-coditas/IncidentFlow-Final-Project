@@ -44,3 +44,17 @@ def transaction(conn):
         raise
     else:
         conn.commit()
+
+
+@contextmanager
+def read_snapshot(conn):
+    """All reads inside see one consistent state (IV-F08, RV export). A transaction already open is joined,
+    not ended; otherwise it is begun here and ended without changes."""
+    if conn.in_transaction:
+        yield
+        return
+    conn.execute("BEGIN")
+    try:
+        yield
+    finally:
+        conn.rollback()

@@ -18,7 +18,7 @@ def old_database(path):
     c.row_factory = sqlite3.Row
     c.execute("PRAGMA foreign_keys = ON")
     people.init_schema(c); incident_repo.init_schema(c)
-    c.executescript(repo.SCHEMA.replace(", 'action_details_changed'", ""))
+    c.executescript(repo.SCHEMA.replace(", 'action_details_changed', 'review_completed', 'review_reopened'", ""))
     c.execute("INSERT INTO person (name, password_hash, is_responder, created_at) VALUES ('Riya', 'x', 1, 't')")
     c.execute("INSERT INTO incident (title, severity, status, declared_by, declared_at, updated_at) "
               "VALUES ('Down', 'Sev2', 'investigating', 1, 't', 't')")
