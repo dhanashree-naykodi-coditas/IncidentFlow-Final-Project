@@ -16,10 +16,12 @@ Goal: demonstrate product thinking, discovery, requirements engineering, technic
 7. Do not invent facts about a client, company or users. Anything inferred is tagged `Assumed` in `docs/discovery/assumptions.md`.
 8. Never record secrets or personal data.
 
-## Session exports (mandatory)
-- The user runs `/export` themselves at the end of each session. Never generate, merge, summarise or script session exports or session records by any other method. Do not use `/fde-session-close`.
-- `sessions/` holds only the user's `/export` files, unmodified.
-- Remind the user to run `/export` before a session ends. Commit exports progressively when the user says one is saved. Push only if a remote is configured and the user confirms.
+## Session exports (mandatory; DEC-008, user-authorised 2026-12-22, supersedes DEC-005)
+- Claude exports each session automatically with the app's transcript-export tool (`export_transcript`, `self`) and, because it yields JSONL in a zip, converts it to plain text. Do not ask the user to run `/export`.
+- Save as `sessions/sessN.txt`, sequential numbering. Never overwrite an existing file. Each converted file starts with a header identifying it as a CONVERTED TRANSCRIPT, not a native `/export`.
+- Preserve all user and assistant messages in order; no summaries. Thinking blocks and app metadata are omitted and the header says so. An export covers only the conversation up to the moment it is taken; say so in the header.
+- Verify each file after creation (entries, user messages present) and report filename and method. If export is unavailable, say so; never claim success.
+- Do not use `/fde-session-close`. Commit exports progressively. Push only if a remote is configured and the user confirms.
 
 ## Workflow and gates
 | Phase | Output | Gate |
@@ -37,7 +39,7 @@ Stop at each gate, present a summary and unresolved items, and wait for explicit
 ## Structure
 - `docs/` project-level: `discovery/`, `requirements/`, `PROJECT_CONTEXT.md` (facts only), `OPEN_QUESTIONS.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `DEPENDENCIES.md`, `TRACEABILITY.md`, `PROGRESS.md`.
 - `modules/<module-name>/` only for approved modules. Mandatory files: `plan.md requirements.md spec.md design.md tasks.md tests.md review.md`. Optional (only if needed): `research.md decisions.md implementation-notes.md`.
-- `sessions/` user `/export` files only.
+- `sessions/` session transcripts (`sessN.txt`) per the Session exports rules.
 - `src/`, `tests/` do not exist until Gate B for a module.
 
 ## ID conventions
