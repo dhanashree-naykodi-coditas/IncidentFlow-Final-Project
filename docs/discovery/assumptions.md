@@ -13,3 +13,4 @@ Every inferred fact appears here as `Assumed` until the user confirms it (G1).
 | A-08 | Severity is Sev1-Sev3 with placeholder definitions. | D-011 | Client's real model differs | Assumed |
 | A-09 | Single org, simple access, no compliance regime, small data volume. | D-012 | Security/privacy design under-scoped | Assumed |
 | A-10 | An action carries a required short text, called its title, at most 200 characters (the same limit as an incident title). The client described owner, status and due date only. | D-015, MOD-03 payload list | A different field set or limit is needed | Assumed |
+| A-11 | Each of the five text fields of a review holds at most 5,000 characters (a limit I chose; the client named the fields only). | D-016, REQ-010 | A longer review needs a bigger limit; a shorter one fits less | Assumed |

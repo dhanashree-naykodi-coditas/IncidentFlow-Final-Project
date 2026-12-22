@@ -1,0 +1,57 @@
+# review: Review
+Status: **Proposed; Gate B not requested.** External checklists do not exist here (DEC-001); this is my own design-level reading, not a formal checklist run. Findings are Proposed until you agree. Critical findings block Gate B.
+
+## Reviews done
+| Review | Result |
+|---|---|
+| Requirements gap check (REQ-010, REQ-011; BR-005; EC-008; D-016) | Each maps to a module requirement and at least one test. Four wording gaps: RV-F01 to RV-F04 |
+| Consistency with MOD-01, 02, 03, 04 and 06 | Every read goes through an existing read function; follow-ups stay with MOD-02 (one owner per fact). Three small changes to complete modules are needed (MOD-03 types, MOD-04 overview, MOD-06 draft-field list): RV-F03, RV-F09, RV-F10 |
+| Security/privacy (design level) | Section below |
+| UX and accessibility (design level) | Section below |
+
+## Findings
+| ID | Finding | Severity | Proposed fix | Status |
+|---|---|---|---|---|
+| RV-F01 | REQ-010 says "after an incident, responders can complete" a review, but not from which status. D-027 makes a closed incident read-only for MOD-01, which must not stop the review, because reviews normally follow the close | Medium | OQ-31: a review can be saved once the incident is resolved or closed, and stays editable after close | Open (OQ-31) |
+| RV-F02 | EC-008 says an unfinished review is shown as "not done" but nothing says what makes one done: all five fields, some of them, or an explicit act | Medium | OQ-32: an explicit "mark complete" that needs summary and root cause; the other fields stay optional; a complete review can be reopened | Open (OQ-32) |
+| RV-F03 | REQ-009 lists the events that reach the timeline (declaration, severity, updates, action changes, resolution); the review is not named. Without events, finishing or reopening a review leaves no trace in the audit trail. Adding events changes the complete MOD-03 | Medium | OQ-33: record two events, `review_completed` and `review_reopened`; ordinary saves are not recorded (the review shows who saved last and when) | Open (OQ-33) |
+| RV-F04 | The architecture says follow-ups are Actions, but an action has no marker that makes it a follow-up of the review; REQ-007 only says actions may stay open after close | Medium | OQ-34: the review page and export list all of the incident's actions and call the open ones follow-ups still to do; no new marker on actions | Open (OQ-34) |
+| RV-F05 | Two responders editing the same free-text review would silently overwrite each other (lost update) | Medium | Version number checked on every save; the refused person sees who saved and when and keeps their text (design, tests RV-T11, T12, T29) | Proposed |
+| RV-F06 | The size limit of 5,000 characters per field and the five-field layout are my inference from D-016 and the architecture's Review entity | Low | Recorded as assumption A-11 (limit only); the fields come from REQ-010 | Proposed |
+| RV-F07 | Text edits of a review are not kept as history; only the last saver and the completion and reopening events are recorded | Low | Accept for the baseline (DEC-015 keeps the timeline as the audit trail); recording every save is possible later | Proposed |
+| RV-F08 | BR-005 (blameless) cannot be enforced by software; names also appear in the timeline as actors | Low | Hint on the form only; stated in the requirement | Proposed |
+| RV-F09 | The overview of MOD-04 must show the review state (EC-008) and link to the export: one row and one link in a complete module's template | Low | Approve with Gate B as task RV-K6 | Proposed |
+| RV-F10 | An error page gives back typed text only for the field names in `DRAFT_FIELDS` (MOD-06): the four new field names must be added | Low | One-line change and labels, task RV-K6 | Proposed |
+| RV-F11 | The export is a snapshot and can be out of date minutes later | Low | The first line says when it was made and that later changes are not included | Proposed |
+| RV-F12 | An incident reopened after a complete review leaves the review complete while the situation changed | Low | Keep the review as written and say so on the page (RV-T19); no automatic change | Proposed |
+| RV-F13 | There is no list of closed incidents that still lack a review (EC-008 is shown per incident only) | Low | Out of scope for the baseline; MOD-04's list could show it later | Proposed |
+
+## Security/privacy review (design level)
+Method and the shared findings XC-01..XC-15 are owned by `modules/incident-core/review.md`; they apply here and are not copied.
+
+Data inventory: review text (five free-text fields that may hold sensitive details about causes and customers), who saved and completed it, and the timeline and action data already readable. All readable by anyone who can reach the app (D-024), writable by responders only. The export copies all of it into a file that leaves the app.
+
+| ID | Finding | Severity | Proposed fix | Status |
+|---|---|---|---|---|
+| RV-S01 | In a plain-text export, a line inside someone's text could look like a heading or a timeline entry and mislead the reader (forged structure) | Medium | Indent every line of free text; test RV-T22 | Proposed |
+| RV-S02 | Review text is shown to many people: script injection if output is not escaped (XC-05) | Medium | Escape all output on pages; no `safe` filter; test RV-T17 | Proposed |
+| RV-S03 | The export must never be treated as a web page by the browser, and the download file name must not carry user text | Medium | `text/plain; charset=utf-8`, global `nosniff`, name `incident-<id>.txt`; test RV-T23 | Proposed |
+| RV-S04 | Actor, token and responder checks on every write; the version and the status gate are checked on the server, never trusted from the form | Medium | `responder_dep`, `csrf_dep`, actor from the session, version and status read inside the transaction (XC-03, 04, 06) | Proposed |
+| RV-S05 | Review text may contain secrets or personal data; the export spreads it | Low | The "do not paste secrets or personal data" hint (XC-07); no filtering; responsibility stays with the writer | Proposed |
+| RV-S06 | Very large form bodies | Low | The 5,000-character limit is enforced on the server for every field | Proposed |
+| RV-S07 | Bad or oversized ids in the page and export addresses | Low | The shared readable 404 (IVN-06); test RV-T24 | Proposed |
+
+## UX and accessibility review (design level)
+| ID | Finding | Severity | Proposed fix | Status |
+|---|---|---|---|---|
+| RV-U01 | Five long text fields are hard to fill from a blank box, and a placeholder disappears when typing | Medium | A visible label on each field plus one guiding question under it (for example "What happened and how was it resolved?"); never placeholder-only (XC-11) | Proposed |
+| RV-U02 | "Not done" must not rely on colour or a bare word | Medium | The state in words ("not started", "in progress", "complete") on the review page and the overview | Proposed |
+| RV-U03 | Losing typed text after a conflict or an ended session is the worst outcome for a long review | Low | Conflict and ended-session pages give the text back (RV-T12, T16) | Proposed |
+| RV-U04 | The two buttons must say what they do | Low | "Save draft" and "Save and mark complete" | Proposed |
+| RV-U05 | "Copy as text" needs the text on screen and a download | Low | The export opens as plain text in the browser (select and copy) and has a Download link | Proposed |
+| RV-U06 | A reader or a person on an unfinished incident must see why there is no form | Low | A sentence: sign in as a responder, or wait until the incident is resolved | Proposed |
+| RV-U07 | Line breaks in review text must show | Low | The stylesheet rule that keeps line breaks (IV-CR-02) | Proposed |
+| RV-U08 | Laptop width only (D-026) | Low | No narrow-screen layout | Proposed |
+
+## Result
+No Critical or High finding. Four Medium findings (RV-F01 to RV-F04) wait on your answers to OQ-31 to OQ-34; the other Medium findings are designed in. Gate B is not requested until those are answered.
