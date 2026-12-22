@@ -1,5 +1,5 @@
 # actions: Plan
-Module: MOD-02 (approved G3). Status: **Implemented** (Gate B approved 2026-12-22; built 2026-12-22; code review and Gate C pending). Structure follows CLAUDE.md; FDE workspace templates do not exist (DEC-001).
+Module: MOD-02 (approved G3). Status: **Implemented** (Gate B approved 2026-12-22; built 2026-12-22; code review done, Gate C requested). Structure follows CLAUDE.md; FDE workspace templates do not exist (DEC-001).
 
 ## Purpose
 Owns actions: follow-up tasks raised during or after an incident, each with at most one owner, a status (open/done) and an optional due date (scope: `DEPENDENCIES.md`). It records every change to the timeline through the MOD-03 `record` contract (DEC-011) and keeps working after an incident is closed (REQ-007).

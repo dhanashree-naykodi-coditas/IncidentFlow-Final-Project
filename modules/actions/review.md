@@ -72,3 +72,13 @@ Checked and no finding: every operation, rule and error row in `spec.md` is impl
 
 ### Result
 No Critical, High or Medium findings; eight Low findings (AC-CR-01 to AC-CR-08), all accepted as they are by the user on 2026-12-22 (D-030). Gate C is not requested yet.
+## Gate C request (2026-12-22)
+Evidence: a fresh run gives **170 passed, 0 failed** for the whole suite (54 new tests). All ten tasks AC-K1 to AC-K10 are Done. The code review found no Critical, High or Medium finding; the eight Low findings were accepted as they are on 2026-12-22 (D-030). Gate B decisions D-029 are built in, including the MOD-03 change (new event type, one-time rebuild of an older database, readable action wording; TL-CR-05 fixed) and the link on the incident page (AC-F05).
+Limits you would be accepting:
+- No real browser or screen-reader check (structure and text only); the date field relies on the browser's date picker.
+- The eight accepted Low findings (AC-CR-01 to AC-CR-08): among them a server error page when a bad edit targets a missing action, a due date lost when a session ends mid-edit, an unknown owner value on the create form meaning "me", and only claims tested with real threads.
+- The upgrade rebuilds the timeline table once at the first start; copy the database file first (implementation-notes AN-06).
+- Adding another timeline event type later needs the same kind of schema change (TL-N02).
+- Own review, not a formal checklist run (DEC-001).
+- MOD-04 `incident-view` and MOD-05 `review` are not documented or built; they will read actions through `get_action`, `list_for_incident` and `open_for_incident`.
+Status: **awaiting your acceptance.**
