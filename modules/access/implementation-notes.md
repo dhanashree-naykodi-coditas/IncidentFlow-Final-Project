@@ -14,3 +14,4 @@ Owner of: deviations and decisions made while building MOD-06. Spec/design chang
 | IN-08 | Dependencies are pinned in `requirements.txt`; a local `.venv` is used and is git-ignored | DEC-016, CR-05 |
 | IN-09 | HTTP is allowed only when both the Host header and the connecting address are local (stricter than the spec wording, which named only localhost) | D-023, CR-04 |
 | IN-10 | SQLite connections allow cross-thread use because each request owns its connection | CR-01 |
+| IN-11 | CR-02 risk accepted (D-025): lock-out is per name only, so an outsider can repeatedly lock a known responder out for 5 minutes. Revisit if the app is exposed beyond an internal network | AX-S08, D-024 |
