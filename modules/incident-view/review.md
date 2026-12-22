@@ -80,3 +80,13 @@ Checked and no finding: every page section, rule and error row in `spec.md` is i
 
 ### Result
 No Critical, High or Medium findings; ten Low findings (IV-CR-01 to IV-CR-10), all accepted as they are by the user on 2026-12-23 (D-032). Gate C is not requested yet.
+## Gate C request (2026-12-23)
+Evidence: a fresh run gives **208 passed, 0 failed** for the whole suite (38 new for this module). All eight tasks IV-K1 to IV-K8 are Done. The code review found no Critical, High or Medium finding; the ten Low findings were accepted as they are on 2026-12-23 (D-032). Gate B decisions D-031 are built in, including the change to the complete MOD-01 (forms moved to `/incidents/{id}/manage`, list and `/` redirect moved to this module, temporary "Actions" link dropped) and the fix for oversized ids on every page that takes an id.
+Limits you would be accepting:
+- No real browser or screen-reader check (structure and text only).
+- The ten accepted Low findings (IV-CR-01 to IV-CR-10): among them a locked-database read saying "nothing was saved", line breaks lost in updates, Cancel on the close confirmation going to the overview, change links shown on a closed incident, and times shown with microseconds.
+- The page is a snapshot with no auto-refresh (IV-F06); the board reads incidents one by one and the overview reads the whole timeline to show 20 entries (IV-F07, IV-CR-08), fine at evaluation scale (measured: 301 incidents with 3,000 actions in 0.05 s).
+- Times are UTC and labelled, which differs from ARCHITECTURE's "viewer's local time" (D-031).
+- The review and its "not done" marker come with MOD-05 (IV-F09).
+- Own review, not a formal checklist run (DEC-001).
+Status: **awaiting your acceptance.**

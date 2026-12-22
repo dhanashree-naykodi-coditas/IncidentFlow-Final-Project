@@ -1,5 +1,5 @@
 # incident-view: Plan
-Module: MOD-04 (approved G3). Status: **Implemented** (Gate B approved 2026-12-22; built 2026-12-23; code review and Gate C pending). Structure follows CLAUDE.md; FDE workspace templates do not exist (DEC-001).
+Module: MOD-04 (approved G3). Status: **Implemented** (Gate B approved 2026-12-22; built 2026-12-23; code review done, Gate C requested). Structure follows CLAUDE.md; FDE workspace templates do not exist (DEC-001).
 
 ## Purpose
 The one place where anyone in the organisation sees an incident's status, who is doing what, when it was last updated and what has happened (REQ-005, REQ-008, D-008, PP-01). It reads what MOD-01, MOD-02 and MOD-03 own and combines it; it writes nothing and owns no table (`DEPENDENCIES.md`).

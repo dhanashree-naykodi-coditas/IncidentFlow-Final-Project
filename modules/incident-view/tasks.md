@@ -1,5 +1,5 @@
 # incident-view: Tasks
-Status: Approved (Gate B, 2026-12-22). Implemented 2026-12-23 (see implementation-notes.md); code review and Gate C pending. Order follows dependencies; MOD-01, MOD-02, MOD-03 and MOD-06 are complete, so nothing waits on another module.
+Status: Approved (Gate B, 2026-12-22). Implemented 2026-12-23 (see implementation-notes.md); code review done, Gate C requested 2026-12-23. Order follows dependencies; MOD-01, MOD-02, MOD-03 and MOD-06 are complete, so nothing waits on another module.
 
 | ID | Task | Depends on | Tests | State |
 |---|---|---|---|---|
