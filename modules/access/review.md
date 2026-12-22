@@ -24,4 +24,4 @@ Status: **Gate B not requested.** External checklists do not exist here (DEC-001
 | AX-U03 | Sign-in screen accessibility | Low | Keyboard use, labelled fields (XC-11) | Proposed |
 
 ## Gate B
-Not requested. Open Critical findings: none. No High is open (AX-S05 closed by D-023); OQ-20 answered (D-024). No open question remains for Gate B. The approval line (user, date) is added only when the user approves.
+**Requested from the user 2026-12-22; awaiting approval.** Open Critical findings: none. No High is open (AX-S05 closed by D-023); OQ-20 answered (D-024). No open question remains for Gate B. Medium/Low findings stay Proposed and are carried into implementation notes if approved. The approval line (user, date) is added only when the user approves.

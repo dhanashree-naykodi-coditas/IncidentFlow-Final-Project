@@ -20,7 +20,7 @@ Single sign-on and external identity providers (DEC-012), self-registration, rol
 | Tests | `tests.md` | Drafted |
 | Tasks | `tasks.md` | Drafted |
 | Review | `review.md` | Self-review and security/UX walk-through done |
-| Gate B | `review.md` | Not requested; no open questions remain |
+| Gate B | `review.md` | Requested 2026-12-22; awaiting user approval |
 
 ## Risks
 - Most security-sensitive module; credentials over plain HTTP are addressed by D-023 (AX-S05).
