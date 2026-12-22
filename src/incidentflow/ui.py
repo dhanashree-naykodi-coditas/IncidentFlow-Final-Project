@@ -66,6 +66,11 @@ NOTICES = {
     "claimed": "You are now the lead.",
     "lead": "Lead changed.", "lead-same": "No change: that was already the lead.",
     "posted": "Update posted.",
+    "action-created": "Action added.",
+    "action-claimed": "You now own this action.",
+    "action-owner": "Owner changed.", "action-owner-same": "No change: that was already the owner.",
+    "action-status": "Status changed.", "action-status-same": "No change: the status was already that.",
+    "action-edited": "Changes saved.", "action-edited-same": "No change to the action.",
 }
 
 

@@ -97,4 +97,28 @@ def describe(entry: Entry) -> str:
         return "Details updated: " + "; ".join(parts)
     if t == "lead_changed":
         return f"Lead changed from {p.get('old') or 'nobody'} to {p.get('new') or 'nobody'}"
+    if t.startswith("action_"):
+        return _describe_action(t, p)
     return t.replace("_", " ").capitalize() + (f": {p}" if p else "")
+
+
+def _who(name) -> str:
+    return name or "nobody"
+
+
+def _describe_action(t: str, p: dict) -> str:
+    """Readable wording for MOD-02's events (TL-CR-05). Missing keys are tolerated."""
+    label = f"Action {_shown(p.get('title'))}" if p.get("title") else "Action"
+    if t == "action_created":
+        extra = f", due {p['due_date']}" if p.get("due_date") else ""
+        return f"{label} created, owner {_who(p.get('owner'))}{extra}"
+    if t == "action_owner_changed":
+        return f"{label}: owner changed from {_who(p.get('old'))} to {_who(p.get('new'))}"
+    if t == "action_status_changed":
+        return f"{label}: status changed from {p.get('old')} to {p.get('new')}"
+    if t == "action_details_changed":
+        ch = p.get("changes", {})
+        parts = [f"{k.replace('_', ' ')} changed from {_shown(v.get('old'))} to {_shown(v.get('new'))}"
+                 for k, v in ch.items()]
+        return f"{label} edited: " + "; ".join(parts)
+    return t.replace("_", " ").capitalize()

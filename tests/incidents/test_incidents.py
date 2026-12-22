@@ -151,12 +151,12 @@ def test_reassign_and_clear_lead(svc, conn, team):
         svc.reassign_lead(team["omar"], iid, 9999)                # unknown person
 
 
-# IC-T10 (open actions arrive with MOD-02; here: closing works without a review and touches nothing else)
+# IC-T10: closing works without a review; open actions are untouched (the action half is AC-T13 in tests/actions)
 def test_close_without_review(svc, conn, team):
     iid = declared(svc, team)
     put_in_status(svc, team, iid, "closed")
     assert svc.get(iid).status == "closed"
-    assert [r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE name IN ('action','review')")] == []
+    assert [r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE name = 'review'")] == []
 
 
 # IC-T11

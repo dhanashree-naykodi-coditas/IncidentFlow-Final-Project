@@ -50,7 +50,7 @@ DETAIL = ui.template("incident_detail.html", """
 <tr><th scope="row">Impact</th><td>{{ i.impact or "not recorded" }}</td></tr>
 <tr><th scope="row">Declared by</th><td>{{ i.declared_by_name }} at {{ i.declared_at }} UTC</td></tr>
 <tr><th scope="row">Fields last changed</th><td>{{ i.updated_at }} UTC</td></tr></table>
-<p><a href="/incidents/{{ i.id }}/timeline">Timeline and updates</a></p>
+<p><a href="/incidents/{{ i.id }}/timeline">Timeline and updates</a> | <a href="/incidents/{{ i.id }}/actions">Actions</a></p>
 {% if person and person.is_responder and i.status == "closed" %}<p>This incident is closed and can no longer be changed.</p>
 {% elif person and person.is_responder %}
 <h2>Change this incident</h2>

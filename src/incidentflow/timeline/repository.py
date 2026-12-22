@@ -4,7 +4,7 @@ from dataclasses import dataclass
 
 EVENT_TYPES = (
     "declared", "severity_changed", "details_changed", "status_changed", "reopened", "lead_changed",
-    "update", "action_created", "action_owner_changed", "action_status_changed",
+    "update", "action_created", "action_owner_changed", "action_status_changed", "action_details_changed",
 )
 
 SCHEMA = """
@@ -36,8 +36,34 @@ class Entry:
 
 
 def init_schema(conn) -> None:
+    """Create the table, or bring an older database up to the current event-type list first."""
+    row = conn.execute("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'timeline_event'").fetchone()
+    if row and any(f"'{t}'" not in row["sql"] for t in EVENT_TYPES):
+        _rebuild(conn)
     conn.executescript(SCHEMA)
     conn.commit()
+
+
+def _rebuild(conn) -> None:
+    """The one sanctioned rewrite of the table (D-029, TL-N02): SQLite cannot change a stored list of
+    allowed event types in place, so the table is recreated and every entry copied across unchanged
+    (same ids, times, actors, payloads). Runs in one transaction; on failure nothing changes."""
+    try:
+        conn.executescript(
+            "BEGIN;"
+            "DROP TRIGGER IF EXISTS timeline_no_update;"
+            "DROP TRIGGER IF EXISTS timeline_no_delete;"
+            "DROP INDEX IF EXISTS ix_timeline_incident;"
+            "ALTER TABLE timeline_event RENAME TO timeline_event_old;"
+            + SCHEMA +
+            "INSERT INTO timeline_event (id, incident_id, event_type, actor_person_id, occurred_at, payload) "
+            "SELECT id, incident_id, event_type, actor_person_id, occurred_at, payload FROM timeline_event_old "
+            "ORDER BY id;"
+            "DROP TABLE timeline_event_old;"
+            "COMMIT;")
+    except BaseException:
+        conn.rollback()
+        raise
 
 
 def insert(conn, incident_id, event_type, actor_id, occurred_at, payload) -> int:

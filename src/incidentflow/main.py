@@ -7,6 +7,8 @@ from fastapi.exceptions import RequestValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from . import access, ui
+from .actions import repository as action_repo
+from .actions import web as action_web
 from .access.web import SignInRequired
 from .db import connect
 from .incidents import repository as incident_repo
@@ -31,6 +33,7 @@ def create_app(db_path: str | None = None) -> FastAPI:
     access.init_schema(conn)          # people first: incidents and timeline refer to them
     incident_repo.init_schema(conn)
     timeline_repo.init_schema(conn)
+    action_repo.init_schema(conn)
     conn.close()
 
     def draft(request):               # text the person typed, kept by access.web.draft_dep
@@ -65,4 +68,5 @@ def create_app(db_path: str | None = None) -> FastAPI:
     app.include_router(ui.router)
     app.include_router(incident_web.router)
     app.include_router(timeline_web.router)
+    app.include_router(action_web.router)
     return app
