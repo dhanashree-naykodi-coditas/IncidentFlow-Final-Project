@@ -1,7 +1,7 @@
 # Architecture
-Status: **Approved at G4 by the user, 2026-12-22**, except that the language/framework is not chosen (OQ-13) and the closed/resolved state is open (OQ-14). Options and reasons for each choice are in `DECISIONS.md` (DEC-009..DEC-013); this file holds only the resulting shape. The skill's external standards checklists do not exist here (DEC-001), so no checklist review is claimed.
+Status: **Approved at G4 by the user, 2026-12-22**, with the stack chosen later in DEC-016 (OQ-13) and the closed state in D-019 (OQ-14). Options and reasons for each choice are in `DECISIONS.md` (DEC-009..DEC-016); this file holds only the resulting shape. The skill's external standards checklists do not exist here (DEC-001), so no checklist review is claimed.
 
-## Shape (DEC-009..DEC-015)
+## Shape (DEC-009..DEC-016)
 One deployable web application (modular monolith) with a single relational database. Modules MOD-01..05 (`DEPENDENCIES.md`) are code-level modules in the same process, not separate services: scale is evaluation-size (A-09) and every extra component needs a reason.
 
 | Concern | Proposed shape | Decision |
@@ -22,7 +22,7 @@ One deployable web application (modular monolith) with a single relational datab
 | Review | MOD-05 | incident_id (one per incident), summary, impact, root_cause, went_well, went_badly | Follow-ups are Actions, not copied text (one owner per fact) |
 
 Relationships: Incident 1—n Action, Incident 1—n TimelineEvent, Incident 1—0..1 Review, Person 1—n of each "who" field.
-Status transitions (REQ-012, EC-004): investigating → mitigating → resolved; resolved → reopened (back to investigating or mitigating). Whether "closed" is distinct from "resolved" is unresolved: OQ-14.
+Status transitions (REQ-012, EC-004): investigating → mitigating → resolved; resolved → reopened (back to investigating or mitigating). Then resolved → closed (D-019, REQ-013 Proposed); a resolved incident can still be reopened before closing.
 Time: all timestamps stored in UTC; shown in viewer's local time. Audit: the timeline is the audit trail (append-only, no edit/delete). Retention: keep everything (A-09); no deletion feature in baseline.
 Concurrency: first claim wins on action owner and lead (EC-001, conditional write); simultaneous updates are both kept, ordered by time (EC-007).
 

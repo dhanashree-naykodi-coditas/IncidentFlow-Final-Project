@@ -17,3 +17,8 @@ Owner of: `REQ-NNN`. Baseline approved by the user at G2, 2026-12-22. Actor is t
 | REQ-012 | A responder can record what is affected and the impact of the incident, and move it through investigating / mitigating / resolved. | D-009, D-017 | | Approved |
 
 Non-functional requirements (availability, performance, audit) are not yet defined: OQ-11.
+
+Post-baseline addition (from D-019, answers OQ-14):
+| ID | Requirement | Source | Blocked by | Status |
+|---|---|---|---|---|
+| REQ-013 | A responder can close a resolved incident; closing is recorded in the timeline and does not close open actions (BR-004). Closed is a state after resolved. | D-019 | | Proposed |

@@ -15,3 +15,4 @@ Chain: discovery statement (D-) → requirement (REQ-) → spec → design → t
 | D-016 | REQ-010 | MOD-05  | - | - | - | - | Approved |
 | D-016 | REQ-011 | MOD-05  | - | - | - | - | Approved |
 | D-009, D-013, D-017 | REQ-012 | MOD-01  | - | - | - | - | Approved |
+| D-019 | REQ-013 | MOD-01 | - | - | - | - | Proposed |

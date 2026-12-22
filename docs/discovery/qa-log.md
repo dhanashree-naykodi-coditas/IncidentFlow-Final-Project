@@ -33,3 +33,9 @@ Owner of: discovery statements (`D-NNN`). Source: structured Q&A, user acting as
 | ID | Statement (user's selection) | Question asked |
 |---|---|---|
 | D-017 | Include affected service/impact and incident status (investigating / mitigating / resolved) in the baseline. Resolves OQ-09. | OQ-09 |
+
+## Round 5 (Phase 4 follow-up, 2026-12-22)
+| ID | Statement (user's selection) | Question asked |
+|---|---|---|
+| D-018 | Stack: Python with FastAPI. Resolves OQ-13. | OQ-13 |
+| D-019 | "Closed" is a separate state after "resolved" (investigating, mitigating, resolved, closed). Resolves OQ-14. | OQ-14 |

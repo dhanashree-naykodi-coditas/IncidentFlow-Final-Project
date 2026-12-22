@@ -15,5 +15,5 @@ Owner of: every ambiguity, contradiction or gap. Status: Open / Answered / Defer
 | OQ-10 | Approve proposed handling for EC-001..EC-008? | edge-cases.md | G2 | User | Answered | Approved all (user, 2026-12-22) |
 | OQ-11 | Non-functional needs (availability, performance, audit trail, retention). Small-scale assumed (A-09). | D-012 | G4 | User | Answered | Approved as DEC-015 (2026-12-22) |
 | OQ-12 | MOD-01 and MOD-02 record events to MOD-03 (REQ-009). What mechanism (direct call, shared store, event) avoids a circular dependency? | DEPENDENCIES.md | G4 | Claude/User | Answered | DEC-011 approved 2026-12-22 |
-| OQ-13 | Does the team/client have a preferred language, framework or skill set for the build? DEC-009 cannot name a stack without it. | DEC-009 | Gate B (before MOD-01 spec / implementation) | User | Open | Not decided at G4 |
-| OQ-14 | Is "closed" a state separate from "resolved"? BR-004/EC-006 speak of closing, REQ-012 lists only investigating/mitigating/resolved. | REQ-012, BR-004 | Gate B of MOD-01 | User | Open | |
+| OQ-13 | Does the team/client have a preferred language, framework or skill set for the build? DEC-009 cannot name a stack without it. | DEC-009 | Gate B | User | Answered | Python + FastAPI (D-018, DEC-016) |
+| OQ-14 | Is "closed" a state separate from "resolved"? BR-004/EC-006 speak of closing, REQ-012 lists only investigating/mitigating/resolved. | REQ-012, BR-004 | Gate B of MOD-01 | User | Answered | Separate state after resolved (D-019); needs REQ-013 |
