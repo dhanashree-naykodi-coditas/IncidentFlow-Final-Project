@@ -12,3 +12,4 @@ Every inferred fact appears here as `Assumed` until the user confirms it (G1).
 | A-07 | No separate commander role: responders self-assign ownership. | D-010 | Ownership pain may persist without a coordinator | Assumed |
 | A-08 | Severity is Sev1-Sev3 with placeholder definitions. | D-011 | Client's real model differs | Assumed |
 | A-09 | Single org, simple access, no compliance regime, small data volume. | D-012 | Security/privacy design under-scoped | Assumed |
+| A-10 | An action carries a required short text, called its title, at most 200 characters (the same limit as an incident title). The client described owner, status and due date only. | D-015, MOD-03 payload list | A different field set or limit is needed | Assumed |
