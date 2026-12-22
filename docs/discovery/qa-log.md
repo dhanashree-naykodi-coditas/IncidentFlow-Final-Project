@@ -20,3 +20,16 @@ Owner of: discovery statements (`D-NNN`). Source: structured Q&A, user acting as
 | D-010 | Ownership: responders self-assign actions and the lead role in the tool; no separate commander persona. | OQ-03 |
 | D-011 | Severity: Sev1-Sev3, set by the declarer, changeable by anyone; definitions are placeholders until the client supplies them. | OQ-04 |
 | D-012 | Constraints: single organisation, simple access, no compliance regime, evaluation-scale data, no budget/timeline beyond this engagement. "Web app" was offered but is not a decision; technology is G4. | OQ-06 |
+
+## Round 3 (Phase 2 requirements; 2026-12-22)
+| ID | Statement (user's selection) | Question asked |
+|---|---|---|
+| D-013 | Declaration captures title, severity, declarer and time. Affected service/impact and status were not selected. | Triage data |
+| D-014 | Responders write status updates; all org members read them; no enforced cadence, only a "last updated" indicator. Resolves OQ-07. | OQ-07 |
+| D-015 | Actions: one owner, status open/done, optional due date; actions may remain open after the incident closes as follow-ups. | Actions |
+| D-016 | Post-incident: automatic timeline plus a short blameless review (summary, impact, root cause, went well/badly, follow-ups), exportable as text. | Docs |
+
+## Round 4 (2026-12-22)
+| ID | Statement (user's selection) | Question asked |
+|---|---|---|
+| D-017 | Include affected service/impact and incident status (investigating / mitigating / resolved) in the baseline. Resolves OQ-09. | OQ-09 |
