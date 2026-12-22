@@ -1,5 +1,5 @@
 # actions: Specification
-Owner of: observable behaviour of MOD-02. Status: Proposed. Points marked (D-029) follow your answers to OQ-24, OQ-25 and OQ-26.
+Owner of: observable behaviour of MOD-02. Status: Approved (Gate B, 2026-12-22). Points marked (D-029) follow your answers to OQ-24, OQ-25 and OQ-26.
 
 ## Action fields
 id, incident id, title (required, trimmed, at most 200 characters; A-10), status (open or done), owner (a person or nobody yet, D-029), due date (optional calendar date, no time of day, F-04 below), created by, created at (UTC), last changed (UTC). Storage: `design.md`.

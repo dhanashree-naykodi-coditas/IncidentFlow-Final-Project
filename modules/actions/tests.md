@@ -1,5 +1,5 @@
 # actions: Tests
-Owner of: scenarios and (later) results. Status: Proposed. No tests are run before implementation. Scenarios marked D-029 follow your answers to OQ-24..26.
+Owner of: scenarios and (later) results. Status: Approved (Gate B, 2026-12-22). No tests are run before implementation. Scenarios marked D-029 follow your answers to OQ-24..26.
 
 | ID | Scenario | Expected | Covers |
 |---|---|---|---|

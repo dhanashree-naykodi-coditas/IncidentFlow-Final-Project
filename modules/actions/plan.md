@@ -1,5 +1,5 @@
 # actions: Plan
-Module: MOD-02 (approved G3). Status: **Proposed** (drafted 2026-12-22; Gate B requested 2026-12-22, awaiting your decision). Structure follows CLAUDE.md; FDE workspace templates do not exist (DEC-001).
+Module: MOD-02 (approved G3). Status: **Approved** (drafted 2026-12-22; Gate B approved by the user 2026-12-22). Structure follows CLAUDE.md; FDE workspace templates do not exist (DEC-001).
 
 ## Purpose
 Owns actions: follow-up tasks raised during or after an incident, each with at most one owner, a status (open/done) and an optional due date (scope: `DEPENDENCIES.md`). It records every change to the timeline through the MOD-03 `record` contract (DEC-011) and keeps working after an incident is closed (REQ-007).
@@ -21,7 +21,7 @@ Incident lifecycle and lead role (MOD-01), the timeline itself (MOD-03), combine
 | Tests | `tests.md` | Drafted |
 | Tasks | `tasks.md` | Drafted |
 | Review | `review.md` | Self-review, security/privacy and UX reviews done (design level) |
-| Gate B | `review.md` | Requested 2026-12-22, awaiting your decision |
+| Gate B | `review.md` | Approved by the user 2026-12-22 |
 
 ## Risks
 - The owner rule is worded two ways in the approved baseline; D-029 reads BR-003 as "never more than one owner" (keep in mind if the client says otherwise).

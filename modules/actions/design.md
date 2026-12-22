@@ -1,5 +1,5 @@
 # actions: Design
-Owner of: how MOD-02 is built. Status: Proposed. Stack DEC-016, store DEC-010, event recording DEC-011, access DEC-012. The patterns below are the ones MOD-01 and MOD-03 ended up with after their code reviews; this module reuses them from the start.
+Owner of: how MOD-02 is built. Status: Approved (Gate B, 2026-12-22). Stack DEC-016, store DEC-010, event recording DEC-011, access DEC-012. The patterns below are the ones MOD-01 and MOD-03 ended up with after their code reviews; this module reuses them from the start.
 
 ## Structure
 | Part | Responsibility |

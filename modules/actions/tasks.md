@@ -1,5 +1,5 @@
 # actions: Tasks
-Status: Proposed. Gate B requested 2026-12-22, awaiting your decision; nothing is built. Order follows dependencies. MOD-01, MOD-03 and MOD-06 are complete, so nothing here waits on another module except the MOD-03 change in AC-K1 (unblocked: D-029).
+Status: Approved (Gate B, 2026-12-22). Gate B approved by the user 2026-12-22; nothing is built yet. Order follows dependencies. MOD-01, MOD-03 and MOD-06 are complete, so nothing here waits on another module except the MOD-03 change in AC-K1 (unblocked: D-029).
 
 | ID | Task | Depends on | Tests | State |
 |---|---|---|---|---|
