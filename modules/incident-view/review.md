@@ -90,3 +90,4 @@ Limits you would be accepting:
 - The review and its "not done" marker come with MOD-05 (IV-F09).
 - Own review, not a formal checklist run (DEC-001).
 Status: **awaiting your acceptance.**
+Gate C accepted by the user in chat, 2026-12-23. Module complete. Accepted limits and open items are those listed in the Gate C request above.
