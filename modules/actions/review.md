@@ -82,3 +82,4 @@ Limits you would be accepting:
 - Own review, not a formal checklist run (DEC-001).
 - MOD-04 `incident-view` and MOD-05 `review` are not documented or built; they will read actions through `get_action`, `list_for_incident` and `open_for_incident`.
 Status: **awaiting your acceptance.**
+Gate C accepted by the user in chat, 2026-12-22. Module complete. Accepted limits and open items are those listed in the Gate C request above.
