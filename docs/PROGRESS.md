@@ -12,4 +12,4 @@ Updated: 2026-12-22
 | 6 Implementation | — | MOD-06 `access` complete (Gate C accepted). MOD-01 `incident-core` and MOD-03 `timeline` implemented 2026-12-22, 96 tests pass in total; code review done and Medium/Low fixes applied 2026-12-22 (116 tests pass); IC-CR-04, TL-CR-03 and TL-CR-06 accepted by you (D-028); Gate C accepted by you 2026-12-22 for both (complete). MOD-02, MOD-04, MOD-05 not started (no docs) |
 | 7 Verification | Gate C | Not started |
 
-Session exports in `sessions/` per DEC-008: sess1.txt, sess2.txt (native `/export`); sess3.txt, sess4.txt, sess5.txt, sess6.txt (converted transcripts). sess4, sess5 and sess6 all come from the app session "Project structure setup", each exported at a later point, so sess6.txt (up to MOD-03 Gate B approval) contains the earlier two.
+Session exports in `sessions/` per DEC-008: sess1.txt, sess2.txt (native `/export`); sess3.txt, sess4.txt, sess5.txt, sess6.txt, sess7.txt (converted transcripts). sess4 to sess7 all come from the app session "Project structure setup", each exported at a later point, so sess6.txt (up to MOD-03 Gate B approval) contains the earlier two.
