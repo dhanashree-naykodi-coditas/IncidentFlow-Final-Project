@@ -19,4 +19,4 @@ Owner of: scenarios and (later) results. Status: Approved (Gate B, 2026-12-22). 
 | AX-T14 | Open every read page without signing in; then attempt any write without signing in | Reads work; writes rejected | R04, D-024 |
 | AX-T15 | Sign-in requested over plain HTTP on a non-localhost host; same on localhost | Refused; allowed | D-023, AX-S05 |
 
-Results (2026-12-22, `pytest tests`): **17 passed, 0 failed** (AX-T01..T15 plus two extra checks: cookie flags/sign-out and markup escaping). Limits of AX-T07 and AX-T13: see `implementation-notes.md` IN-06. A first run of AX-T10 failed because of a mistake in the test itself (not the code); it was corrected and re-run.
+Results (2026-12-22, `pytest tests`): **24 passed, 0 failed** after the code-review fixes (earlier run: 17 passed; the 7 added tests are CR-01 concurrency x2, CR-04, CR-06 x2, CR-07, CR-08). Earlier run: 17 passed, 0 failed (AX-T01..T15 plus two extra checks: cookie flags/sign-out and markup escaping). Limits of AX-T07 and AX-T13: see `implementation-notes.md` IN-06. A first run of AX-T10 failed because of a mistake in the test itself (not the code); it was corrected and re-run.

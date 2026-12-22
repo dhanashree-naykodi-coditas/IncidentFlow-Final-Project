@@ -11,4 +11,6 @@ Owner of: deviations and decisions made while building MOD-06. Spec/design chang
 | IN-05 | Shared pieces created for later modules: `incidentflow/db.py` (connection, UTC helpers) and `incidentflow/main.py` (app factory) | DEC-010 |
 | IN-06 | Tests AX-T13 (keyboard use) check page structure (labels, landmarks), not a real keyboard session; AX-T07 checks stored data, not log output | AX-T07, AX-T13 |
 | IN-07 | The administrator script prints a generated password once to the terminal; it is never written to a file | AX-S07 |
-| IN-08 | Dependencies are in `requirements.txt`; a local `.venv` is used and is git-ignored | DEC-016 |
+| IN-08 | Dependencies are pinned in `requirements.txt`; a local `.venv` is used and is git-ignored | DEC-016, CR-05 |
+| IN-09 | HTTP is allowed only when both the Host header and the connecting address are local (stricter than the spec wording, which named only localhost) | D-023, CR-04 |
+| IN-10 | SQLite connections allow cross-thread use because each request owns its connection | CR-01 |

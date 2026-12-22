@@ -10,7 +10,9 @@ from ..db import connect
 from .service import AccessService, NotAllowed, SignInError, Throttled
 
 COOKIE = "session"
+NO_STORE = {"Cache-Control": "no-store"}  # pages may carry a token (CR-08)
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "[::1]"}
+LOCAL_PEERS = {"127.0.0.1", "::1"}
 
 _env = Environment(autoescape=True)  # all output escaped (XC-05)
 _PAGE = _env.from_string("""<!doctype html>
@@ -65,14 +67,20 @@ def csrf_dep(request: Request, csrf_token: str = Form(""), svc: AccessService = 
 
 
 def _secure_enough(request: Request) -> bool:
-    return request.url.scheme == "https" or (request.url.hostname or "") in LOCAL_HOSTS
+    """HTTPS, or plain HTTP only when both the Host and the connecting address are local.
+    The Host header alone is client-controlled, so the peer address is checked too (CR-04)."""
+    if request.url.scheme == "https":
+        return True
+    peer = request.client.host if request.client else ""
+    return (request.url.hostname or "") in LOCAL_HOSTS and peer in LOCAL_PEERS
 
 
 @router.get("/signin", response_class=HTMLResponse)
 def signin_page(request: Request, svc: AccessService = Depends(get_service)):
     sid = request.cookies.get(COOKIE)
     person = svc.current_person(sid)
-    return _PAGE.render(person=person, token=svc.issue_token(sid), error=None)
+    return HTMLResponse(_PAGE.render(person=person, token=svc.issue_token(sid), error=None),
+                        headers=NO_STORE)
 
 
 @router.post("/signin", response_class=HTMLResponse)
@@ -83,9 +91,9 @@ def signin(request: Request, name: str = Form(""), password: str = Form(""),
     try:
         sid = svc.sign_in(name, password, old_session_id=request.cookies.get(COOKIE))
     except Throttled as e:
-        return HTMLResponse(_PAGE.render(person=None, token=None, error=str(e)), status_code=429)
+        return HTMLResponse(_PAGE.render(person=None, token=None, error=str(e)), status_code=429, headers=NO_STORE)
     except SignInError as e:
-        return HTMLResponse(_PAGE.render(person=None, token=None, error=str(e)), status_code=401)
+        return HTMLResponse(_PAGE.render(person=None, token=None, error=str(e)), status_code=401, headers=NO_STORE)
     resp = RedirectResponse("/signin", status_code=303)
     resp.set_cookie(COOKIE, sid, httponly=True, samesite="lax",
                     secure=request.url.scheme == "https", max_age=12 * 3600)

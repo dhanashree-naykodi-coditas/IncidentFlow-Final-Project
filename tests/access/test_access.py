@@ -3,7 +3,7 @@ import re
 from pathlib import Path
 
 import pytest
-from fastapi import Depends, FastAPI, Form
+from fastapi import Depends, Form
 from fastapi.testclient import TestClient
 
 from incidentflow import access
@@ -11,7 +11,10 @@ from incidentflow.access import NotAllowed, SignInError, Throttled, admin
 from incidentflow.access import repository as repo
 from incidentflow.access.passwords import hash_password, verify_password
 from incidentflow.access.service import GENERIC_FAILURE
+from incidentflow.db import connect
 from incidentflow.main import create_app
+
+LOCAL = ("127.0.0.1", 50000)
 
 
 def signin(client, name, password):
@@ -83,11 +86,22 @@ def make_toy_app(db_path):
     return app
 
 
+def session_token(db_path, sid):
+    conn = connect(db_path)
+    try:
+        return repo.get_session(conn, sid)["token"]
+    finally:
+        conn.close()
+
+
+def toy_client(db_path, base="http://localhost", peer=LOCAL):
+    return TestClient(make_toy_app(db_path), base_url=base, client=peer)
+
+
 def signed_in_client(db_path, name, password, base="http://localhost"):
-    c = TestClient(make_toy_app(db_path), base_url=base)
+    c = toy_client(db_path, base)
     assert signin(c, name, password).status_code == 303
-    token = repo.get_session(__import__("incidentflow.db", fromlist=["connect"]).connect(db_path),
-                             c.cookies.get("session"))["token"]
+    return c, session_token(db_path, c.cookies.get("session"))
     return c, token
 
 
@@ -115,7 +129,7 @@ def test_state_change_needs_valid_token(db_path, people, pw):
     assert c.post("/write", data={}).status_code == 403
     assert c.post("/write", data={"csrf_token": "wrong"}).status_code == 403
     assert c.post("/write", data={"csrf_token": token}).status_code == 200
-    anon = TestClient(make_toy_app(db_path), base_url="http://localhost")
+    anon = toy_client(db_path)
     assert anon.post("/write", data={"csrf_token": token}).status_code == 403
 
 
@@ -168,7 +182,7 @@ def test_sign_in_page_labels_and_roles(client):
 
 # AX-T14
 def test_reads_open_writes_need_sign_in(db_path, people, pw):
-    anon = TestClient(make_toy_app(db_path), base_url="http://localhost")
+    anon = toy_client(db_path)
     assert anon.get("/read").status_code == 200
     assert anon.get("/signin").status_code == 200
     assert anon.post("/write-no-csrf").status_code == 403
@@ -180,13 +194,19 @@ def test_reads_open_writes_need_sign_in(db_path, people, pw):
 # AX-T15
 def test_https_required_off_localhost(db_path, people, pw):
     app = create_app(db_path)
-    plain = TestClient(app, base_url="http://intranet.example")
+    plain = TestClient(app, base_url="http://intranet.example", client=("10.0.0.5", 1234))
     assert signin(plain, "Riya", pw["resp"]).status_code == 403
-    tls = TestClient(app, base_url="https://intranet.example")
+    tls = TestClient(app, base_url="https://intranet.example", client=("10.0.0.5", 1234))
     r = signin(tls, "Riya", pw["resp"])
     assert r.status_code == 303 and "secure" in r.headers["set-cookie"].lower()
-    local = TestClient(app, base_url="http://127.0.0.1")
+    local = TestClient(app, base_url="http://127.0.0.1", client=LOCAL)
     assert signin(local, "Riya", pw["resp"]).status_code == 303
+
+
+# CR-04: a forged Host header from a non-local address does not bypass the HTTPS rule
+def test_forged_localhost_host_from_remote_peer_is_refused(db_path, people, pw):
+    forged = TestClient(create_app(db_path), base_url="http://localhost", client=("10.0.0.5", 1234))
+    assert signin(forged, "Riya", pw["resp"]).status_code == 403
 
 
 # Extra: cookie flags (AX-S04), output escaping (XC-05), sign-out
@@ -207,3 +227,27 @@ def test_cookie_flags_and_sign_out(db_path, people, pw):
 def test_error_page_escapes_markup(client):
     r = signin(client, "<script>alert(1)</script>", "x" * 12)
     assert r.status_code == 401 and "<script>" not in r.text
+
+
+# CR-08
+def test_token_pages_are_not_cached(client):
+    assert client.get("/signin").headers["cache-control"] == "no-store"
+    assert signin(client, "Riya", "wrong-password-1").headers["cache-control"] == "no-store"
+
+
+# CR-06
+def test_names_are_unique_ignoring_case(conn, people):
+    with pytest.raises(ValueError, match="already exists"):
+        admin.create_person(conn, "riya", None)
+
+
+def test_sign_in_name_is_case_insensitive(svc, people, pw):
+    assert svc.current_person(svc.sign_in("RIYA", pw["resp"])).name == "Riya"
+
+
+# CR-07
+def test_admin_cli_duplicate_name_is_a_clear_error(db_path, people, capsys):
+    assert admin.main(["--db", db_path, "create", "Riya"]) == 1
+    err = capsys.readouterr().err
+    assert "already exists" in err and "Traceback" not in err
+    assert admin.main(["--db", db_path, "deactivate", "Nobody"]) == 1

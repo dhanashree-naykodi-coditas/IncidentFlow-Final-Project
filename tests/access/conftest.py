@@ -10,6 +10,9 @@ from incidentflow.db import connect
 from incidentflow.main import create_app
 
 
+LOCAL = ("127.0.0.1", 50000)  # connecting address used by tests unless stated
+
+
 class Clock:
     def __init__(self):
         self.t = datetime(2026, 12, 22, 12, 0, tzinfo=timezone.utc)
@@ -58,4 +61,4 @@ def people(conn, pw):
 
 @pytest.fixture
 def client(db_path, people):
-    return TestClient(create_app(db_path), base_url="http://localhost")
+    return TestClient(create_app(db_path), base_url="http://localhost", client=LOCAL)

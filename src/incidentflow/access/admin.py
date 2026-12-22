@@ -6,6 +6,7 @@ A generated password is printed once and never stored in plain text or committed
 """
 import argparse
 import secrets
+import sqlite3
 import sys
 
 from ..db import connect, iso, utcnow
@@ -16,7 +17,10 @@ from .passwords import hash_password
 def create_person(conn, name, password=None, is_responder=False):
     generated = password is None
     password = password or secrets.token_urlsafe(12)
-    pid = repo.add_person(conn, name, hash_password(password), is_responder, iso(utcnow()))
+    try:
+        pid = repo.add_person(conn, name, hash_password(password), is_responder, iso(utcnow()))
+    except sqlite3.IntegrityError:
+        raise ValueError(f"a person named '{name.strip()}' already exists") from None
     return pid, (password if generated else None)
 
 
@@ -50,6 +54,16 @@ def main(argv=None):
     a = ap.parse_args(argv)
     conn = connect(a.db)
     repo.init_schema(conn)
+    try:
+        return _run(a, conn)
+    except (ValueError, KeyError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    finally:
+        conn.close()
+
+
+def _run(a, conn):
     if a.cmd == "create":
         _, pw = create_person(conn, a.name, is_responder=a.responder)
         print(f"created {a.name}; one-time password: {pw}")

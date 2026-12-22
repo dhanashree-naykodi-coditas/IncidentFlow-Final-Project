@@ -45,11 +45,15 @@ def init_schema(conn: sqlite3.Connection) -> None:
 
 
 def add_person(conn, name, password_hash, is_responder, created_at) -> int:
-    cur = conn.execute(
-        "INSERT INTO person (name, password_hash, is_responder, created_at) VALUES (?,?,?,?)",
-        (name.strip(), password_hash, int(is_responder), created_at),
-    )
-    conn.commit()
+    try:
+        cur = conn.execute(
+            "INSERT INTO person (name, password_hash, is_responder, created_at) VALUES (?,?,?,?)",
+            (name.strip(), password_hash, int(is_responder), created_at),
+        )
+        conn.commit()
+    except sqlite3.Error:
+        conn.rollback()   # a failed insert must not leave a transaction (and a lock) open
+        raise
     return cur.lastrowid
 
 
