@@ -1,5 +1,5 @@
 # timeline: Design
-Owner of: how MOD-03 is built. Status: Proposed. Stack DEC-016, store DEC-010, event recording DEC-011, access DEC-012. Data model: `docs/ARCHITECTURE.md` (TimelineEvent).
+Owner of: how MOD-03 is built. Status: Approved (Gate B, 2026-12-22). Stack DEC-016, store DEC-010, event recording DEC-011, access DEC-012. Data model: `docs/ARCHITECTURE.md` (TimelineEvent).
 
 ## Structure
 | Part | Responsibility |

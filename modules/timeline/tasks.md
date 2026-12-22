@@ -1,5 +1,5 @@
 # timeline: Tasks
-Status: Proposed. Blocked until Gate B. Build order: MOD-01 domain and table first, then these, so `record` exists before MOD-01's event-recording task (incident-core IC-K4).
+Status: Approved (Gate B, 2026-12-22). Gate B approved; implementation not started. Build order: MOD-01 domain and table first, then these, so `record` exists before MOD-01's event-recording task (incident-core IC-K4).
 
 | ID | Task | Depends on | Tests | State |
 |---|---|---|---|---|

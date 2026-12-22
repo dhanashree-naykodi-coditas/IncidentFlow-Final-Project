@@ -1,5 +1,5 @@
 # timeline: Requirements
-Owner of: module-level refinements only. Project requirements stay in `docs/requirements/` and are referenced by ID. Status: Proposed.
+Owner of: module-level refinements only. Project requirements stay in `docs/requirements/` and are referenced by ID. Status: Approved (Gate B, 2026-12-22).
 
 | ID | Refines | Statement | Status |
 |---|---|---|---|

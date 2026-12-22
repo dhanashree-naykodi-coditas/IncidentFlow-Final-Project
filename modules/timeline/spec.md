@@ -1,5 +1,5 @@
 # timeline: Specification
-Owner of: behaviour of MOD-03 and the `record` contract. Status: Proposed (module Gate B pending). The `record` contract and the points formerly marked OQ-17 were accepted by the user 2026-12-22 (D-021).
+Owner of: behaviour of MOD-03 and the `record` contract. Status: Approved (Gate B, 2026-12-22). The `record` contract and the points formerly marked OQ-17 were accepted by the user 2026-12-22 (D-021).
 
 ## Entry fields
 id (increasing), incident id, event type, actor (person), occurred_at (UTC, set by the system, never by the caller or browser), payload (structured old/new values, or update text).

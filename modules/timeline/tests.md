@@ -1,5 +1,5 @@
 # timeline: Tests
-Owner of: scenarios and (later) results. Status: Proposed. No tests are run before Gate B.
+Owner of: scenarios and (later) results. Status: Approved (Gate B, 2026-12-22). No tests are run before implementation.
 
 | ID | Scenario | Expected | Covers |
 |---|---|---|---|

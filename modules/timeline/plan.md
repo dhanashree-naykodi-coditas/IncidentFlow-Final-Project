@@ -1,5 +1,5 @@
 # timeline: Plan
-Module: MOD-03 (approved G3). Status: **Proposed** (Gate B requested 2026-12-22, awaiting approval). Structure follows CLAUDE.md; FDE workspace templates do not exist (DEC-001).
+Module: MOD-03 (approved G3). Status: **Approved** (Gate B approved by the user 2026-12-22; implementation not started). Structure follows CLAUDE.md; FDE workspace templates do not exist (DEC-001).
 
 ## Purpose
 Owns status updates and the automatic, append-only event timeline (scope: `DEPENDENCIES.md`). It also owns the `record` contract that other modules use to write events (DEC-011), which resolves OQ-15 (D-021).
@@ -21,7 +21,7 @@ Combined read view (MOD-04), review and text export (MOD-05), action logic (MOD-
 | Tests | `tests.md` | Drafted |
 | Tasks | `tasks.md` | Drafted |
 | Review | `review.md` | Self-review done; security/privacy and UX reviews not run |
-| Gate B | `review.md` | Requested 2026-12-22; awaiting user approval |
+| Gate B | `review.md` | Approved by the user 2026-12-22 |
 
 ## Risks
 - Every other module depends on `record`; changing it later costs more than any other interface.
