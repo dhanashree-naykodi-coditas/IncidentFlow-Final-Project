@@ -25,3 +25,24 @@ Status: **Gate B approved by the user, 2026-12-22.** External checklists do not 
 
 ## Gate B
 **Approved by the user in chat, 2026-12-22.** Open Critical findings: none. No High is open (AX-S05 closed by D-023); OQ-20 answered (D-024). No open question remains for Gate B. Medium/Low findings stay Proposed and are carried into implementation notes if approved. Approval line: user, 2026-12-22.
+
+## Code review (2026-12-22)
+Scope: `src/incidentflow/` (access, db, main) and `tests/access/` against `spec.md`, `design.md`, `tasks.md`. Own review, not a formal checklist run (DEC-001). I did not change the code. Tests: 17 passed. Besides the unit tests I ran 64 concurrent sign-ins against a real running server, which exposed CR-01.
+
+| ID | Where | Finding | Severity | Proposed fix | Status |
+|---|---|---|---|---|---|
+| CR-01 | `db.py:7`, `web.py:40` (get_service) | **Sign-in fails under concurrent use.** Each request opens a SQLite connection in one worker thread and FastAPI may use it in another, which raises `sqlite3.ProgrammingError: objects created in a thread can only be used in that same thread`. In the run, 47 of 64 concurrent sign-ins timed out and the rest worked. The 17 tests missed it because the test client is single-threaded | **High** | Open the connection with `check_same_thread=False` (safe: one connection per request, never shared), and add a concurrency test that fails before the fix | Open |
+| CR-02 | `service.py:66`, spec rule on 5 failures | Anyone who can reach the app (reading is open, D-024) can lock a known responder out by failing 5 sign-ins, and repeat every 5 minutes, including during an incident | **Medium** | Throttle per name and client address, or accept the risk; needs your decision | Open, user decision |
+| CR-03 | `repository.py:96` | Failed attempts for any made-up name are stored and only cleared on a successful sign-in, so the table can grow without limit | Medium | Delete rows older than the window on each check; cap name length | Open |
+| CR-04 | `web.py:67` | The HTTPS check trusts the Host header, which a client controls; a request claiming `Host: localhost` passes. It only protects honest users from typing credentials over HTTP, so impact is low | Low | Also require the connecting address to be local | Open |
+| CR-05 | `requirements.txt` | Dependencies are unpinned, so a later install may behave differently | Low | Pin versions after the first stable run | Open |
+| CR-06 | `tests/access/test_access.py` | Test helper repeats a `__import__` hack and leaves connections open; no test for names differing only by case | Low | Tidy; add the case test | Open |
+| CR-07 | `admin.py:16` | Creating a duplicate name ends in a raw database error | Low | Catch it and print a clear message | Open |
+| CR-08 | `web.py` pages | Pages that carry a token have no `Cache-Control: no-store` | Low | Add the header | Open |
+| CR-09 | `service.py:95` | `list_people` does not check sign-in although the spec lists "signed-in person"; no route exposes it today | Low | Decide when a module uses it; D-024 makes names public anyway | Noted |
+
+Verified without findings: spec behaviour for sign-in, sign-out, session expiry, fixation, responder check, token check, throttle timing, HTTPS rule and escaping; passwords are only stored as salted scrypt hashes; no secrets in code or docs; no unapproved dependencies (fastapi, uvicorn, jinja2, python-multipart, httpx, pytest all follow DEC-016 or the tests).
+
+### Gate C status
+**Not passable:** one High finding (CR-01) is open. Gate C also needs your decision on CR-02. Medium/Low items may be accepted or fixed.
+
