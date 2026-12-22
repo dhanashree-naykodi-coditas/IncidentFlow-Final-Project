@@ -1,5 +1,5 @@
 # actions: Review
-Status: **Proposed. Gate B not requested.** External checklists do not exist here (DEC-001); this is my own design-level reading, not a formal checklist run. Findings are Proposed until you agree. Critical findings block Gate B.
+Status: **Proposed. Gate B requested 2026-12-22, awaiting your decision.** External checklists do not exist here (DEC-001); this is my own design-level reading, not a formal checklist run. Findings are Proposed until you agree. Critical findings block Gate B.
 
 ## Reviews done
 | Review | Result |
@@ -45,5 +45,11 @@ Data inventory: action titles (free text, may hold sensitive details), owner nam
 ## Result
 No Critical or High findings. The three Medium questions were answered by you as D-029 (OQ-24, OQ-25, OQ-26). Medium security and UX findings (AC-S01, AC-U01, AC-U02) are designed in. Low findings are proposed to be accepted as they are when you approve Gate B.
 
-## Gate B
-Not requested. The approval line (user, date) is added here only when you approve.
+## Gate B request (2026-12-22)
+**Awaiting your decision.** State:
+- Documents: all seven present (`plan`, `requirements`, `spec`, `design`, `tests`, `tasks`, `review`), written to the approved baseline and your answers D-029.
+- Questions: none open. OQ-24, OQ-25, OQ-26 answered (D-029); assumption A-10 (action title, at most 200 characters) is recorded as Assumed.
+- Findings: no Critical or High. AC-F01 to AC-F03 closed. Proposed and designed in if you approve: Medium AC-S01, AC-U01, AC-U02. Proposed to be accepted as they are: Low AC-F04 to AC-F09, AC-S02, AC-S03, AC-U03 to AC-U05.
+- Dependencies: MOD-01, MOD-03 and MOD-06 are built and accepted. One change to a complete module is part of this work: task AC-K1 adds the event type `action_details_changed` (and the due date in the `action_created` payload) to MOD-03, including how an existing database gets the new type (TL-N02). A one-line link on the incident page also touches MOD-01 (AC-F05).
+- Limits: my own design-level review, not a formal checklist run (DEC-001); no code exists yet.
+Approving also approves the proposals listed above, the MOD-03 change in AC-K1 and the AC-F07 repository-read pattern (as accepted for MOD-03 in D-028). The approval line (user, date) is added here only when you approve.
