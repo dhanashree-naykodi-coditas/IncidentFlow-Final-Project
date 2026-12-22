@@ -6,7 +6,7 @@ Owns the incident record and its lifecycle (see `DEPENDENCIES.md` for the module
 
 ## Dependencies
 - Needs: none (`DEPENDENCIES.md`).
-- Records events to MOD-03 through the `record` contract (DEC-011). That contract is owned by MOD-03 and is not yet written: OQ-15.
+- Records events to MOD-03 through the `record` contract (DEC-011), owned by MOD-03 and accepted in D-021.
 - Stack and data store: DEC-010, DEC-016.
 
 ## Out of scope
@@ -21,8 +21,7 @@ Actions (MOD-02), status updates and timeline storage (MOD-03), combined read vi
 | Tests | `tests.md` | Drafted |
 | Tasks | `tasks.md` | Drafted |
 | Review | `review.md` | Self-review done; security/privacy and UX reviews not yet run |
-| Gate B | `review.md` | Not requested; waits on OQ-15 and the pending reviews |
+| Gate B | `review.md` | Not requested; waits on the pending reviews |
 
 ## Risks
-- MOD-01 cannot be fully specified until the MOD-03 `record` contract exists (OQ-15).
 - Placeholder severity criteria (OQ-08) appear in the UI text.

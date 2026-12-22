@@ -1,5 +1,5 @@
 # timeline: Specification
-Owner of: behaviour of MOD-03 and the `record` contract. Status: Proposed. Items marked **(OQ-17)** are proposals awaiting the user.
+Owner of: behaviour of MOD-03 and the `record` contract. Status: Proposed (module Gate B pending). The `record` contract and the points formerly marked OQ-17 were accepted by the user 2026-12-22 (D-021).
 
 ## Entry fields
 id (increasing), incident id, event type, actor (person), occurred_at (UTC, set by the system, never by the caller or browser), payload (structured old/new values, or update text).
@@ -18,7 +18,7 @@ id (increasing), incident id, event type, actor (person), occurred_at (UTC, set 
 | action_owner_changed | MOD-02 | action id, old, new owner |
 | action_status_changed | MOD-02 | action id, old, new |
 
-## `record` contract (proposed answer to OQ-15)
+## `record` contract (accepted, OQ-15)
 | Item | Definition |
 |---|---|
 | Inputs | incident id, event type, actor, payload |
@@ -30,9 +30,9 @@ id (increasing), incident id, event type, actor (person), occurred_at (UTC, set 
 ## Operations
 | Operation | Who | Rules |
 |---|---|---|
-| post_update | responder | text required, non-empty, at most 2000 characters **(OQ-17)**; incident must not be closed **(OQ-17)**; written as an `update` entry |
+| post_update | responder | text required, non-empty, at most 2000 characters; incident must not be closed; written as an `update` entry |
 | list_entries | any org member | all entries of an incident, ordered by occurred_at then id |
-| last_updated | any org member | time of the latest `update` entry; if none, the declaration time **(OQ-17)** |
+| last_updated | any org member | time of the latest `update` entry; if none, the declaration time |
 
 ## Rules
 - Entries cannot be edited or deleted. A correction is a new update.
@@ -42,5 +42,5 @@ id (increasing), incident id, event type, actor (person), occurred_at (UTC, set 
 | Case | Behaviour |
 |---|---|
 | Blank or too-long text | Rejected naming the problem; nothing saved |
-| Closed incident | Rejected with the reason **(OQ-17)** |
+| Closed incident | Rejected with the reason |
 | Non-responder posts | Rejected; reading still works |

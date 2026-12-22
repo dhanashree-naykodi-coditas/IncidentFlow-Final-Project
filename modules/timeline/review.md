@@ -13,8 +13,8 @@ Security/privacy (`fde-security-privacy-review`) and UX (`fde-uiux-review`).
 ## Findings
 | ID | Finding | Severity | Status |
 |---|---|---|---|
-| TL-F01 | `record` contract is a proposal; MOD-01 (and later MOD-02) depend on it | High | Open, OQ-15 awaiting user |
-| TL-F02 | "Last updated" meaning, update length limit and posting on closed incidents are proposals | Medium | Open, OQ-17 |
+| TL-F01 | `record` contract is a proposal; MOD-01 (and later MOD-02) depend on it | High | Closed: accepted D-021 |
+| TL-F02 | "Last updated" meaning, update length limit and posting on closed incidents are proposals | Medium | Closed: accepted D-021 |
 | TL-F03 | MOD-02 event names (`action_*`) are not yet confirmed by an MOD-02 spec | Medium | Open; settle when MOD-02 is drafted |
 | TL-F04 | Free-text updates may hold sensitive data; no filtering in baseline | Low | Noted; for the security review |
 

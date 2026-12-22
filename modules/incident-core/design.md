@@ -20,5 +20,5 @@ id (integer key), title, severity (constrained to three values), status (constra
 
 ## Interfaces
 - Provides to MOD-02..05: read an incident by id; check an incident exists and its status.
-- Requires from MOD-03: `record` contract (OQ-15).
+- Requires from MOD-03: `record` contract (D-021).
 - Requires from access layer: current person and responder flag.

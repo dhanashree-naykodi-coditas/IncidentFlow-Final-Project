@@ -13,7 +13,7 @@ Security/privacy (`fde-security-privacy-review`) and UX (`fde-uiux-review`). Bot
 ## Findings
 | ID | Finding | Severity | Status |
 |---|---|---|---|
-| IC-F01 | MOD-03 `record` contract is not written, so MOD-01's event behaviour cannot be fully verified | High (not Critical: blocks IC-K4, not the spec) | Open, OQ-15 |
+| IC-F01 | MOD-03 `record` contract is not written, so MOD-01's event behaviour cannot be fully verified | High (not Critical: blocks IC-K4, not the spec) | Closed: contract accepted D-021 |
 | IC-F02 | Unspecified: initial status, backward status moves, reopen of closed, lead reassignment rules | Medium | Closed: answered D-020 |
 | IC-F03 | EC-005 (duplicates) has no behaviour here beyond "no merge"; manual note is a MOD-03 update | Low | Noted |
 | IC-F04 | Severity criteria are placeholders | Low | Open, OQ-08 |
