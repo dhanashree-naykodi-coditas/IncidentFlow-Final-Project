@@ -1,5 +1,5 @@
 # access: Plan
-Module: MOD-06 (added by the user, D-022). Status: **Approved** (Gate B approved by the user 2026-12-22; implementation not started). Structure follows CLAUDE.md; FDE templates do not exist (DEC-001).
+Module: MOD-06 (added by the user, D-022). Status: **Approved** (Gate B approved by the user 2026-12-22; implemented; Gate C accepted 2026-12-22). Structure follows CLAUDE.md; FDE templates do not exist (DEC-001).
 
 ## Purpose
 Owns people, the responder flag, sign-in and sessions, and tells every other module who the current person is and whether they may write (scope: `DEPENDENCIES.md`; requirement REQ-014, rule BR-006, decision DEC-012). Closes finding XC-01.
