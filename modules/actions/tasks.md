@@ -3,7 +3,7 @@ Status: Proposed. Gate B not requested; nothing is built. Order follows dependen
 
 | ID | Task | Depends on | Tests | State |
 |---|---|---|---|---|
-| AC-K1 | MOD-03 change (OQ-25): add event type `action_details_changed` to the allowed list and the stored check; add due date to the `action_created` payload; update the MOD-03 spec, tests and implementation notes; handle the existing database (a type list in a stored check cannot be altered in place, TL-N02) | OQ-25 answered | TL-T03 (extended), AC-T12 | Not started |
+| AC-K1 | MOD-03 change (D-029): add event type `action_details_changed` to the allowed list and the stored check; add due date to the `action_created` payload; update the MOD-03 spec, tests and implementation notes; handle the existing database (a type list in a stored check cannot be altered in place, TL-N02) | D-029 answered | TL-T03 (extended), AC-T12 | Not started |
 | AC-K2 | Domain rules: title and due-date validation, overdue rule | spec | AC-T03, T04, T22 | Not started |
 | AC-K3 | Action table and repository | design | AC-T01 | Not started |
 | AC-K4 | Service: create, claim, reassign, set status, edit, with one transaction and the timeline `record` call each | K1, K2, K3 | AC-T01..T12, T17 | Not started |

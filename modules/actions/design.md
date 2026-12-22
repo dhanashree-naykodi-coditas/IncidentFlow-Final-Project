@@ -23,7 +23,7 @@ id (integer, autoincrement), incident_id (foreign key to Incident), title, statu
 ## Interfaces
 - Provides: `create_action`, `claim_action`, `reassign_action`, `set_status`, `edit_action`, `get_action`, `list_for_incident`, `open_for_incident`.
 - Requires: MOD-03 `record` (built); MOD-01 to check an incident exists, through its repository's `exists` (the pattern accepted for MOD-03 in D-028; flagged AC-F07); MOD-06 `responder_dep`, `csrf_dep`, `current_person_dep`, `list_active` for owner choices.
-- Needs from MOD-03 (a change to a complete module, OQ-25): the new event type `action_details_changed`, and the due date in the `action_created` payload.
+- Needs from MOD-03 (a change to a complete module, D-029): the new event type `action_details_changed`, and the due date in the `action_created` payload.
 - Pages (laptop width only, D-026): the actions list of an incident, `GET /incidents/{id}/actions`, with a create form; one page per action, `GET /actions/{id}`, with reassign and edit forms. A link to the actions list is added to the incident page (a one-line change to a complete MOD-01 page, AC-F05) until MOD-04 provides the combined view.
 
 ## Review findings incorporated (proposals until Gate B is approved)

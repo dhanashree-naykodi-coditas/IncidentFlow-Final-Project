@@ -4,19 +4,19 @@ Owner of: scenarios and (later) results. Status: Proposed. No tests are run befo
 | ID | Scenario | Expected | Covers |
 |---|---|---|---|
 | AC-T01 | Responder creates an action with title, themselves as owner and a due date | Saved: open, owner = creator, due date kept; one `action_created` entry with title, owner, due date, actor | R01, R08 |
-| AC-T02 | Create with no owner yet (OQ-24); with no due date | Saved with no owner / no due date; event says owner nobody | R01, R02 |
+| AC-T02 | Create with no owner yet (D-029); with no due date | Saved with no owner / no due date; event says owner nobody | R01, R02 |
 | AC-T03 | Blank or whitespace title; 201 characters; 200 characters | First two rejected naming the field, nothing saved; 200 accepted | R01 |
 | AC-T04 | Due date "2026-02-30", "31/12/2026", "20261231", empty | First three rejected naming the field; empty accepted as none | R01 |
 | AC-T05 | Create on an unknown incident | Rejected as not found; nothing saved | R01 |
 | AC-T06 | Claim an unowned action | Owner set; `action_owner_changed` (old none, new claimant) | R03 |
 | AC-T07 | Two responders claim the same action at the same time (real threads, separate connections) | Exactly one wins; the loser is told who owns it; one owner event only | R03, EC-001 |
 | AC-T08 | Claim an already owned action | Rejected, current owner named, nothing changed | R03 |
-| AC-T09 | Any responder reassigns to another active responder; to nobody (OQ-24) | Owner changed; event has old and new; unchanged owner is a no-op with no event | R04, EC-002 |
+| AC-T09 | Any responder reassigns to another active responder; to nobody (D-029) | Owner changed; event has old and new; unchanged owner is a no-op with no event | R04, EC-002 |
 | AC-T10 | Reassign to a non-responder, a deactivated person, an unknown id | Rejected, nothing saved | R04, AC-S01 |
-| AC-T11 | Mark done, then reopen (OQ-25); mark done twice | Status changes with an event each time; the repeat is a no-op | R05 |
-| AC-T12 | Edit title; edit due date; clear due date; no change (OQ-25) | Saved with one `action_details_changed` event each; no change saves nothing | R09 |
+| AC-T11 | Mark done, then reopen (D-029); mark done twice | Status changes with an event each time; the repeat is a no-op | R05 |
+| AC-T12 | Edit title; edit due date; clear due date; no change (D-029) | Saved with one `action_details_changed` event each; no change saves nothing | R09 |
 | AC-T13 | Close an incident that has open actions | Actions unchanged (still open, same owners); closing succeeded without them | R06, BR-004, EC-006, completes IC-T10 |
-| AC-T14 | On a closed incident: reassign, mark done, claim; create a new action (OQ-26) | All succeed as for an open incident | R06, R07, REQ-007 |
+| AC-T14 | On a closed incident: reassign, mark done, claim; create a new action (D-029) | All succeed as for an open incident | R06, R07, REQ-007 |
 | AC-T15 | A reopened incident keeps its actions | Same actions and owners | R06, EC-004 |
 | AC-T16 | Non-responder and signed-out person try every write; they list and read | Writes rejected, nothing saved; reads work | R10 |
 | AC-T17 | The timeline write fails during create, claim, reassign, status change, edit | Whole operation rolled back: no action, owner, status or title change remains | R08, DEC-011 |
