@@ -109,6 +109,11 @@ def failures_since(conn, name, since) -> list[str]:
     return [r["at"] for r in rows]
 
 
+def prune_failures(conn, before) -> None:
+    conn.execute("DELETE FROM login_failure WHERE at < ?", (before,))
+    conn.commit()
+
+
 def clear_failures(conn, name) -> None:
     conn.execute("DELETE FROM login_failure WHERE name = ?", (name.strip(),))
     conn.commit()

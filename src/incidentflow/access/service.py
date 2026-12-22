@@ -15,6 +15,8 @@ MAX_FAILURES = 5        # D-023
 FAILURE_WINDOW_MIN = 10
 LOCK_MIN = 5
 
+MAX_NAME_LENGTH = 100   # longer names cannot belong to anyone and are never stored (CR-03)
+
 GENERIC_FAILURE = "name or password is wrong"
 
 
@@ -40,14 +42,16 @@ class AccessService:
         name = (name or "").strip()
         now = self.now()
         self._check_throttle(name, now)
-        row = repo.get_person_row(self.conn, name) if name else None
+        too_long = len(name) > MAX_NAME_LENGTH
+        row = repo.get_person_row(self.conn, name) if name and not too_long else None
         if row is not None:
             ok = verify_password(password or "", row["password_hash"])
         else:
             verify_password(password or "", DUMMY_HASH)  # equalise timing
             ok = False
         if not ok or not row["active"]:
-            repo.record_failure(self.conn, name, iso(now))
+            if not too_long:                       # oversize names are not stored (CR-03)
+                repo.record_failure(self.conn, name, iso(now))
             raise SignInError(GENERIC_FAILURE)
         if old_session_id:                       # no session fixation (AX-S04)
             repo.delete_session(self.conn, old_session_id)
@@ -65,6 +69,7 @@ class AccessService:
 
     def _check_throttle(self, name: str, now) -> None:
         since = iso(now - timedelta(minutes=FAILURE_WINDOW_MIN))
+        repo.prune_failures(self.conn, since)      # rows older than the window are useless (CR-03)
         fails = repo.failures_since(self.conn, name, since)
         if len(fails) >= MAX_FAILURES:
             last = max(fails)

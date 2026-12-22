@@ -15,3 +15,4 @@ Owner of: deviations and decisions made while building MOD-06. Spec/design chang
 | IN-09 | HTTP is allowed only when both the Host header and the connecting address are local (stricter than the spec wording, which named only localhost) | D-023, CR-04 |
 | IN-10 | SQLite connections allow cross-thread use because each request owns its connection | CR-01 |
 | IN-11 | CR-02 risk accepted (D-025): lock-out is per name only, so an outsider can repeatedly lock a known responder out for 5 minutes. Revisit if the app is exposed beyond an internal network | AX-S08, D-024 |
+| IN-12 | Names are limited to 100 characters (not in the spec; added for CR-03). Longer names cannot sign in and the admin script refuses to create them | CR-03 |

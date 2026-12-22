@@ -12,11 +12,14 @@ import sys
 from ..db import connect, iso, utcnow
 from . import repository as repo
 from .passwords import hash_password
+from .service import MAX_NAME_LENGTH
 
 
 def create_person(conn, name, password=None, is_responder=False):
     generated = password is None
     password = password or secrets.token_urlsafe(12)
+    if len(name.strip()) > MAX_NAME_LENGTH:
+        raise ValueError(f"name must be at most {MAX_NAME_LENGTH} characters")
     try:
         pid = repo.add_person(conn, name, hash_password(password), is_responder, iso(utcnow()))
     except sqlite3.IntegrityError:
