@@ -18,8 +18,7 @@ Coverage: REQ-001..013 each map to at least one module. REQ-003 is split between
 | Module | Needs | Why |
 |---|---|---|
 | MOD-06 | none | Owns people and sign-in; everyone else asks it who the current person is |
-| MOD-01 | MOD-06 | Responder check, declarer and actor identity |
-| MOD-01 (data) | none | Owns the incident identity everyone else refers to |
+| MOD-01 | MOD-06 | Responder check, declarer and actor identity. It owns the incident identity everyone else refers to |
 | MOD-02 | MOD-01, MOD-06 | Every action belongs to an incident |
 | MOD-03 | MOD-01, MOD-06 | Updates and events belong to an incident |
 | MOD-01, MOD-02 | records events to MOD-03 | REQ-009: declaration, severity, action and resolution changes appear in the timeline. One-way "records to" link, no data read back; mechanism is OQ-12 (G4) |
