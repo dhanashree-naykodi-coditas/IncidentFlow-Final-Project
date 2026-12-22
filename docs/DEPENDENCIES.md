@@ -1,7 +1,7 @@
 # Module List and Dependencies
 Owner of: `MOD-NN` and module dependencies. Status: **Approved** by the user at G3, 2026-12-22 (five-module list). Modules are grouped by data ownership and change reason, not by the problem statement's five verbs. Technology and architecture are G4.
 
-## Proposed modules
+## Modules
 | ID | Module (folder name) | Responsibility | Requirements | Rules | Edge cases | Status |
 |---|---|---|---|---|---|---|
 | MOD-01 | `incident-core` | Incident record and lifecycle: declare, severity, affected service/impact, status (investigating/mitigating/resolved), reopen, close, lead role | REQ-001, 002, 012, 003 (lead role) | BR-001, 002 | EC-003, 004, 005 (note only) | Approved |
