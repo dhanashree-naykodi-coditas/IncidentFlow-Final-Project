@@ -56,7 +56,7 @@ Checked and no finding: `record` validates type, incident and actor, never commi
 | TL-CR-02 | `web.py:26` | The remaining-characters counter is an `aria-live="polite"` region updated on every keystroke, so screen readers announce each change | Low | Announce only at milestones (for example 100 and 0 left) or drop the live region | Fixed 2026-12-22 |
 | TL-CR-03 | `service.py:9,48` | MOD-03 reads MOD-01's repository directly to check an incident exists and its status. The design says MOD-03 asks MOD-01 for this, and this couples the two modules' storage | Low | Accept and record the deviation (TL-N08), or later move the check behind a small read function owned by MOD-01 | Accepted by user 2026-12-22 (D-028); deviation recorded as TL-N08 |
 | TL-CR-04 | `web.py:58` | The web page tells "incident not found" apart from other rejections by comparing message text | Low | Use a separate exception class | Fixed 2026-12-22 |
-| TL-CR-05 | `service.py:84` (describe, last line) | Entries of the MOD-02 `action_*` types print the raw payload dictionary | Low | Deferred: MOD-02 supplies readable wording when it is built (TL-F03) | Deferred to MOD-02 |
+| TL-CR-05 | `service.py:84` (describe, last line) | Entries of the MOD-02 `action_*` types print the raw payload dictionary | Low | Deferred: MOD-02 supplies readable wording when it is built (TL-F03) | Fixed 2026-12-22 with MOD-02 (AN-07) |
 | TL-CR-06 | `db.py` (`utcnow`), `repository.py` (list_for) | Times come from the app clock. If the clock steps backwards, a later entry can sort before an earlier one (order is by time, then id) | Low | Accept at evaluation scale (single server) | Accepted by user 2026-12-22 (D-028) |
 
 ### Result

@@ -14,9 +14,10 @@ id (increasing), incident id, event type, actor (person), occurred_at (UTC, set 
 | reopened | MOD-01 | old, new |
 | lead_changed | MOD-01 | old, new person |
 | update | MOD-03 | text |
-| action_created | MOD-02 | action id, title, owner |
+| action_created | MOD-02 | action id, title, owner, due date |
 | action_owner_changed | MOD-02 | action id, old, new owner |
 | action_status_changed | MOD-02 | action id, old, new |
+| action_details_changed | MOD-02 | action id, title, changes (old and new title and/or due date); added by D-029 |
 
 ## `record` contract (accepted, OQ-15)
 | Item | Definition |

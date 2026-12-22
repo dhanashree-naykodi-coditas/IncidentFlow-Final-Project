@@ -16,3 +16,4 @@ Owner of: deviations and decisions made while building MOD-01. Code: `src/incide
 | IC-N11 | Style and the one script are served from `/static/` so the Content-Security-Policy can forbid inline code; security headers are added to every response by a middleware in `main.py` | XC-14 |
 | IC-N12 | Errors keep what was typed: when a write fails (session ended, bad token, busy database) the error page gives back the title, update text, service and impact in read-only boxes (escaped; never the token or a password). Busy waits are 10 s (`db.BUSY_TIMEOUT_S`), then a 503 page | XC-13, XC-15 |
 | IC-N13 | Labels changed: "Fields last changed" (incident pages) and "Last status update" (timeline) | IC-CR-03 |
+| IC-N14 | A one-line "Actions" link was added to the incident page for MOD-02 (AC-F05). IC-T10 is now fully covered: the action half is AC-T13 in `tests/actions/test_actions.py`, and the old table-absent check was removed | IC-N03 |
