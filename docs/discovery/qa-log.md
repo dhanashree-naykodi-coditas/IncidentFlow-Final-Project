@@ -41,3 +41,4 @@ Owner of: discovery statements (`D-NNN`). Source: structured Q&A, user acting as
 | D-019 | "Closed" is a separate state after "resolved" (investigating, mitigating, resolved, closed). Resolves OQ-14. | OQ-14 |
 | D-020 | MOD-01 lifecycle: initial status investigating; mitigating may move back to investigating; a closed incident cannot be reopened; any responder may reassign or clear the lead. Resolves OQ-16. | OQ-16 |
 | D-021 | MOD-03: the `record` contract as drafted in modules/timeline/spec.md is accepted (resolves OQ-15); last-updated = latest update entry else declaration time; update text max 2000 characters; entries never edited/deleted; no updates on a closed incident (resolves OQ-17). | OQ-15, OQ-17 |
+| D-022 | Access layer becomes its own module, MOD-06 `access` (resolves OQ-18a; changes the G3 module list). | OQ-18 |

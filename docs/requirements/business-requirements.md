@@ -22,3 +22,8 @@ Post-baseline addition (from D-019, answers OQ-14); approved by the user 2026-12
 | ID | Requirement | Source | Blocked by | Status |
 |---|---|---|---|---|
 | REQ-013 | A responder can close a resolved incident; closing is recorded in the timeline and does not close open actions (BR-004). Closed is a state after resolved. | D-019 | | Approved |
+
+Post-baseline addition (from D-022, access module); awaiting user approval:
+| ID | Requirement | Source | Blocked by | Status |
+|---|---|---|---|---|
+| REQ-014 | Each person who changes an incident is identified, and every change is attributed to that person; only responders can make changes (BR-006). | D-022, DEC-012 | OQ-20 | Proposed |
