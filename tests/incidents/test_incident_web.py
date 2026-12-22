@@ -74,7 +74,7 @@ def test_closing_needs_confirmation(make_client, conn):
     r = c.post(f"/incidents/{iid}/status",
                data={"new_status": "closed", "confirm": "yes", "csrf_token": csrf_token(c)}, follow_redirects=False)
     assert r.status_code == 303 and one(conn).status == "closed"
-    assert "no longer be changed" in c.get(f"/incidents/{iid}").text
+    assert "no longer be changed" in c.get(f"/incidents/{iid}/manage").text
 
 
 # IC-T18
@@ -84,7 +84,7 @@ def test_only_valid_next_statuses_are_offered(make_client, conn):
     iid = one(conn).id
 
     def options():
-        m = re.search(r'<select id="st"[^>]*>(.*?)</select>', c.get(f"/incidents/{iid}").text, re.S)
+        m = re.search(r'<select id="st"[^>]*>(.*?)</select>', c.get(f"/incidents/{iid}/manage").text, re.S)
         return re.findall(r"<option>(\w+)</option>", m.group(1))
     assert options() == ["mitigating", "resolved"]
     c.post(f"/incidents/{iid}/status", data={"new_status": "resolved", "csrf_token": csrf_token(c)})

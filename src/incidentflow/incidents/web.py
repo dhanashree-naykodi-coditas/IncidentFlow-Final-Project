@@ -12,17 +12,6 @@ from .service import IncidentService
 
 router = APIRouter()
 
-LIST = ui.template("incident_list.html", """
-{% block title %}Incidents{% endblock %}{% block body %}
-<h1>Incidents</h1>
-{% if person and person.is_responder %}<p><a href="/incidents/new">Declare an incident</a></p>
-{% else %}<p class="note">Anyone can read incidents. Sign in as a responder to declare or change them.</p>{% endif %}
-{% if incidents %}<table><caption>All incidents</caption>
-<tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Severity</th><th scope="col">Status</th>
-<th scope="col">Lead</th><th scope="col">Fields last changed (UTC)</th></tr>
-{% for i in incidents %}<tr><td>{{ i.id }}</td><td><a href="/incidents/{{ i.id }}">{{ i.title }}</a></td>
-<td>{{ i.severity }}</td><td>{{ i.status }}</td><td>{{ i.lead_name or "nobody" }}</td><td>{{ i.updated_at }}</td></tr>{% endfor %}
-</table>{% else %}<p>No incidents yet.</p>{% endif %}{% endblock %}""")
 
 NEW = ui.template("incident_new.html", """
 {% block title %}Declare incident{% endblock %}{% block body %}
@@ -50,7 +39,7 @@ DETAIL = ui.template("incident_detail.html", """
 <tr><th scope="row">Impact</th><td>{{ i.impact or "not recorded" }}</td></tr>
 <tr><th scope="row">Declared by</th><td>{{ i.declared_by_name }} at {{ i.declared_at }} UTC</td></tr>
 <tr><th scope="row">Fields last changed</th><td>{{ i.updated_at }} UTC</td></tr></table>
-<p><a href="/incidents/{{ i.id }}/timeline">Timeline and updates</a> | <a href="/incidents/{{ i.id }}/actions">Actions</a></p>
+<p><a href="/incidents/{{ i.id }}">Back to the overview</a></p>
 {% if person and person.is_responder and i.status == "closed" %}<p>This incident is closed and can no longer be changed.</p>
 {% elif person and person.is_responder %}
 <h2>Change this incident</h2>
@@ -100,16 +89,6 @@ def _detail(request, svc, incident_id):
                      responders=responders)
 
 
-@router.get("/")
-def home():
-    return RedirectResponse("/incidents", status_code=303)
-
-
-@router.get("/incidents")
-def list_incidents(request: Request, svc: AccessService = Depends(get_service)):
-    return ui.render("incident_list.html", request, svc, incidents=_svc(svc).list_all())
-
-
 @router.get("/incidents/new")
 def new_form(request: Request, svc: AccessService = Depends(get_service)):
     return ui.render("incident_new.html", request, svc, error=None, severities=domain.SEVERITIES,
@@ -129,7 +108,7 @@ def declare(request: Request, title: str = Form(""), severity: str = Form(""),
     return RedirectResponse(f"/incidents/{iid}?done=declared", status_code=303)
 
 
-@router.get("/incidents/{incident_id}")
+@router.get("/incidents/{incident_id}/manage")
 def detail(request: Request, incident_id: int, svc: AccessService = Depends(get_service)):
     try:
         return _detail(request, svc, incident_id)

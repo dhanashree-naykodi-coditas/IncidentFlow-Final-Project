@@ -45,7 +45,7 @@ def test_closed_incident_cannot_be_changed(conn, team, closed):
 def test_closed_incident_web_is_read_only_and_says_why(make_client, conn, closed):
     svc, iid = closed
     c = make_client("riya")
-    page = c.get(f"/incidents/{iid}").text
+    page = c.get(f"/incidents/{iid}/manage").text
     assert "no longer be changed" in page and "<form" not in page.replace('<form method="post" action="/signout"', "")
     for path, data in ((f"/incidents/{iid}/severity", {"severity": "Sev1"}), (f"/incidents/{iid}/lead/claim", {}),
                        (f"/incidents/{iid}/details", {"impact": "late"})):
@@ -212,7 +212,8 @@ def test_declare_and_post_update_show_messages(make_client):
 def test_labels_and_counter_region(make_client, conn, team, clock):
     iid = IncidentService(conn, now=clock).declare(team["riya"], "x", "Sev3")
     c = make_client("riya")
-    assert "Fields last changed" in c.get(f"/incidents/{iid}").text and "Fields last changed" in c.get("/incidents").text
+    assert "Fields last changed" in c.get(f"/incidents/{iid}/manage").text
+    assert "Last status update" in c.get("/incidents").text and "Last status update" in c.get(f"/incidents/{iid}").text
     page = c.get(f"/incidents/{iid}/timeline").text
     assert "Last status update" in page
     assert page.count("aria-live") == 1 and 'id="count-sr"' in page and 'id="count" aria-live' not in page

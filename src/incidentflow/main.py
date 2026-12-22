@@ -9,6 +9,7 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from . import access, ui
 from .actions import repository as action_repo
 from .actions import web as action_web
+from .incident_view import web as view_web
 from .access.web import SignInRequired
 from .db import connect
 from .incidents import repository as incident_repo
@@ -50,6 +51,10 @@ def create_app(db_path: str | None = None) -> FastAPI:
             return ui.error_html(404, "not found")
         return ui.error_html(400, "the request was not valid", draft=draft(request))
 
+    @app.exception_handler(OverflowError)
+    async def number_too_large(request, exc):   # an id too big for the database can name nothing (IV-S04)
+        return ui.error_html(404, "not found")
+
     @app.exception_handler(sqlite3.OperationalError)
     async def database_error(request, exc):
         if "locked" in str(exc).lower():
@@ -69,4 +74,5 @@ def create_app(db_path: str | None = None) -> FastAPI:
     app.include_router(incident_web.router)
     app.include_router(timeline_web.router)
     app.include_router(action_web.router)
+    app.include_router(view_web.router)
     return app
