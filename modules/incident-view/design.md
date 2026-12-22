@@ -1,5 +1,5 @@
 # incident-view: Design
-Owner of: how MOD-04 is built. Status: Proposed. Stack DEC-016, store DEC-010, access DEC-012 and D-024. The patterns from the MOD-01, MOD-03 and MOD-02 reviews are reused from the start.
+Owner of: how MOD-04 is built. Status: Approved (Gate B, 2026-12-22). Stack DEC-016, store DEC-010, access DEC-012 and D-024. The patterns from the MOD-01, MOD-03 and MOD-02 reviews are reused from the start.
 
 ## Structure
 | Part | Responsibility |
@@ -24,7 +24,7 @@ Owner of: how MOD-04 is built. Status: Proposed. Stack DEC-016, store DEC-010, a
 - Requires: MOD-01 repository `get`, `list_all`; MOD-02 `list_for_incident`, `open_for_incident`, `domain.is_overdue`; MOD-03 `list_entries`, `last_updated`, `describe`; MOD-06 `get_service` (who is looking). It never calls a write function.
 - Changes to complete modules (D-031, task IV-K5): MOD-01's detail route and template move to `/incidents/{id}/manage`, its list page is replaced by this module's, the redirects after changes point to the overview, and its tests move to the new address. Also removes the temporary "Actions" link on the incident page (AC-F05), which the overview replaces.
 
-## Review findings incorporated (proposals until Gate B is approved)
+## Review findings incorporated (approved at Gate B)
 | Finding | Design response |
 |---|---|
 | XC-05 | All output escaped; no `|safe` anywhere in these templates |

@@ -1,5 +1,5 @@
 # incident-view: Specification
-Owner of: behaviour of MOD-04. Status: Proposed. The points formerly marked OQ-27 to OQ-30 were answered by you on 2026-12-22 (D-031).
+Owner of: behaviour of MOD-04. Status: Approved (Gate B, 2026-12-22). The points formerly marked OQ-27 to OQ-30 were answered by you on 2026-12-22 (D-031).
 
 ## Pages (all read-only; no sign-in needed, D-024)
 ### Incident overview: `GET /incidents/{id}` (D-031)
