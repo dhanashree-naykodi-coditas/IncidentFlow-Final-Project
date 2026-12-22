@@ -39,3 +39,4 @@ Owner of: discovery statements (`D-NNN`). Source: structured Q&A, user acting as
 |---|---|---|
 | D-018 | Stack: Python with FastAPI. Resolves OQ-13. | OQ-13 |
 | D-019 | "Closed" is a separate state after "resolved" (investigating, mitigating, resolved, closed). Resolves OQ-14. | OQ-14 |
+| D-020 | MOD-01 lifecycle: initial status investigating; mitigating may move back to investigating; a closed incident cannot be reopened; any responder may reassign or clear the lead. Resolves OQ-16. | OQ-16 |

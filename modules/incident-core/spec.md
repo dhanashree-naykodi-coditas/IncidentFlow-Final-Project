@@ -1,5 +1,5 @@
 # incident-core: Specification
-Owner of: observable behaviour of MOD-01. Status: Proposed. Items marked **(OQ-16)** depend on an unanswered question and are not final.
+Owner of: observable behaviour of MOD-01. Status: Proposed (module Gate B pending). Lifecycle points formerly marked OQ-16 were accepted by the user 2026-12-22 (D-020).
 
 ## Incident fields
 title (required, non-empty, trimmed), severity (Sev1/Sev2/Sev3), status, affected service (free text, optional at declaration), impact (free text, optional at declaration), lead (a person or none), declared_by, declared_at (UTC). Data types and storage: `design.md`.
@@ -7,21 +7,21 @@ title (required, non-empty, trimmed), severity (Sev1/Sev2/Sev3), status, affecte
 ## Operations
 | Operation | Who | Rules | Timeline event (via MOD-03) |
 |---|---|---|---|
-| declare | responder | title and severity required; declarer and time set by the system; initial status investigating **(OQ-16)** | declared |
+| declare | responder | title and severity required; declarer and time set by the system; initial status investigating | declared |
 | change_severity | responder | value must be Sev1-Sev3; no-op if unchanged | severity_changed (old, new) |
 | edit_details | responder | affected service and impact may be set or changed | details_changed |
 | change_status | responder | transitions below | status_changed (old, new) |
 | claim_lead | responder | succeeds only if no lead; otherwise shows the current lead (EC-001) | lead_changed |
-| reassign_lead | responder | any responder may set another responder as lead, or clear it **(OQ-16)** | lead_changed |
+| reassign_lead | responder | any responder may set another responder as lead, or clear it | lead_changed |
 | view | any org member | read-only | none |
 
 ## Status transitions
 | From | To | Notes |
 |---|---|---|
 | investigating | mitigating, resolved | |
-| mitigating | investigating, resolved | Moving back is allowed (assumed, OQ-16) |
+| mitigating | investigating, resolved | Moving back is allowed (D-020) |
 | resolved | investigating, mitigating (reopen), closed | Reopen keeps earlier timeline entries (EC-004), event type reopened |
-| closed | none | Terminal in this baseline **(OQ-16)** |
+| closed | none | Terminal in this baseline |
 
 Closing is allowed with open actions and with no review (BR-004, EC-006, EC-008). It leaves actions untouched.
 

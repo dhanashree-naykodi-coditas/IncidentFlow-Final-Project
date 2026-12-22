@@ -21,7 +21,7 @@ Actions (MOD-02), status updates and timeline storage (MOD-03), combined read vi
 | Tests | `tests.md` | Drafted |
 | Tasks | `tasks.md` | Drafted |
 | Review | `review.md` | Self-review done; security/privacy and UX reviews not yet run |
-| Gate B | `review.md` | Not requested; blocked by OQ-15, OQ-16 |
+| Gate B | `review.md` | Not requested; OQ-15 and by the pending reviews |
 
 ## Risks
 - MOD-01 cannot be fully specified until the MOD-03 `record` contract exists (OQ-15).
