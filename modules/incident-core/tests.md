@@ -1,0 +1,20 @@
+# incident-core: Tests
+Owner of: test scenarios and (later) results. Status: Proposed. Layers: unit for domain rules; integration for service + database; a few end-to-end page checks. No tests are run before implementation (Gate B).
+
+| ID | Scenario | Expected | Covers |
+|---|---|---|---|
+| IC-T01 | Declare with title, Sev2 | Incident saved, status investigating, declarer and time set, declared event recorded | R01, R07 |
+| IC-T02 | Declare with blank title / severity Sev4 | Rejected, nothing saved | R01 |
+| IC-T03 | Change Sev2 to Sev1 | Updated; event has old and new | R02, EC-003 |
+| IC-T04 | Set affected service and impact | Saved; event recorded | R03 |
+| IC-T05 | Each allowed status transition | Applied; event recorded | R04 |
+| IC-T06 | Each disallowed transition (e.g. investigating to closed, closed to anything) | Rejected | R04 |
+| IC-T07 | Resolve, reopen, resolve again | Both resolutions and the reopen remain in timeline | EC-004 |
+| IC-T08 | Two simultaneous lead claims | Exactly one succeeds; loser sees the owner | R05, EC-001 |
+| IC-T09 | Another responder reassigns the lead | Applied and recorded | R05, EC-002 |
+| IC-T10 | Close with open actions and no review | Closed; actions untouched | R06, EC-006, EC-008 |
+| IC-T11 | Non-responder attempts any change | Rejected; can still view | R08 |
+| IC-T12 | Timeline write fails during a change | Change rolled back | R07 |
+| IC-T13 | Two simultaneous severity changes | Both applied in order, events list true old values | spec Concurrency |
+
+Results: none yet.

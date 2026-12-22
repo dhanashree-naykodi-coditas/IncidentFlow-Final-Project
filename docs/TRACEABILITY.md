@@ -16,3 +16,4 @@ Chain: discovery statement (D-) → requirement (REQ-) → spec → design → t
 | D-016 | REQ-011 | MOD-05  | - | - | - | - | Approved |
 | D-009, D-013, D-017 | REQ-012 | MOD-01  | - | - | - | - | Approved |
 | D-019 | REQ-013 | MOD-01 | - | - | - | - | Approved |
+| REQ-001, 002, 003 (lead), 012, 013 | MOD-01 | incident-core | modules/incident-core/spec.md | modules/incident-core/design.md | modules/incident-core/tasks.md | modules/incident-core/tests.md | Proposed |
