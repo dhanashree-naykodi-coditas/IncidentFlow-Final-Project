@@ -3,10 +3,13 @@ import sqlite3
 from datetime import datetime, timezone
 
 
+BUSY_TIMEOUT_S = 10   # how long a write waits for another writer before giving up (XC-15)
+
+
 def connect(path: str) -> sqlite3.Connection:
     # One connection per request, never shared between requests. FastAPI may run a request's
     # dependency and handler in different worker threads, so same-thread checking is off (CR-01).
-    conn = sqlite3.connect(path, check_same_thread=False)
+    conn = sqlite3.connect(path, timeout=BUSY_TIMEOUT_S, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     return conn

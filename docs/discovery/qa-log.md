@@ -46,3 +46,4 @@ Owner of: discovery statements (`D-NNN`). Source: structured Q&A, user acting as
 | D-024 | Reading incidents needs no sign-in: anyone who can reach the app can read; sign-in is required only to write. Resolves OQ-20. | OQ-20 |
 | D-025 | Risk accepted for evaluation use: anyone who can reach the app can temporarily lock a known responder out by failing 5 sign-ins (code review CR-02). No per-address throttling is added. | CR-02 |
 | D-026 | Responders use laptops only; a phone or narrow-screen layout is not required. Resolves OQ-19. | OQ-19 |
+| D-027 | A closed incident is a finished record: severity, details and lead can no longer be changed (status was already terminal). You chose to fix the Medium code-review finding with the proposed behaviour. Resolves OQ-23. | OQ-23, IC-CR-01 |

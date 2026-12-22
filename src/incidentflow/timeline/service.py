@@ -22,6 +22,10 @@ class UpdateRejected(ValueError):
     """An update could not be posted (blank, too long, closed incident, unknown incident)."""
 
 
+class IncidentMissing(UpdateRejected):
+    """The incident does not exist."""
+
+
 def record(conn, incident_id: int, event_type: str, actor_id: int | None, payload: dict | None = None,
            now: Callable = utcnow) -> int:
     if event_type not in EVENT_TYPES:
@@ -44,7 +48,7 @@ def post_update(conn, actor, incident_id: int, text: str, now: Callable = utcnow
     with transaction(conn):
         status = incidents.get_status(conn, incident_id)
         if status is None:
-            raise UpdateRejected("incident not found")
+            raise IncidentMissing("incident not found")
         if status == "closed":
             raise UpdateRejected("this incident is closed; updates cannot be posted")
         return record(conn, incident_id, "update", actor.id, {"text": text}, now=now)
@@ -63,6 +67,17 @@ def last_updated(conn, incident_id: int) -> str | None:
     return inc.declared_at if inc else None
 
 
+SHOWN_LIMIT = 120
+
+
+def _shown(value) -> str:
+    """A stored value as it reads in the timeline: quoted, shortened, or 'nothing' when empty."""
+    value = (value or "").strip()
+    if not value:
+        return "nothing"
+    return '"' + (value if len(value) <= SHOWN_LIMIT else value[:SHOWN_LIMIT] + "...") + '"'
+
+
 def describe(entry: Entry) -> str:
     """Plain-text description, never colour-only (XC-11). Callers must escape on output."""
     p, t = entry.payload, entry.event_type
@@ -77,8 +92,9 @@ def describe(entry: Entry) -> str:
     if t == "reopened":
         return f"Reopened: status changed from {p.get('old')} to {p.get('new')}"
     if t == "details_changed":
-        parts = [f"{k.replace('_', ' ')} changed" for k in ("affected_service", "impact") if k in p]
-        return "Details updated: " + ", ".join(parts)
+        parts = [f"{k.replace('_', ' ')} changed from {_shown(p[k].get('old'))} to {_shown(p[k].get('new'))}"
+                 for k in ("affected_service", "impact") if k in p]
+        return "Details updated: " + "; ".join(parts)
     if t == "lead_changed":
         return f"Lead changed from {p.get('old') or 'nobody'} to {p.get('new') or 'nobody'}"
     return t.replace("_", " ").capitalize() + (f": {p}" if p else "")

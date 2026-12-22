@@ -52,13 +52,14 @@ Checked and no finding: `record` validates type, incident and actor, never commi
 
 | ID | Where | Finding | Severity | Proposed fix | Status |
 |---|---|---|---|---|---|
-| TL-CR-01 | `service.py:79-81` (describe), `details_changed` | **The timeline does not show what a details change was.** The new impact or service text is stored (probe payload shows old and new) but the entry reads only "Details updated: impact changed". The timeline is the record of what happened, so the new value should be visible | Medium | Show old and new values in the description (shortened to a sensible length); data is already stored, so no schema change | Open |
-| TL-CR-02 | `web.py:26` | The remaining-characters counter is an `aria-live="polite"` region updated on every keystroke, so screen readers announce each change | Low | Announce only at milestones (for example 100 and 0 left) or drop the live region | Open |
-| TL-CR-03 | `service.py:9,48` | MOD-03 reads MOD-01's repository directly to check an incident exists and its status. The design says MOD-03 asks MOD-01 for this, and this couples the two modules' storage | Low | Accept and record the deviation (TL-N08), or later move the check behind a small read function owned by MOD-01 | Open, needs your acceptance |
-| TL-CR-04 | `web.py:58` | The web page tells "incident not found" apart from other rejections by comparing message text | Low | Use a separate exception class | Open |
-| TL-CR-05 | `service.py:84` (describe, last line) | Entries of the MOD-02 `action_*` types print the raw payload dictionary | Low | Deferred: MOD-02 supplies readable wording when it is built (TL-F03) | Deferred |
+| TL-CR-01 | `service.py:79-81` (describe), `details_changed` | **The timeline does not show what a details change was.** The new impact or service text is stored (probe payload shows old and new) but the entry reads only "Details updated: impact changed". The timeline is the record of what happened, so the new value should be visible | Medium | Show old and new values in the description (shortened to a sensible length); data is already stored, so no schema change | Fixed 2026-12-22 |
+| TL-CR-02 | `web.py:26` | The remaining-characters counter is an `aria-live="polite"` region updated on every keystroke, so screen readers announce each change | Low | Announce only at milestones (for example 100 and 0 left) or drop the live region | Fixed 2026-12-22 |
+| TL-CR-03 | `service.py:9,48` | MOD-03 reads MOD-01's repository directly to check an incident exists and its status. The design says MOD-03 asks MOD-01 for this, and this couples the two modules' storage | Low | Accept and record the deviation (TL-N08), or later move the check behind a small read function owned by MOD-01 | Open, needs your acceptance (TL-N08) |
+| TL-CR-04 | `web.py:58` | The web page tells "incident not found" apart from other rejections by comparing message text | Low | Use a separate exception class | Fixed 2026-12-22 |
+| TL-CR-05 | `service.py:84` (describe, last line) | Entries of the MOD-02 `action_*` types print the raw payload dictionary | Low | Deferred: MOD-02 supplies readable wording when it is built (TL-F03) | Deferred to MOD-02 |
 | TL-CR-06 | `db.py` (`utcnow`), `repository.py` (list_for) | Times come from the app clock. If the clock steps backwards, a later entry can sort before an earlier one (order is by time, then id) | Low | Accept at evaluation scale (single server) | Open, proposed accept |
 
 ### Result
 No Critical or High findings. One Medium (TL-CR-01) and five Low. Gate C is not requested.
-
+### Fixes after the code review (2026-12-22)
+Fixed: TL-CR-01 (details entries now show old and new values), TL-CR-02 (counter announces only at 100, 50, 10 and 0 left), TL-CR-04 (own exception for a missing incident). Shared fixes XC-13 to XC-15 are in [incident-core/review.md](../incident-core/review.md). Still open: TL-CR-03 (needs your acceptance), TL-CR-06 (proposed accept); TL-CR-05 deferred to MOD-02. No Medium finding is open. Gate C is not requested.

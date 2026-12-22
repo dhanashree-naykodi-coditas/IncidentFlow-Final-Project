@@ -30,6 +30,11 @@ class NotFound(IncidentError):
     pass
 
 
+class IncidentClosed(IncidentError):
+    def __init__(self):
+        super().__init__("this incident is closed and can no longer be changed")
+
+
 class LeadTaken(IncidentError):
     def __init__(self, lead_name):
         super().__init__(f"{lead_name} is already lead; ask them or another responder to reassign")

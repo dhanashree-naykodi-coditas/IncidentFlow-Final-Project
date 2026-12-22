@@ -74,7 +74,7 @@ def test_closing_needs_confirmation(make_client, conn):
     r = c.post(f"/incidents/{iid}/status",
                data={"new_status": "closed", "confirm": "yes", "csrf_token": csrf_token(c)}, follow_redirects=False)
     assert r.status_code == 303 and one(conn).status == "closed"
-    assert "cannot change" in c.get(f"/incidents/{iid}").text
+    assert "no longer be changed" in c.get(f"/incidents/{iid}").text
 
 
 # IC-T18

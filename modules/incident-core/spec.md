@@ -25,11 +25,14 @@ title (required, non-empty, trimmed), severity (Sev1/Sev2/Sev3), status, affecte
 
 Closing is allowed with open actions and with no review (BR-004, EC-006, EC-008). It leaves actions untouched.
 
+A closed incident is a finished record: severity, details and lead can no longer be changed either (D-027; code review IC-CR-01). Timeline entries for follow-up actions (MOD-02) are not affected.
+
 ## Errors
 | Case | Behaviour |
 |---|---|
 | Missing/blank title, invalid severity | Rejected with a message naming the field; nothing saved |
 | Invalid status transition | Rejected, current status shown |
+| Change to a closed incident (severity, details, lead) | Rejected: "this incident is closed and can no longer be changed"; nothing saved |
 | Non-responder tries to change | Rejected, nothing saved |
 | Lead already claimed | Rejected, shows current lead and a hint to request reassignment |
 | Timeline write fails | Whole operation rolled back (DEC-011: same transaction) |

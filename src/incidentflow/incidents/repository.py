@@ -80,7 +80,8 @@ def get_status(conn, incident_id) -> str | None:
 
 def update(conn, incident_id, **fields) -> None:
     allowed = {"severity", "status", "affected_service", "impact", "lead_person_id", "updated_at"}
-    assert set(fields) <= allowed
+    if not set(fields) <= allowed:
+        raise ValueError(f"cannot update fields: {sorted(set(fields) - allowed)}")
     sets = ", ".join(f"{k} = ?" for k in fields)
     conn.execute(f"UPDATE incident SET {sets} WHERE id = ?", (*fields.values(), incident_id))
 

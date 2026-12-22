@@ -10,6 +10,8 @@ from ..db import connect
 from .service import AccessService, NotAllowed, SignInError, Throttled
 
 COOKIE = "session"
+DRAFT_FIELDS = ("title", "text", "affected_service", "impact")
+DRAFT_LIMIT = 5000
 NO_STORE = {"Cache-Control": "no-store"}  # pages may carry a token (CR-08)
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "[::1]"}
 LOCAL_PEERS = {"127.0.0.1", "::1"}
@@ -47,6 +49,25 @@ def get_service(request: Request):
         conn.close()
 
 
+class SignInRequired(HTTPException):
+    """The request needs a signed-in person and there is none (never signed in, or the session ended)."""
+
+    def __init__(self):
+        super().__init__(status_code=403, detail="you are not signed in, or your session has ended")
+
+
+async def draft_dep(request: Request) -> dict:
+    """Remember what the person typed so an error page can give it back instead of losing it
+    (XC-13, XC-15). Only a few named text fields are kept, never the token or a password."""
+    try:
+        form = await request.form()
+    except Exception:
+        return {}
+    draft = {k: form[k][:DRAFT_LIMIT] for k in DRAFT_FIELDS if isinstance(form.get(k), str) and form[k].strip()}
+    request.state.draft = draft
+    return draft
+
+
 def current_person_dep(request: Request, svc: AccessService = Depends(get_service)):
     """Signed-in person or None. Never reads an identity from the request body (XC-03)."""
     return svc.current_person(request.cookies.get(COOKIE))
@@ -54,16 +75,24 @@ def current_person_dep(request: Request, svc: AccessService = Depends(get_servic
 
 def responder_dep(request: Request, svc: AccessService = Depends(get_service)):
     """Use on every write route; enforced on the server (XC-06)."""
+    sid = request.cookies.get(COOKIE)
+    if svc.current_person(sid) is None:
+        raise SignInRequired()
     try:
-        return svc.require_responder(request.cookies.get(COOKIE))
+        return svc.require_responder(sid)
     except NotAllowed as e:
         raise HTTPException(status_code=403, detail=str(e))
 
 
-def csrf_dep(request: Request, csrf_token: str = Form(""), svc: AccessService = Depends(get_service)):
-    """Use on every state-changing route (XC-04)."""
-    if not svc.check_token(request.cookies.get(COOKIE), csrf_token):
-        raise HTTPException(status_code=403, detail="missing or invalid request token")
+def csrf_dep(request: Request, csrf_token: str = Form(""), draft: dict = Depends(draft_dep),
+             svc: AccessService = Depends(get_service)):
+    """Use on every state-changing route (XC-04). The session is checked first so an ended
+    session is reported as that, not as a bad token (XC-13)."""
+    sid = request.cookies.get(COOKIE)
+    if svc.current_person(sid) is None:
+        raise SignInRequired()
+    if not svc.check_token(sid, csrf_token):
+        raise HTTPException(status_code=403, detail="missing or invalid request token; reload the page and try again")
 
 
 def _secure_enough(request: Request) -> bool:

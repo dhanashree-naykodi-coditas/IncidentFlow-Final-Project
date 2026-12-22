@@ -17,10 +17,10 @@ def test_post_update_flow(make_client, conn, team):
     iid = make_incident(conn, team)
     c = make_client("omar")
     r = post(c, iid, "Rolled back the deploy")
-    assert r.status_code == 303 and r.headers["location"].endswith("/timeline#text")
+    assert r.status_code == 303 and r.headers["location"].endswith("/timeline?done=posted#text")
     page = c.get(f"/incidents/{iid}/timeline").text
-    assert "Rolled back the deploy" in page and "Omar" in page and "Last updated" in page
-    assert "do not paste secrets" in page.lower() and "characters left" in page
+    assert "Rolled back the deploy" in page and "Omar" in page and "Last status update" in page
+    assert "do not paste secrets" in page.lower() and 'src="/static/counter.js"' in page
 
 
 # TL-T13

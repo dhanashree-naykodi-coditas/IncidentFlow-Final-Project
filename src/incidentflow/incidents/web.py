@@ -7,7 +7,7 @@ from ..access import repository as people
 from ..access.web import csrf_dep, get_service, responder_dep
 from ..access.service import AccessService
 from . import domain
-from .domain import IncidentError, LeadTaken, NotFound, TransitionError
+from .domain import IncidentClosed, IncidentError, LeadTaken, NotFound, TransitionError
 from .service import IncidentService
 
 router = APIRouter()
@@ -19,7 +19,7 @@ LIST = ui.template("incident_list.html", """
 {% else %}<p class="note">Anyone can read incidents. Sign in as a responder to declare or change them.</p>{% endif %}
 {% if incidents %}<table><caption>All incidents</caption>
 <tr><th scope="col">ID</th><th scope="col">Title</th><th scope="col">Severity</th><th scope="col">Status</th>
-<th scope="col">Lead</th><th scope="col">Last changed (UTC)</th></tr>
+<th scope="col">Lead</th><th scope="col">Fields last changed (UTC)</th></tr>
 {% for i in incidents %}<tr><td>{{ i.id }}</td><td><a href="/incidents/{{ i.id }}">{{ i.title }}</a></td>
 <td>{{ i.severity }}</td><td>{{ i.status }}</td><td>{{ i.lead_name or "nobody" }}</td><td>{{ i.updated_at }}</td></tr>{% endfor %}
 </table>{% else %}<p>No incidents yet.</p>{% endif %}{% endblock %}""")
@@ -49,10 +49,10 @@ DETAIL = ui.template("incident_detail.html", """
 <tr><th scope="row">Affected service</th><td>{{ i.affected_service or "not recorded" }}</td></tr>
 <tr><th scope="row">Impact</th><td>{{ i.impact or "not recorded" }}</td></tr>
 <tr><th scope="row">Declared by</th><td>{{ i.declared_by_name }} at {{ i.declared_at }} UTC</td></tr>
-<tr><th scope="row">Last changed</th><td>{{ i.updated_at }} UTC</td></tr></table>
+<tr><th scope="row">Fields last changed</th><td>{{ i.updated_at }} UTC</td></tr></table>
 <p><a href="/incidents/{{ i.id }}/timeline">Timeline and updates</a></p>
-{% if error %}<p role="alert">{{ error }}</p>{% endif %}
-{% if person and person.is_responder %}
+{% if person and person.is_responder and i.status == "closed" %}<p>This incident is closed and can no longer be changed.</p>
+{% elif person and person.is_responder %}
 <h2>Change this incident</h2>
 <form method="post" action="/incidents/{{ i.id }}/severity"><input type="hidden" name="csrf_token" value="{{ token }}">
 <label for="sev">Severity</label> <select id="sev" name="severity">{% for s in severities %}<option{% if s == i.severity %} selected{% endif %}>{{ s }}</option>{% endfor %}</select>
@@ -64,7 +64,7 @@ DETAIL = ui.template("incident_detail.html", """
 {% if next_statuses %}<form method="post" action="/incidents/{{ i.id }}/status"><input type="hidden" name="csrf_token" value="{{ token }}">
 <label for="st">Move to</label> <select id="st" name="new_status">{% for s in next_statuses %}<option>{{ s }}</option>{% endfor %}</select>
 <button type="submit">Change status</button></form>
-{% else %}<p>This incident is closed and its status cannot change.</p>{% endif %}
+{% endif %}
 {% if not i.lead_name %}<form method="post" action="/incidents/{{ i.id }}/lead/claim"><input type="hidden" name="csrf_token" value="{{ token }}">
 <button type="submit">Claim lead</button></form>{% endif %}
 <form method="post" action="/incidents/{{ i.id }}/lead/reassign"><input type="hidden" name="csrf_token" value="{{ token }}">
@@ -87,15 +87,15 @@ def _svc(svc: AccessService) -> IncidentService:
 
 
 def _fail(e: Exception):
-    code = 404 if isinstance(e, NotFound) else 409 if isinstance(e, (TransitionError, LeadTaken)) else 400
+    code = 404 if isinstance(e, NotFound) else 409 if isinstance(e, (TransitionError, LeadTaken, IncidentClosed)) else 400
     return ui.error_html(code, str(e))
 
 
-def _detail(request, svc, incident_id, error=None, status_code=200):
+def _detail(request, svc, incident_id):
     isvc = _svc(svc)
     i = isvc.get(incident_id)
     responders = [p for p in people.list_active(svc.conn) if p.is_responder]
-    return ui.render("incident_detail.html", request, svc, status_code=status_code, i=i, error=error,
+    return ui.render("incident_detail.html", request, svc, i=i,
                      severities=domain.SEVERITIES, next_statuses=domain.next_statuses(i.status),
                      responders=responders)
 
@@ -126,7 +126,7 @@ def declare(request: Request, title: str = Form(""), severity: str = Form(""),
         return ui.render("incident_new.html", request, svc, status_code=400, error=str(e),
                          severities=domain.SEVERITIES, f={"title": title, "severity": severity,
                          "affected_service": affected_service, "impact": impact})
-    return RedirectResponse(f"/incidents/{iid}", status_code=303)
+    return RedirectResponse(f"/incidents/{iid}?done=declared", status_code=303)
 
 
 @router.get("/incidents/{incident_id}")
@@ -137,24 +137,28 @@ def detail(request: Request, incident_id: int, svc: AccessService = Depends(get_
         return _fail(e)
 
 
-def _write(incident_id, op):
+def _write(incident_id, op, done, same=None):
+    """Run a change, then go back to the incident with a short result message (changed or no change)."""
     try:
-        op()
+        changed = op()
     except IncidentError as e:
         return _fail(e)
-    return RedirectResponse(f"/incidents/{incident_id}", status_code=303)
+    key = done if changed else same
+    return RedirectResponse(f"/incidents/{incident_id}" + (f"?done={key}" if key else ""), status_code=303)
 
 
 @router.post("/incidents/{incident_id}/severity", dependencies=[Depends(csrf_dep)])
 def severity(incident_id: int, severity: str = Form(""), person=Depends(responder_dep),
              svc: AccessService = Depends(get_service)):
-    return _write(incident_id, lambda: _svc(svc).change_severity(person, incident_id, severity))
+    return _write(incident_id, lambda: _svc(svc).change_severity(person, incident_id, severity),
+                  "severity", "severity-same")
 
 
 @router.post("/incidents/{incident_id}/details", dependencies=[Depends(csrf_dep)])
 def details(incident_id: int, affected_service: str = Form(""), impact: str = Form(""),
             person=Depends(responder_dep), svc: AccessService = Depends(get_service)):
-    return _write(incident_id, lambda: _svc(svc).edit_details(person, incident_id, affected_service, impact))
+    return _write(incident_id, lambda: _svc(svc).edit_details(person, incident_id, affected_service, impact),
+                  "details", "details-same")
 
 
 @router.post("/incidents/{incident_id}/status", dependencies=[Depends(csrf_dep)])
@@ -168,12 +172,12 @@ def status(request: Request, incident_id: int, new_status: str = Form(""), confi
         if "closed" not in domain.next_statuses(i.status):
             return _fail(TransitionError(i.status, "closed"))
         return ui.render("incident_confirm.html", request, svc, i=i)
-    return _write(incident_id, lambda: _svc(svc).change_status(person, incident_id, new_status))
+    return _write(incident_id, lambda: _svc(svc).change_status(person, incident_id, new_status), "status")
 
 
 @router.post("/incidents/{incident_id}/lead/claim", dependencies=[Depends(csrf_dep)])
 def claim(incident_id: int, person=Depends(responder_dep), svc: AccessService = Depends(get_service)):
-    return _write(incident_id, lambda: _svc(svc).claim_lead(person, incident_id))
+    return _write(incident_id, lambda: _svc(svc).claim_lead(person, incident_id), "claimed")
 
 
 @router.post("/incidents/{incident_id}/lead/reassign", dependencies=[Depends(csrf_dep)])
@@ -183,4 +187,5 @@ def reassign(incident_id: int, lead_id: str = Form(""), person=Depends(responder
         new = int(lead_id) if lead_id.strip() else None
     except ValueError:
         return ui.error_html(400, "invalid lead")
-    return _write(incident_id, lambda: _svc(svc).reassign_lead(person, incident_id, new))
+    return _write(incident_id, lambda: _svc(svc).reassign_lead(person, incident_id, new),
+                  "lead", "lead-same")

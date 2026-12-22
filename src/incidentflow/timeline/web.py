@@ -7,14 +7,14 @@ from ..access.service import AccessService
 from ..access.web import csrf_dep, get_service, responder_dep
 from ..incidents import repository as incidents
 from . import service as timeline
-from .service import MAX_UPDATE, UpdateRejected
+from .service import MAX_UPDATE, IncidentMissing, UpdateRejected
 
 router = APIRouter()
 
 PAGE = ui.template("timeline.html", """
 {% block title %}Timeline for incident {{ incident.id }}{% endblock %}{% block body %}
 <h1>Timeline: incident {{ incident.id }}, {{ incident.title }}</h1>
-<p><a href="/incidents/{{ incident.id }}">Back to the incident</a> | Last updated: {{ last_updated }} UTC</p>
+<p><a href="/incidents/{{ incident.id }}">Back to the incident</a> | Last status update: {{ last_updated }} UTC</p>
 {% if error %}<p role="alert">{{ error }}</p>{% endif %}
 {% if incident.status == "closed" %}<p>This incident is closed, so updates cannot be posted.</p>
 {% elif person and person.is_responder %}
@@ -23,10 +23,9 @@ PAGE = ui.template("timeline.html", """
 <p><label for="text">New update</label><br>
 <textarea id="text" name="text" rows="4" cols="70" maxlength="{{ max_update }}" required autofocus aria-describedby="hint">{{ text }}</textarea></p>
 <p id="hint" class="note">Up to {{ max_update }} characters. Do not paste secrets or personal data.
-<span id="count" aria-live="polite"></span></p>
+<span id="count"></span><span id="count-sr" class="sr-only" aria-live="polite"></span></p>
 <button type="submit">Post update</button></form>
-<script>var t=document.getElementById('text'),c=document.getElementById('count');
-function u(){c.textContent=' '+({{ max_update }}-t.value.length)+' characters left';}t.addEventListener('input',u);u();</script>
+<script src="/static/counter.js" defer></script>
 {% else %}<p class="note">Sign in as a responder to post updates.</p>{% endif %}
 <table><caption>Entries, oldest first; times are UTC</caption>
 <tr><th scope="col">Time (UTC)</th><th scope="col">Type</th><th scope="col">By</th><th scope="col">What happened</th></tr>
@@ -54,8 +53,8 @@ def post_update(request: Request, incident_id: int, text: str = Form(""),
                 person=Depends(responder_dep), svc: AccessService = Depends(get_service)):
     try:
         timeline.post_update(svc.conn, person, incident_id, text)
+    except IncidentMissing as e:
+        return ui.error_html(404, str(e))
     except UpdateRejected as e:
-        if str(e) == "incident not found":
-            return ui.error_html(404, str(e))
         return _page(request, svc, incident_id, error=str(e), text=text, status_code=400)
-    return RedirectResponse(f"/incidents/{incident_id}/timeline#text", status_code=303)
+    return RedirectResponse(f"/incidents/{incident_id}/timeline?done=posted#text", status_code=303)

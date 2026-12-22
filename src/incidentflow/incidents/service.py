@@ -8,7 +8,7 @@ from ..access.service import NotAllowed
 from ..db import iso, transaction, utcnow
 from ..timeline import service as timeline
 from . import domain, repository as repo
-from .domain import LeadTaken, NotFound, TransitionError, ValidationError
+from .domain import IncidentClosed, LeadTaken, NotFound, TransitionError, ValidationError
 from .repository import Incident
 
 
@@ -28,6 +28,13 @@ class IncidentService:
         inc = repo.get(self.conn, incident_id)
         if inc is None:
             raise NotFound("incident not found")
+        return inc
+
+    def _get_open(self, incident_id: int) -> Incident:
+        """Like _get, but a closed incident cannot be changed (D-027)."""
+        inc = self._get(incident_id)
+        if inc.status == "closed":
+            raise IncidentClosed()
         return inc
 
     def _record(self, incident_id, event_type, actor, payload):
@@ -56,7 +63,7 @@ class IncidentService:
         self._require_responder(actor)
         new_severity = domain.check_severity(new_severity)
         with transaction(self.conn):
-            inc = self._get(incident_id)
+            inc = self._get_open(incident_id)
             if inc.severity == new_severity:
                 return False
             repo.update(self.conn, incident_id, severity=new_severity, updated_at=iso(self.now()))
@@ -68,7 +75,7 @@ class IncidentService:
         affected_service = domain.clean_text(affected_service, "affected service")
         impact = domain.clean_text(impact, "impact")
         with transaction(self.conn):
-            inc = self._get(incident_id)
+            inc = self._get_open(incident_id)
             payload = {}
             if affected_service != inc.affected_service:
                 payload["affected_service"] = {"old": inc.affected_service, "new": affected_service}
@@ -97,7 +104,7 @@ class IncidentService:
     def claim_lead(self, actor, incident_id) -> bool:
         self._require_responder(actor)
         with transaction(self.conn):
-            inc = self._get(incident_id)
+            self._get_open(incident_id)
             if not repo.claim_lead_if_free(self.conn, incident_id, actor.id, iso(self.now())):
                 raise LeadTaken(self._get(incident_id).lead_name)
             self._record(incident_id, "lead_changed", actor,
@@ -112,7 +119,7 @@ class IncidentService:
             if new is None or not new.active or not new.is_responder:
                 raise ValidationError("the lead must be an active responder")
         with transaction(self.conn):
-            inc = self._get(incident_id)
+            inc = self._get_open(incident_id)
             if inc.lead_person_id == (new.id if new else None):
                 return False
             repo.update(self.conn, incident_id, lead_person_id=new.id if new else None,
