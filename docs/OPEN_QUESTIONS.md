@@ -14,3 +14,4 @@ Owner of: every ambiguity, contradiction or gap. Status: Open / Answered / Defer
 | OQ-09 | Affected service/impact and incident status were not selected for declaration (D-013), yet "understand what's broken" is in scope (D-009) and follow-ups imply a resolved state. Are impact and investigating/mitigating/resolved states required (REQ-012)? | D-009, D-013 | G2 | User | Answered | Yes, include impact and status (D-017) |
 | OQ-10 | Approve proposed handling for EC-001..EC-008? | edge-cases.md | G2 | User | Answered | Approved all (user, 2026-12-22) |
 | OQ-11 | Non-functional needs (availability, performance, audit trail, retention). Small-scale assumed (A-09). | D-012 | G4 | User | Deferred | Defer to G4 |
+| OQ-12 | MOD-01 and MOD-02 record events to MOD-03 (REQ-009). What mechanism (direct call, shared store, event) avoids a circular dependency? | DEPENDENCIES.md | G4 | Claude/User | Open | |
