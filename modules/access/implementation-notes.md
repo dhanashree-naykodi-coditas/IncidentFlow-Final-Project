@@ -1,0 +1,14 @@
+# access: Implementation notes
+Owner of: deviations and decisions made while building MOD-06. Spec/design changes are made in their own files; this file only records where the code differs from or adds to them. Code: `src/incidentflow/access/`, `src/incidentflow/db.py`, `src/incidentflow/main.py`. Tests: `tests/access/`.
+
+## Deviations and limits (none change approved behaviour)
+| ID | Note | Related |
+|---|---|---|
+| IN-01 | The sign-in form itself carries no request-forgery token (no session exists yet). Impact is a forged sign-in, not a forged change. Accepted | XC-04 |
+| IN-02 | The HTTPS check uses the request's own scheme. Behind a TLS-terminating proxy the app would see HTTP and refuse sign-in; proxy header handling is not built and needs a decision when hosting is chosen | D-023, DEC-014 |
+| IN-03 | "Keep typed text when a session expires" is not implemented (the spec said "where practical") | AX-U02 |
+| IN-04 | The only sign-out button is on the `/signin` page; other pages will add it when the screens exist | access-R01 |
+| IN-05 | Shared pieces created for later modules: `incidentflow/db.py` (connection, UTC helpers) and `incidentflow/main.py` (app factory) | DEC-010 |
+| IN-06 | Tests AX-T13 (keyboard use) check page structure (labels, landmarks), not a real keyboard session; AX-T07 checks stored data, not log output | AX-T07, AX-T13 |
+| IN-07 | The administrator script prints a generated password once to the terminal; it is never written to a file | AX-S07 |
+| IN-08 | Dependencies are in `requirements.txt`; a local `.venv` is used and is git-ignored | DEC-016 |
