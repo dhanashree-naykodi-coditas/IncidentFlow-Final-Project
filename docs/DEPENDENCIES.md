@@ -9,7 +9,7 @@ Owner of: `MOD-NN` and module dependencies. Status: **Approved** by the user at 
 | MOD-03 | `timeline` | Status updates and the automatic event timeline, ordered by time | REQ-004, 009 | BR-002 (recording of changes) | EC-007 | Approved |
 | MOD-04 | `incident-view` | Read-only combined view of owner(s), status, timeline and last-updated for all org members | REQ-005, 008 | BR-006 (read side) | none | Approved |
 | MOD-05 | `review` | Blameless post-incident review and text export of timeline and review | REQ-010, 011 | BR-005 | EC-008 | Approved |
-| MOD-06 | `access` | People, responder flag, sign-in, session; supplies the current person and responder check to every other module | REQ-014 (Proposed) | BR-006, DEC-012 | none | Approved |
+| MOD-06 | `access` | People, responder flag, sign-in, session; supplies the current person and responder check to every other module | REQ-014 | BR-006, DEC-012 | none | Approved |
 
 Cross-cutting, not a module: non-functionals (DEC-015). The access model is module MOD-06.
 Coverage: REQ-001..013 each map to at least one module. REQ-003 is split between MOD-01 (lead role) and MOD-02 (actions).

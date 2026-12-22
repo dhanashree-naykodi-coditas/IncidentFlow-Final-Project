@@ -18,4 +18,4 @@ Chain: discovery statement (D-) → requirement (REQ-) → spec → design → t
 | D-019 | REQ-013 | MOD-01 | - | - | - | - | Approved |
 | REQ-001, 002, 003 (lead), 012, 013 | MOD-01 | incident-core | modules/incident-core/spec.md | modules/incident-core/design.md | modules/incident-core/tasks.md | modules/incident-core/tests.md | Proposed |
 | REQ-004, 009 | MOD-03 | timeline | modules/timeline/spec.md | modules/timeline/design.md | modules/timeline/tasks.md | modules/timeline/tests.md | Proposed |
-| D-022 | REQ-014 | MOD-06 | - | - | - | - | Proposed |
+| D-022 | REQ-014 | MOD-06 | modules/access/spec.md | modules/access/design.md | modules/access/tasks.md | modules/access/tests.md | Approved (module docs Proposed) |

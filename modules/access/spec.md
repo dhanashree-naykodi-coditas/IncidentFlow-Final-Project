@@ -1,0 +1,31 @@
+# access: Specification
+Owner of: behaviour of MOD-06. Status: Proposed. Items marked **(OQ-20)** or **(OQ-21)** are not final.
+
+## Person
+id, display name (unique), is_responder (true/false), active (true/false), password hash. Credentials never appear in documents, logs or pages.
+
+## Operations
+| Operation | Who | Rules |
+|---|---|---|
+| sign_in | anyone | Name and password; on success a new session starts and any earlier session id is discarded; on failure one generic message ("name or password is wrong") |
+| sign_out | signed-in person | Ends the session |
+| current_person | other modules | Returns the person of the session, or none |
+| require_responder | other modules | Returns the person if signed in, active and flagged responder; otherwise rejects the change |
+| list_people | signed-in person | Active people, for owner and lead choices **(OQ-20)** for non-signed-in readers |
+| issue_token / check_token | other modules | Request-forgery token tied to the session; a state-changing request without a valid token is rejected |
+| create_person, set_responder, deactivate, reset_password | administrator, outside the web app | Done by a command-line/seed step, no self-registration **(OQ-21)** |
+
+## Rules
+- An inactive person cannot sign in and their session ends at next request.
+- Session ends after 12 hours or on sign-out **(OQ-21)**.
+- Password: at least 10 characters **(OQ-21)**.
+- After 5 failed sign-ins for a name in 10 minutes, further attempts for that name wait 5 minutes **(OQ-21)**.
+- Reading without signing in: pending **(OQ-20)**. Until answered, the spec defines only the signed-in behaviour.
+
+## Errors
+| Case | Behaviour |
+|---|---|
+| Wrong name or password | Generic message; no hint which |
+| Not signed in / not a responder / inactive | Change rejected with the reason; nothing saved |
+| Missing or invalid token | Rejected; nothing saved |
+| Session expired | Asked to sign in again; typed text is not lost where practical |
