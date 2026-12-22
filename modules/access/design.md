@@ -1,5 +1,5 @@
 # access: Design
-Owner of: how MOD-06 is built. Status: Proposed. Stack DEC-016, store DEC-010, access decision DEC-012, hosting DEC-014.
+Owner of: how MOD-06 is built. Status: Approved (Gate B, 2026-12-22). Stack DEC-016, store DEC-010, access decision DEC-012, hosting DEC-014.
 
 ## Structure
 | Part | Responsibility |

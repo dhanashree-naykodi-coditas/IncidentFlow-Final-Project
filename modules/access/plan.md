@@ -1,5 +1,5 @@
 # access: Plan
-Module: MOD-06 (added by the user, D-022). Status: **Proposed** (Gate B requested, awaiting approval). Structure follows CLAUDE.md; FDE templates do not exist (DEC-001).
+Module: MOD-06 (added by the user, D-022). Status: **Approved** (Gate B approved by the user 2026-12-22; implementation not started). Structure follows CLAUDE.md; FDE templates do not exist (DEC-001).
 
 ## Purpose
 Owns people, the responder flag, sign-in and sessions, and tells every other module who the current person is and whether they may write (scope: `DEPENDENCIES.md`; requirement REQ-014, rule BR-006, decision DEC-012). Closes finding XC-01.
@@ -20,7 +20,7 @@ Single sign-on and external identity providers (DEC-012), self-registration, rol
 | Tests | `tests.md` | Drafted |
 | Tasks | `tasks.md` | Drafted |
 | Review | `review.md` | Self-review and security/UX walk-through done |
-| Gate B | `review.md` | Requested 2026-12-22; awaiting user approval |
+| Gate B | `review.md` | Approved by the user 2026-12-22 |
 
 ## Risks
 - Most security-sensitive module; credentials over plain HTTP are addressed by D-023 (AX-S05).

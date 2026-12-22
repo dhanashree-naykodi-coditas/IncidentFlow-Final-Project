@@ -1,5 +1,5 @@
 # access: Review
-Status: **Gate B requested 2026-12-22, awaiting approval.** External checklists do not exist here (DEC-001); this is my own design-level walk-through, not a formal checklist run. Findings are Proposed until the user agrees. Shared findings XC-01..XC-12 are owned in `modules/incident-core/review.md`.
+Status: **Gate B approved by the user, 2026-12-22.** External checklists do not exist here (DEC-001); this is my own design-level walk-through, not a formal checklist run. Findings are Proposed until the user agrees. Shared findings XC-01..XC-12 are owned in `modules/incident-core/review.md`.
 
 ## Reviews done
 | Review | Result |
@@ -24,4 +24,4 @@ Status: **Gate B requested 2026-12-22, awaiting approval.** External checklists 
 | AX-U03 | Sign-in screen accessibility | Low | Keyboard use, labelled fields (XC-11) | Proposed |
 
 ## Gate B
-**Requested from the user 2026-12-22; awaiting approval.** Open Critical findings: none. No High is open (AX-S05 closed by D-023); OQ-20 answered (D-024). No open question remains for Gate B. Medium/Low findings stay Proposed and are carried into implementation notes if approved. The approval line (user, date) is added only when the user approves.
+**Approved by the user in chat, 2026-12-22.** Open Critical findings: none. No High is open (AX-S05 closed by D-023); OQ-20 answered (D-024). No open question remains for Gate B. Medium/Low findings stay Proposed and are carried into implementation notes if approved. Approval line: user, 2026-12-22.

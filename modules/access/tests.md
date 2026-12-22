@@ -1,5 +1,5 @@
 # access: Tests
-Owner of: scenarios and (later) results. Status: Proposed. No tests are run before Gate B. Test passwords are generated at test time and never written into documents.
+Owner of: scenarios and (later) results. Status: Approved (Gate B, 2026-12-22). No tests are run before Gate B. Test passwords are generated at test time and never written into documents.
 
 | ID | Scenario | Expected | Covers |
 |---|---|---|---|

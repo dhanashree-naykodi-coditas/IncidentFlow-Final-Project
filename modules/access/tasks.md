@@ -1,5 +1,5 @@
 # access: Tasks
-Status: Proposed. Blocked until Gate B. Build order: first, because MOD-01 and later modules call it.
+Status: Approved (Gate B, 2026-12-22). Blocked until Gate B. Build order: first, because MOD-01 and later modules call it.
 
 | ID | Task | Depends on | Tests | State |
 |---|---|---|---|---|

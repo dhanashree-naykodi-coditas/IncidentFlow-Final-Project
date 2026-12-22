@@ -1,5 +1,5 @@
 # access: Specification
-Owner of: behaviour of MOD-06. Status: Proposed (module Gate B pending). Points formerly marked OQ-21 were accepted by the user 2026-12-22 (D-023).Reading without sign-in was accepted by the user 2026-12-22 (D-024).
+Owner of: behaviour of MOD-06. Status: Approved (Gate B, 2026-12-22). Points formerly marked OQ-21 were accepted by the user 2026-12-22 (D-023).Reading without sign-in was accepted by the user 2026-12-22 (D-024).
 
 ## Person
 id, display name (unique), is_responder (true/false), active (true/false), password hash. Credentials never appear in documents, logs or pages.
