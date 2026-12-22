@@ -12,4 +12,4 @@ Updated: 2026-12-22
 | 6 Implementation | — | Blocked until Gate B |
 | 7 Verification | Gate C | Not started |
 
-Session exports in `sessions/` per DEC-008: sess1.txt, sess2.txt (native `/export`); sess3.txt, sess4.txt, sess6.txt (converted transcripts). sess6.txt is the full conversation of the app session "Project structure setup" up to its export point (superset of sess4.txt, which was exported earlier from the same session). sess5 is not present: the user's numbering skipped it, and no file was invented for it.
+Session exports in `sessions/` per DEC-008: sess1.txt, sess2.txt (native `/export`); sess3.txt, sess4.txt, sess5.txt (converted transcripts). sess5.txt is the full conversation of the app session "Project structure setup" up to its export point (superset of sess4.txt, exported earlier from the same session).
