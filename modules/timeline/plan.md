@@ -1,0 +1,28 @@
+# timeline: Plan
+Module: MOD-03 (approved G3). Status: **Proposed** (Gate B not requested). Structure follows CLAUDE.md; FDE workspace templates do not exist (DEC-001).
+
+## Purpose
+Owns status updates and the automatic, append-only event timeline (scope: `DEPENDENCIES.md`). It also owns the `record` contract that other modules use to write events (DEC-011), which is the proposed answer to OQ-15.
+
+## Dependencies
+- Needs MOD-01 (an incident must exist) (`DEPENDENCIES.md`).
+- Is called by MOD-01 and MOD-02 through `record`; it never calls them back (DEC-011).
+- Stack and store: DEC-010, DEC-016. Access: DEC-012.
+
+## Out of scope
+Combined read view (MOD-04), review and text export (MOD-05), action logic (MOD-02), incident lifecycle (MOD-01), notifications and integrations (DEC-013).
+
+## Steps and status
+| Step | File | Status |
+|---|---|---|
+| Requirements | `requirements.md` | Drafted |
+| Specification | `spec.md` | Drafted, includes the `record` contract |
+| Design | `design.md` | Drafted |
+| Tests | `tests.md` | Drafted |
+| Tasks | `tasks.md` | Drafted |
+| Review | `review.md` | Self-review done; security/privacy and UX reviews not run |
+| Gate B | `review.md` | Not requested; waits on OQ-15, OQ-17 and the reviews |
+
+## Risks
+- Every other module depends on `record`; changing it later costs more than any other interface.
+- The "last updated" meaning (OQ-17) drives REQ-005 in MOD-04.

@@ -12,4 +12,4 @@ Owner of: module-level requirement refinements only. Project requirements stay i
 | incident-core-R07 | REQ-009 | Every state change in R01-R06 is recorded through the MOD-03 contract in the same transaction | Proposed |
 | incident-core-R08 | BR-006 | Only responders change an incident; everyone in the organisation can read | Proposed |
 
-Gaps are logged in `docs/OPEN_QUESTIONS.md` (OQ-15, OQ-16), not decided here.
+Gaps are logged in `docs/OPEN_QUESTIONS.md` (OQ-15; OQ-16 answered as D-020), not decided here.
