@@ -1,5 +1,5 @@
 # review: Tests
-Owner of: scenarios and (later) results. Status: Proposed. No tests are run before implementation. Scenarios marked (OQ-n) follow your answers D-033.
+Owner of: scenarios and (later) results. Status: Approved (Gate B, 2026-12-23). No tests are run before implementation. Scenarios marked (OQ-n) follow your answers D-033.
 
 | ID | Scenario | Expected | Covers |
 |---|---|---|---|

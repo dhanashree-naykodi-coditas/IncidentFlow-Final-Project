@@ -1,5 +1,5 @@
 # review: Specification
-Owner of: behaviour of MOD-05. Status: Proposed. The points formerly marked OQ-31 to OQ-34 were answered by you on 2026-12-23 (D-033).
+Owner of: behaviour of MOD-05. Status: Approved (Gate B, 2026-12-23). The points formerly marked OQ-31 to OQ-34 were answered by you on 2026-12-23 (D-033).
 
 ## The review
 One per incident. Five text fields: summary, impact, root cause, what went well, what went badly. Each may be empty while the review is in progress and holds at most 5,000 characters (assumption A-11). Follow-ups are not a field: they are the incident's actions (D-033).

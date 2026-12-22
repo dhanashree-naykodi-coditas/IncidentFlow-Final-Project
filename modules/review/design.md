@@ -1,5 +1,5 @@
 # review: Design
-Owner of: how MOD-05 is built. Status: Proposed. Stack DEC-016, store DEC-010, event recording DEC-011, access DEC-012 and D-024. The patterns from the reviews of MOD-01, MOD-03, MOD-02 and MOD-04 are reused from the start.
+Owner of: how MOD-05 is built. Status: Approved (Gate B, 2026-12-23). Stack DEC-016, store DEC-010, event recording DEC-011, access DEC-012 and D-024. The patterns from the reviews of MOD-01, MOD-03, MOD-02 and MOD-04 are reused from the start.
 
 ## Structure
 | Part | Responsibility |
@@ -25,10 +25,10 @@ incident_id (integer primary key, foreign key to Incident, one per incident), su
 ## Interfaces
 - Provides: the pages and routes above; `save_review`, `complete_review`, `reopen_review`, `get_review`, `state_of`, `export_text`.
 - Requires: MOD-01 repository `get`; MOD-02 `list_for_incident` and the overdue rule; MOD-03 `record`, `list_entries`, `describe`; MOD-06 `responder_dep`, `csrf_dep`, `get_service`.
-- Changes to complete modules (proposals until Gate B is approved): MOD-03, two event types and two sentences of wording (D-033); MOD-04, a Review row and an Export link on the overview; MOD-06, the four new text field names added to the list of fields an error page gives back (`DRAFT_FIELDS`) and their labels in `ui.py`; MOD-04's template and tests, one more row.
+- Changes to complete modules (approved at Gate B): MOD-03, two event types and two sentences of wording (D-033); MOD-04, a Review row and an Export link on the overview; MOD-06, the four new text field names added to the list of fields an error page gives back (`DRAFT_FIELDS`) and their labels in `ui.py`; MOD-04's template and tests, one more row.
 - Schema initialisation order in `main.py`: access, incidents, timeline, actions, review.
 
-## Review findings incorporated (proposals until Gate B is approved)
+## Review findings incorporated (approved at Gate B)
 | Finding | Design response |
 |---|---|
 | XC-03, XC-04, XC-06 | Actor from the session; every write route has `responder_dep` and `csrf_dep` |
