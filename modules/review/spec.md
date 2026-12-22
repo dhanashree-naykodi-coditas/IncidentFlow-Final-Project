@@ -1,8 +1,8 @@
 # review: Specification
-Owner of: behaviour of MOD-05. Status: Proposed. Items marked (OQ-n) follow the recommended answer in `docs/OPEN_QUESTIONS.md` and change if you answer differently.
+Owner of: behaviour of MOD-05. Status: Proposed. The points formerly marked OQ-31 to OQ-34 were answered by you on 2026-12-23 (D-033).
 
 ## The review
-One per incident. Five text fields: summary, impact, root cause, what went well, what went badly. Each may be empty while the review is in progress and holds at most 5,000 characters (assumption A-11). Follow-ups are not a field: they are the incident's actions (OQ-34).
+One per incident. Five text fields: summary, impact, root cause, what went well, what went badly. Each may be empty while the review is in progress and holds at most 5,000 characters (assumption A-11). Follow-ups are not a field: they are the incident's actions (D-033).
 Stored with it: a version number, who saved it last and when, who completed it and when.
 
 ## States (shown in words)
@@ -10,14 +10,14 @@ Stored with it: a version number, who saved it last and when, who completed it a
 |---|---|
 | not started | No review has been saved. This and "in progress" are what EC-008 calls "not done" |
 | in progress | Saved at least once, not marked complete |
-| complete | A responder marked it complete (OQ-32) |
+| complete | A responder marked it complete (D-033) |
 
 ## Operations
 | Operation | Who | Rules |
 |---|---|---|
 | view | any org member | Shows the state, the fields, who saved last and when, and the follow-up actions. Works on any incident, in any status |
-| save | responder | Allowed only while the incident is resolved or closed (OQ-31). First save creates the review and must contain some text; later saves must carry the version the person started from, otherwise they are refused (conflict). A complete review cannot be saved until it is reopened. No change: no new version and no message of success |
-| complete | responder | Done from the same form as a save ("Save and mark complete"). Needs summary and root cause to be non-blank (OQ-32). Saves, marks complete, records `review_completed` (OQ-33) |
+| save | responder | Allowed only while the incident is resolved or closed (D-033). First save creates the review and must contain some text; later saves must carry the version the person started from, otherwise they are refused (conflict). A complete review cannot be saved until it is reopened. No change: no new version and no message of success |
+| complete | responder | Done from the same form as a save ("Save and mark complete"). Needs summary and root cause to be non-blank (D-033). Saves, marks complete, records `review_completed` (D-033) |
 | reopen | responder | Complete becomes in progress; records `review_reopened`. Allowed while the incident is resolved or closed |
 | export | any org member | Plain-text snapshot of the incident, its timeline, its review and its actions (format below) |
 

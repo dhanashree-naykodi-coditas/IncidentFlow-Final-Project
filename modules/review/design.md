@@ -15,8 +15,8 @@ incident_id (integer primary key, foreign key to Incident, one per incident), su
 ## Key decisions
 - **Version check.** A save carries the version the form was loaded with; the update is conditional (`WHERE incident_id = ? AND version = ?`) and checked by row count inside the write-locked transaction, the same technique as the claims in MOD-01 and MOD-02. A refused save returns who saved last and when.
 - **One form, two buttons.** "Save draft" and "Save and mark complete" post to the same route; completion repeats the blank checks on the server.
-- **Review events.** `review_completed` and `review_reopened` are written with `timeline.record` inside the same transaction (OQ-33). They are two new types in MOD-03's list; the one-time rebuild of an older database built for MOD-02 already adds new types (TL-N10, AN-06), and MOD-03's wording function gets two sentences.
-- **Follow-ups are read, not stored.** The review page and the export list the incident's actions through MOD-02's `list_for_incident`; creating one is the existing MOD-02 form, linked from the page (OQ-34).
+- **Review events.** `review_completed` and `review_reopened` are written with `timeline.record` inside the same transaction (D-033). They are two new types in MOD-03's list; the one-time rebuild of an older database built for MOD-02 already adds new types (TL-N10, AN-06), and MOD-03's wording function gets two sentences.
+- **Follow-ups are read, not stored.** The review page and the export list the incident's actions through MOD-02's `list_for_incident`; creating one is the existing MOD-02 form, linked from the page (D-033).
 - **Export built from read models.** The service reads the incident (MOD-01 repository `get`), the timeline (MOD-03 `list_entries` and `describe`), the review and the actions inside one read transaction, then formats. Free text is indented line by line.
 - **Export is never HTML.** Content type `text/plain; charset=utf-8`; the global `nosniff` header applies; the download file name uses only the incident id.
 - **Status gate** reads the incident's status through MOD-01's repository (the pattern accepted in D-028 and AC-F07).
@@ -25,7 +25,7 @@ incident_id (integer primary key, foreign key to Incident, one per incident), su
 ## Interfaces
 - Provides: the pages and routes above; `save_review`, `complete_review`, `reopen_review`, `get_review`, `state_of`, `export_text`.
 - Requires: MOD-01 repository `get`; MOD-02 `list_for_incident` and the overdue rule; MOD-03 `record`, `list_entries`, `describe`; MOD-06 `responder_dep`, `csrf_dep`, `get_service`.
-- Changes to complete modules (proposals until Gate B): MOD-03, two event types and two sentences of wording (OQ-33); MOD-04, a Review row and an Export link on the overview; MOD-06, the four new text field names added to the list of fields an error page gives back (`DRAFT_FIELDS`) and their labels in `ui.py`; MOD-04's template and tests, one more row.
+- Changes to complete modules (proposals until Gate B is approved): MOD-03, two event types and two sentences of wording (D-033); MOD-04, a Review row and an Export link on the overview; MOD-06, the four new text field names added to the list of fields an error page gives back (`DRAFT_FIELDS`) and their labels in `ui.py`; MOD-04's template and tests, one more row.
 - Schema initialisation order in `main.py`: access, incidents, timeline, actions, review.
 
 ## Review findings incorporated (proposals until Gate B is approved)

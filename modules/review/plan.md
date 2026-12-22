@@ -1,5 +1,5 @@
 # review: Plan
-Module: MOD-05 (approved G3). Status: **Proposed** (drafted 2026-12-23; Gate B not requested). Structure follows CLAUDE.md; FDE workspace templates do not exist (DEC-001).
+Module: MOD-05 (approved G3). Status: **Proposed** (drafted 2026-12-23; open questions answered, D-033; Gate B not requested). Structure follows CLAUDE.md; FDE workspace templates do not exist (DEC-001).
 
 ## Purpose
 The short blameless post-incident review and the text export of an incident (REQ-010, REQ-011, D-016, BR-005, EC-008). A responder writes five text fields about an incident that has ended; the follow-ups are the incident's actions (MOD-02), not copied text; anyone can read the timeline and the review as plain text.
@@ -16,14 +16,14 @@ Review templates, versions and edit history of the text, PDF or HTML export, sen
 | Step | File | Status |
 |---|---|---|
 | Requirements | `requirements.md` | Drafted |
-| Specification | `spec.md` | Drafted; points that depend on OQ-31..OQ-34 are marked |
+| Specification | `spec.md` | Drafted; OQ-31..OQ-34 answered (D-033) |
 | Design | `design.md` | Drafted |
 | Tests | `tests.md` | Drafted |
 | Tasks | `tasks.md` | Drafted |
 | Review | `review.md` | Design-level self-review, security/privacy and UX done (own review, DEC-001) |
-| Gate B | `review.md` | Not requested: OQ-31..OQ-34 are open |
+| Gate B | `review.md` | Not requested yet; no open question |
 
 ## Risks
-- Four wording gaps in the baseline (OQ-31 to OQ-34) decide when a review can be written, what "done" means, whether the review shows in the timeline (a change to the complete MOD-03) and what a follow-up is.
+- Four wording gaps in the baseline were answered by D-033: when a review can be written, what "done" means, whether the review shows in the timeline (a change to the complete MOD-03) and what a follow-up is.
 - Two responders editing the same free-text review can overwrite each other; designed against with a version check (RV-F05).
 - A text export carries free text from many people; multi-line text must not be able to fake the export's own structure (RV-S01).

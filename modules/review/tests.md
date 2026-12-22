@@ -1,5 +1,5 @@
 # review: Tests
-Owner of: scenarios and (later) results. Status: Proposed. No tests are run before implementation. Scenarios marked (OQ-n) follow the recommended answer.
+Owner of: scenarios and (later) results. Status: Proposed. No tests are run before implementation. Scenarios marked (OQ-n) follow your answers D-033.
 
 | ID | Scenario | Expected | Covers |
 |---|---|---|---|
@@ -29,6 +29,6 @@ Owner of: scenarios and (later) results. Status: Proposed. No tests are run befo
 | RV-T24 | Export and review page for an unknown or oversized id | Readable 404, no server error | RV-S07 |
 | RV-T25 | Reading the review page and the export writes nothing | Incident, action, timeline and review tables unchanged | R05 |
 | RV-T26 | Review row and export link on MOD-04's overview | State in words and the links present for everyone; no form added | RV-F09 |
-| RV-T27 | New wording in the timeline for the two review events, and an older database rebuilt with the new types | Readable sentences; entries copied unchanged; append-only still holds (as TL migration tests) | R07, OQ-33 |
+| RV-T27 | New wording in the timeline for the two review events, and an older database rebuilt with the new types | Readable sentences; entries copied unchanged; append-only still holds (as TL migration tests) | R07, D-033 |
 | RV-T28 | Structure: one h1, h2 per section, labelled textareas, state as words, buttons named by what they do | Present | RV-U01..U03 |
 | RV-T29 | Six responders and six readers at once on a real server: saves, completes, reads and exports | No server errors; every page complete; exactly one winner per conflicting save | R09 |

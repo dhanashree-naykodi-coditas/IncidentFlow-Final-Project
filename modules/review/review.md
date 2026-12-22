@@ -1,5 +1,5 @@
 # review: Review
-Status: **Proposed; Gate B not requested.** External checklists do not exist here (DEC-001); this is my own design-level reading, not a formal checklist run. Findings are Proposed until you agree. Critical findings block Gate B.
+Status: **Proposed; open questions answered (D-033); Gate B not requested.** External checklists do not exist here (DEC-001); this is my own design-level reading, not a formal checklist run. Findings are Proposed until you agree. Critical findings block Gate B.
 
 ## Reviews done
 | Review | Result |
@@ -12,10 +12,10 @@ Status: **Proposed; Gate B not requested.** External checklists do not exist her
 ## Findings
 | ID | Finding | Severity | Proposed fix | Status |
 |---|---|---|---|---|
-| RV-F01 | REQ-010 says "after an incident, responders can complete" a review, but not from which status. D-027 makes a closed incident read-only for MOD-01, which must not stop the review, because reviews normally follow the close | Medium | OQ-31: a review can be saved once the incident is resolved or closed, and stays editable after close | Open (OQ-31) |
-| RV-F02 | EC-008 says an unfinished review is shown as "not done" but nothing says what makes one done: all five fields, some of them, or an explicit act | Medium | OQ-32: an explicit "mark complete" that needs summary and root cause; the other fields stay optional; a complete review can be reopened | Open (OQ-32) |
-| RV-F03 | REQ-009 lists the events that reach the timeline (declaration, severity, updates, action changes, resolution); the review is not named. Without events, finishing or reopening a review leaves no trace in the audit trail. Adding events changes the complete MOD-03 | Medium | OQ-33: record two events, `review_completed` and `review_reopened`; ordinary saves are not recorded (the review shows who saved last and when) | Open (OQ-33) |
-| RV-F04 | The architecture says follow-ups are Actions, but an action has no marker that makes it a follow-up of the review; REQ-007 only says actions may stay open after close | Medium | OQ-34: the review page and export list all of the incident's actions and call the open ones follow-ups still to do; no new marker on actions | Open (OQ-34) |
+| RV-F01 | REQ-010 says "after an incident, responders can complete" a review, but not from which status. D-027 makes a closed incident read-only for MOD-01, which must not stop the review, because reviews normally follow the close | Medium | OQ-31: a review can be saved once the incident is resolved or closed, and stays editable after close | Closed: recommended answer accepted by you (D-033) |
+| RV-F02 | EC-008 says an unfinished review is shown as "not done" but nothing says what makes one done: all five fields, some of them, or an explicit act | Medium | OQ-32: an explicit "mark complete" that needs summary and root cause; the other fields stay optional; a complete review can be reopened | Closed: recommended answer accepted by you (D-033) |
+| RV-F03 | REQ-009 lists the events that reach the timeline (declaration, severity, updates, action changes, resolution); the review is not named. Without events, finishing or reopening a review leaves no trace in the audit trail. Adding events changes the complete MOD-03 | Medium | OQ-33: record two events, `review_completed` and `review_reopened`; ordinary saves are not recorded (the review shows who saved last and when) | Closed: recommended answer accepted by you (D-033) |
+| RV-F04 | The architecture says follow-ups are Actions, but an action has no marker that makes it a follow-up of the review; REQ-007 only says actions may stay open after close | Medium | OQ-34: the review page and export list all of the incident's actions and call the open ones follow-ups still to do; no new marker on actions | Closed: recommended answer accepted by you (D-033) |
 | RV-F05 | Two responders editing the same free-text review would silently overwrite each other (lost update) | Medium | Version number checked on every save; the refused person sees who saved and when and keeps their text (design, tests RV-T11, T12, T29) | Proposed |
 | RV-F06 | The size limit of 5,000 characters per field and the five-field layout are my inference from D-016 and the architecture's Review entity | Low | Recorded as assumption A-11 (limit only); the fields come from REQ-010 | Proposed |
 | RV-F07 | Text edits of a review are not kept as history; only the last saver and the completion and reopening events are recorded | Low | Accept for the baseline (DEC-015 keeps the timeline as the audit trail); recording every save is possible later | Proposed |
@@ -54,4 +54,4 @@ Data inventory: review text (five free-text fields that may hold sensitive detai
 | RV-U08 | Laptop width only (D-026) | Low | No narrow-screen layout | Proposed |
 
 ## Result
-No Critical or High finding. Four Medium findings (RV-F01 to RV-F04) wait on your answers to OQ-31 to OQ-34; the other Medium findings are designed in. Gate B is not requested until those are answered.
+No Critical or High finding. The four Medium findings RV-F01 to RV-F04 are closed by your answers (D-033); the other Medium findings are designed in. No question is open; Gate B can be requested.

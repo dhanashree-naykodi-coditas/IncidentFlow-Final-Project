@@ -1,9 +1,9 @@
 # review: Tasks
-Status: Proposed. Gate B is not requested. Order follows dependencies; MOD-01, MOD-02, MOD-03, MOD-04 and MOD-06 are complete, so nothing waits on another module except the questions OQ-31 to OQ-34.
+Status: Proposed. Gate B is not requested. Order follows dependencies; MOD-01, MOD-02, MOD-03, MOD-04 and MOD-06 are complete, so nothing waits on another module (the questions OQ-31 to OQ-34 are answered, D-033).
 
 | ID | Task | Depends on | Tests | State |
 |---|---|---|---|---|
-| RV-K1 | MOD-03 change (OQ-33): add event types `review_completed` and `review_reopened` and their wording in `describe`; update MOD-03's spec, tests and notes (the older-database rebuild already handles new types) | OQ-33 answered | RV-T27 | Not started |
+| RV-K1 | MOD-03 change (D-033): add event types `review_completed` and `review_reopened` and their wording in `describe`; update MOD-03's spec, tests and notes (the older-database rebuild already handles new types) | D-033 | RV-T27 | Not started |
 | RV-K2 | Domain: field list and labels, length and blank rules, the status gate, the export formatter with indented free text | spec | RV-T02, T03, T22 | Not started |
 | RV-K3 | Review table and repository (conditional update on the version) | design | RV-T01, T11 | Not started |
 | RV-K4 | Service: save, complete, reopen, read functions, export text (one read transaction) | K1, K2, K3 | RV-T01..T15, T19..T21, T25 | Not started |
