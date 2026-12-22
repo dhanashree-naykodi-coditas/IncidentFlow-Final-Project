@@ -1,0 +1,84 @@
+"""MOD-03 operations and the `record` contract (modules/timeline/spec.md, DEC-011).
+
+`record` runs inside the caller's transaction and never commits. This module never calls
+MOD-01 or MOD-02 services; it only reads the incident table through incidents.repository.
+"""
+from typing import Callable
+
+from ..access.service import NotAllowed
+from ..db import iso, transaction, utcnow
+from ..incidents import repository as incidents
+from . import repository as repo
+from .repository import EVENT_TYPES, Entry
+
+MAX_UPDATE = 2000  # OQ-17 / D-021
+
+
+class RecordError(ValueError):
+    """`record` rejected the entry; nothing was written."""
+
+
+class UpdateRejected(ValueError):
+    """An update could not be posted (blank, too long, closed incident, unknown incident)."""
+
+
+def record(conn, incident_id: int, event_type: str, actor_id: int | None, payload: dict | None = None,
+           now: Callable = utcnow) -> int:
+    if event_type not in EVENT_TYPES:
+        raise RecordError(f"unknown event type: {event_type}")
+    if not incidents.exists(conn, incident_id):
+        raise RecordError(f"unknown incident: {incident_id}")
+    if actor_id is None or not repo.person_exists(conn, actor_id):
+        raise RecordError("an entry needs a known actor")
+    return repo.insert(conn, incident_id, event_type, actor_id, iso(now()), payload or {})
+
+
+def post_update(conn, actor, incident_id: int, text: str, now: Callable = utcnow) -> int:
+    if actor is None or not actor.is_responder:
+        raise NotAllowed("only responders can post updates")
+    text = (text or "").strip()
+    if not text:
+        raise UpdateRejected("update text is required")
+    if len(text) > MAX_UPDATE:
+        raise UpdateRejected(f"update text must be at most {MAX_UPDATE} characters")
+    with transaction(conn):
+        status = incidents.get_status(conn, incident_id)
+        if status is None:
+            raise UpdateRejected("incident not found")
+        if status == "closed":
+            raise UpdateRejected("this incident is closed; updates cannot be posted")
+        return record(conn, incident_id, "update", actor.id, {"text": text}, now=now)
+
+
+def list_entries(conn, incident_id: int) -> list[Entry]:
+    return repo.list_for(conn, incident_id)
+
+
+def last_updated(conn, incident_id: int) -> str | None:
+    """Latest `update` entry time, else the declaration time (D-021)."""
+    latest = repo.latest_update_time(conn, incident_id)
+    if latest:
+        return latest
+    inc = incidents.get(conn, incident_id)
+    return inc.declared_at if inc else None
+
+
+def describe(entry: Entry) -> str:
+    """Plain-text description, never colour-only (XC-11). Callers must escape on output."""
+    p, t = entry.payload, entry.event_type
+    if t == "update":
+        return p.get("text", "")
+    if t == "declared":
+        return f"Declared as {p.get('severity')}: {p.get('title')}"
+    if t == "severity_changed":
+        return f"Severity changed from {p.get('old')} to {p.get('new')}"
+    if t == "status_changed":
+        return f"Status changed from {p.get('old')} to {p.get('new')}"
+    if t == "reopened":
+        return f"Reopened: status changed from {p.get('old')} to {p.get('new')}"
+    if t == "details_changed":
+        parts = [f"{k.replace('_', ' ')} changed" for k in ("affected_service", "impact") if k in p]
+        return "Details updated: " + ", ".join(parts)
+    if t == "lead_changed":
+        return f"Lead changed from {p.get('old') or 'nobody'} to {p.get('new') or 'nobody'}"
+    return t.replace("_", " ").capitalize() + (f": {p}" if p else "")

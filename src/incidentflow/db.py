@@ -18,3 +18,26 @@ def utcnow() -> datetime:
 
 def iso(dt: datetime) -> str:
     return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
+
+
+from contextlib import contextmanager  # noqa: E402
+
+
+@contextmanager
+def transaction(conn):
+    """One transaction per user action (DEC-010, DEC-011).
+
+    BEGIN IMMEDIATE takes the write lock first, so concurrent changes are applied one after
+    another and each reads the true current values. Nested use joins the caller's transaction.
+    """
+    if conn.in_transaction:
+        yield
+        return
+    conn.execute("BEGIN IMMEDIATE")
+    try:
+        yield
+    except BaseException:
+        conn.rollback()
+        raise
+    else:
+        conn.commit()

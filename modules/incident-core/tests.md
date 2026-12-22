@@ -27,3 +27,5 @@ Added after the security/UX review (proposed with the design update):
 | IC-T16 | Title, service or impact containing markup | Shown as text, not run | XC-05 |
 | IC-T17 | Close an incident: no confirmation vs confirmation | Close only happens after confirmation | IC-U03 |
 | IC-T18 | Status page for a given status | Offers only the valid next statuses | IC-U02 |
+
+Results (2026-12-22, `pytest tests`): **all pass.** incident-core scenarios IC-T01..T13 are in `tests/incidents/test_incidents.py` (31 test cases, transition scenarios run for every allowed and every disallowed pair; IC-T08 and IC-T13 use real threads and separate connections), IC-T14..T18 plus access rules in `tests/incidents/test_incident_web.py`. Checked by deliberately breaking the code in three places (CSRF on a route, first-claim-wins on the lead, the closed-incident rule): the tests failed each time. Partial: **IC-T10** checks that closing works without a review and no action/review tables are touched; "open actions stay open" can only be proven once MOD-02 exists. Whole suite: 96 passed (access 27, incident-core 31 + web, timeline, one live-server concurrency test).
