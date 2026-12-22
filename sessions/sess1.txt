@@ -1,0 +1,8 @@
+ ▐▛███▛█   Claude Code v2.1.352
+▝▜██████▀  Opus 5.5 · Claude Team
+ ▝▝   ▝▝   ~\Desktop\Final_Project
+
+  ✉ You've got mail · a letter from the Claude Code team · /letter to open
+
+❯ /login                                                                        
+  ⎿  Login successful
