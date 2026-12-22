@@ -17,5 +17,6 @@ Owner of: scenarios and (later) results. Status: Proposed. No tests are run befo
 | AX-T12 | list_people | Active people only | R07 |
 | AX-T13 | Sign-in page by keyboard only | Fully usable; fields labelled | R08 |
 | AX-T14 | Reading without signing in | Defined by OQ-20; test written after the answer | R04 |
+| AX-T15 | Sign-in requested over plain HTTP on a non-localhost host; same on localhost | Refused; allowed | D-023, AX-S05 |
 
 Results: none yet.

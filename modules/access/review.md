@@ -13,9 +13,9 @@ Status: **Gate B not requested.** External checklists do not exist here (DEC-001
 |---|---|---|---|---|
 | AX-S01 | XC-01 (no owner for access) | High | Closed by creating this module | Closed |
 | AX-S02 | Passwords must not be stored or logged in the clear | Medium | Salted slow hash; test AX-T07 | Proposed (in design) |
-| AX-S03 | Repeated guesses at a password | Medium | Throttle after 5 failures (OQ-21) | Proposed (in spec) |
+| AX-S03 | Repeated guesses at a password | Medium | Throttle after 5 failures (accepted, D-023) | Proposed (in spec) |
 | AX-S04 | Session fixation and cookie exposure | Medium | New id at sign-in; HttpOnly, SameSite, Secure over HTTPS | Proposed (in design) |
-| AX-S05 | If the app is served over plain HTTP on a network, passwords and session cookies are readable by others on it. DEC-014 allows an internal host without TLS | **High** | Require HTTPS except on localhost, or the user explicitly accepts the risk for evaluation use | Open, user decision |
+| AX-S05 | If the app is served over plain HTTP on a network, passwords and session cookies are readable by others on it. DEC-014 allows an internal host without TLS | **High** | Require HTTPS except on localhost, or the user explicitly accepts the risk for evaluation use | Closed: HTTPS required (D-023) |
 | AX-S06 | Administrator step is outside the web app; a mistake there affects access | Low | Document the script's usage in implementation notes; accept | Proposed |
 | AX-S07 | Seeded/example accounts must never ship with real or default passwords | Medium | Example file holds placeholders only; script generates passwords at set-up | Proposed (in design) |
 | AX-U01 | Sign-in failure messages | Low | Generic message (in spec) | Proposed |
@@ -23,4 +23,4 @@ Status: **Gate B not requested.** External checklists do not exist here (DEC-001
 | AX-U03 | Sign-in screen accessibility | Low | Keyboard use, labelled fields (XC-11) | Proposed |
 
 ## Gate B
-Not requested. Open Critical findings: none. One High is open (AX-S05) and, with OQ-20 and OQ-21, must be resolved or explicitly accepted by the user before Gate B. The approval line (user, date) is added only when the user approves.
+Not requested. Open Critical findings: none. No High is open (AX-S05 closed by D-023). OQ-20 must be answered before Gate B. The approval line (user, date) is added only when the user approves.

@@ -12,4 +12,4 @@ Owner of: module-level refinements only. Project requirements stay in `docs/requ
 | access-R07 | REQ-003, REQ-006 | The module lists people so other modules can offer a choice of owner or lead | Proposed |
 | access-R08 | XC-11 | Sign-in is usable by keyboard and does not reveal whether the name or the password was wrong | Proposed |
 
-Gaps: OQ-20, OQ-21 in `docs/OPEN_QUESTIONS.md`.
+Gaps: OQ-20 open; OQ-21 answered as D-023.

@@ -19,7 +19,7 @@ Person: id, name (unique), is_responder, active, password_hash, created_at (UTC)
 - Session id is long and random, sent in a cookie marked HttpOnly and SameSite, and Secure whenever the app is served over HTTPS. A new id is issued at sign-in (no session fixation).
 - The guard reads the person from the session on every request; no module accepts a person id from a form for attribution.
 - Initial accounts come from a seed/example configuration file that holds no real passwords; real values are set by the administrator script and never committed.
-- Transport: credentials must travel over HTTPS except on localhost (see review AX-S05).
+- Transport: credentials must travel over HTTPS except on localhost; the app refuses to serve sign-in over plain HTTP on any other host (D-023, AX-S05).
 
 ## Interfaces
 - Provides to MOD-01..05: `current_person`, `require_responder`, `list_people`, `issue_token`/`check_token`.
