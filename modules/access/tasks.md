@@ -12,4 +12,4 @@ Status: Proposed. Blocked until Gate B. Build order: first, because MOD-01 and l
 | AX-K7 | Administration script and example configuration (no real passwords) | K1, K2 | AX-T11 | Not started |
 | AX-K10 | Refuse sign-in over plain HTTP except on localhost | K3 | AX-T15 | Not started |
 | AX-K8 | Sign-in/sign-out pages | K3 | AX-T13 | Not started |
-| AX-K9 | Read-without-sign-in behaviour | OQ-20 | AX-T14 | Blocked |
+| AX-K9 | Keep read routes free of sign-in; guard every write route | K4 | AX-T14 | Not started |

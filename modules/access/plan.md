@@ -20,8 +20,8 @@ Single sign-on and external identity providers (DEC-012), self-registration, rol
 | Tests | `tests.md` | Drafted |
 | Tasks | `tasks.md` | Drafted |
 | Review | `review.md` | Self-review and security/UX walk-through done |
-| Gate B | `review.md` | Not requested; waits on OQ-20 |
+| Gate B | `review.md` | Not requested; no open questions remain |
 
 ## Risks
 - Most security-sensitive module; credentials over plain HTTP are addressed by D-023 (AX-S05).
-- OQ-20 (do readers log in?) changes every read screen in MOD-04.
+- Open reading (D-024) means read screens in MOD-04 need no sign-in.

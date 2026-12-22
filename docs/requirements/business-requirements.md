@@ -26,4 +26,4 @@ Post-baseline addition (from D-019, answers OQ-14); approved by the user 2026-12
 Post-baseline addition (from D-022, access module); approved by the user 2026-12-22:
 | ID | Requirement | Source | Blocked by | Status |
 |---|---|---|---|---|
-| REQ-014 | Each person who changes an incident is identified, and every change is attributed to that person; only responders can make changes (BR-006). | D-022, DEC-012 | OQ-20 (reading only) | Approved |
+| REQ-014 | Each person who changes an incident is identified, and every change is attributed to that person; only responders can make changes (BR-006). | D-022, DEC-012, D-024 | | Approved |

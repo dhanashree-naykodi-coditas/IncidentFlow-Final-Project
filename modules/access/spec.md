@@ -1,5 +1,5 @@
 # access: Specification
-Owner of: behaviour of MOD-06. Status: Proposed (module Gate B pending). Points formerly marked OQ-21 were accepted by the user 2026-12-22 (D-023). Items marked **(OQ-20)** are not final.
+Owner of: behaviour of MOD-06. Status: Proposed (module Gate B pending). Points formerly marked OQ-21 were accepted by the user 2026-12-22 (D-023).Reading without sign-in was accepted by the user 2026-12-22 (D-024).
 
 ## Person
 id, display name (unique), is_responder (true/false), active (true/false), password hash. Credentials never appear in documents, logs or pages.
@@ -11,8 +11,8 @@ id, display name (unique), is_responder (true/false), active (true/false), passw
 | sign_out | signed-in person | Ends the session |
 | current_person | other modules | Returns the person of the session, or none |
 | require_responder | other modules | Returns the person if signed in, active and flagged responder; otherwise rejects the change |
-| list_people | signed-in person | Active people, for owner and lead choices **(OQ-20)** for non-signed-in readers |
-| issue_token / check_token | other modules | Request-forgery token tied to the session; a state-changing request without a valid token is rejected |
+| list_people | signed-in person | Active people, for owner and lead choices; readers who are not signed in only see names already shown on incidents |
+| issue_token / check_token | other modules | Request-forgery token tied to the session (issued only to signed-in people); a state-changing request without a valid token is rejected |
 | create_person, set_responder, deactivate, reset_password | administrator, outside the web app | Done by a command-line/seed step, no self-registration |
 
 ## Rules
@@ -20,7 +20,7 @@ id, display name (unique), is_responder (true/false), active (true/false), passw
 - Session ends after 12 hours or on sign-out.
 - Password: at least 10 characters.
 - After 5 failed sign-ins for a name in 10 minutes, further attempts for that name wait 5 minutes.
-- Reading without signing in: pending **(OQ-20)**. Until answered, the spec defines only the signed-in behaviour.
+- Reading needs no sign-in (D-024): every read page works for anyone who can reach the app. Every write needs a signed-in, active responder.
 
 ## Errors
 | Case | Behaviour |

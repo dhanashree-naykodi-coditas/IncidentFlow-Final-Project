@@ -36,7 +36,7 @@ No financial or government identifiers are expected.
 | ID | Area | Finding | Severity | Proposed fix | Status |
 |---|---|---|---|---|---|
 | XC-01 | Security | No module or document owns the access layer (accounts, password storage, sessions). MOD-01 and MOD-03 both depend on it (DEC-012) | **High** | Specify it before Gate B, either as a new module through a G3 change or as a project-level section; user decides (OQ-18) | Owner decided: MOD-06 (D-022); its spec is still to be drafted |
-| XC-02 | Security | Read access unclear: must organisation members log in to read, or is reading open on the network? BR-006 and DEC-012 are ambiguous | Medium | Answer in OQ-18 | Open |
+| XC-02 | Security | Read access unclear: must organisation members log in to read, or is reading open on the network? BR-006 and DEC-012 are ambiguous | Medium | Answer in OQ-18 | Closed: reading is open (D-024); residual risk AX-S08 accepted |
 | XC-03 | Security | Actor must come from the authenticated session, never from the form or request | Medium | Add to both designs; test it | Proposed |
 | XC-04 | Security | State-changing forms in server-rendered pages need request-forgery (CSRF) protection | Medium | Add to both designs; test it | Proposed |
 | XC-05 | Security | Free text (title, service, impact, updates) is shown to other users: stored script injection unless output is escaped | Medium | Escape all output by default; add a test with markup input | Proposed |

@@ -16,7 +16,7 @@ Owner of: scenarios and (later) results. Status: Proposed. No tests are run befo
 | AX-T11 | Password shorter than 10 characters set by the administrator script | Rejected | spec rules |
 | AX-T12 | list_people | Active people only | R07 |
 | AX-T13 | Sign-in page by keyboard only | Fully usable; fields labelled | R08 |
-| AX-T14 | Reading without signing in | Defined by OQ-20; test written after the answer | R04 |
+| AX-T14 | Open every read page without signing in; then attempt any write without signing in | Reads work; writes rejected | R04, D-024 |
 | AX-T15 | Sign-in requested over plain HTTP on a non-localhost host; same on localhost | Refused; allowed | D-023, AX-S05 |
 
 Results: none yet.

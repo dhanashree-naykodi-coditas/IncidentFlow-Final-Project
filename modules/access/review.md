@@ -18,9 +18,10 @@ Status: **Gate B not requested.** External checklists do not exist here (DEC-001
 | AX-S05 | If the app is served over plain HTTP on a network, passwords and session cookies are readable by others on it. DEC-014 allows an internal host without TLS | **High** | Require HTTPS except on localhost, or the user explicitly accepts the risk for evaluation use | Closed: HTTPS required (D-023) |
 | AX-S06 | Administrator step is outside the web app; a mistake there affects access | Low | Document the script's usage in implementation notes; accept | Proposed |
 | AX-S07 | Seeded/example accounts must never ship with real or default passwords | Medium | Example file holds placeholders only; script generates passwords at set-up | Proposed (in design) |
+| AX-S08 | Reading is open to anyone who can reach the app, and incident text may be sensitive (XC-07) | Medium | Accepted by user choice (D-024) for a single organisation (D-012); host the app on an internal network only; revisit if a compliance regime appears | Accepted, D-024 |
 | AX-U01 | Sign-in failure messages | Low | Generic message (in spec) | Proposed |
 | AX-U02 | Session expiry in the middle of writing an update loses text | Medium | Keep typed text where practical (in spec) | Proposed |
 | AX-U03 | Sign-in screen accessibility | Low | Keyboard use, labelled fields (XC-11) | Proposed |
 
 ## Gate B
-Not requested. Open Critical findings: none. No High is open (AX-S05 closed by D-023). OQ-20 must be answered before Gate B. The approval line (user, date) is added only when the user approves.
+Not requested. Open Critical findings: none. No High is open (AX-S05 closed by D-023); OQ-20 answered (D-024). No open question remains for Gate B. The approval line (user, date) is added only when the user approves.
