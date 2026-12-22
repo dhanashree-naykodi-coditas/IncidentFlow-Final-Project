@@ -1,5 +1,5 @@
 # review: Review
-Status: **Proposed; open questions answered (D-033); Gate B not requested.** External checklists do not exist here (DEC-001); this is my own design-level reading, not a formal checklist run. Findings are Proposed until you agree. Critical findings block Gate B.
+Status: **Proposed; open questions answered (D-033); Gate B requested, awaiting your approval.** External checklists do not exist here (DEC-001); this is my own design-level reading, not a formal checklist run. Findings are Proposed until you agree. Critical findings block Gate B.
 
 ## Reviews done
 | Review | Result |
@@ -55,3 +55,15 @@ Data inventory: review text (five free-text fields that may hold sensitive detai
 
 ## Result
 No Critical or High finding. The four Medium findings RV-F01 to RV-F04 are closed by your answers (D-033); the other Medium findings are designed in. No question is open; Gate B can be requested.
+## Gate B request (2026-12-23)
+State for your decision:
+- **Documents:** all seven are present (`plan`, `requirements`, `spec`, `design`, `tests`, `tasks`, `review`), written to the approved baseline (REQ-010, REQ-011, BR-005, EC-008, D-016) and your answers D-033. Nine requirements, 29 test scenarios (RV-T01 to T29), 8 tasks (RV-K1 to K8).
+- **Questions:** none open. OQ-31 to OQ-34 are answered (D-033). Assumption A-11 (5,000 characters per field) is recorded as Assumed.
+- **Findings:** no Critical or High. RV-F01 to RV-F04 (Medium) are closed by D-033. The other Medium findings RV-F05, RV-S01 to RV-S04, RV-U01 and RV-U02 are designed in. Approving Gate B approves these as designed in and accepts the Low findings as proposed: RV-F06 to RV-F13, RV-S05 to RV-S07, RV-U03 to RV-U08.
+- **Dependencies:** MOD-01, MOD-02, MOD-03, MOD-04 and MOD-06 are built and accepted; the reads use existing functions.
+- **Changes to complete modules (task RV-K1 and RV-K6), approved by Gate B:**
+  - MOD-03: two new event types `review_completed` and `review_reopened` with two sentences of wording. An existing database is brought up to date by the one-time rebuild already built for MOD-02 (copy the database file first).
+  - MOD-04: a "Review" row (state in words, with a link) and an "Export as text" link on the overview, with its template and tests.
+  - MOD-06: the review field names (`summary`, `root_cause`, `went_well`, `went_badly`; `impact` is already there) added to `DRAFT_FIELDS` in `access/web.py`, with labels in `ui.py`, so an error page gives typed review text back.
+- **Limits you would be accepting:** this is my own design-level review, not a formal checklist run (DEC-001); no real browser or screen-reader check will be possible from here, only structure and text; review text edits are not kept as history, only the last saver and the completion and reopening events (RV-F07); blameless wording cannot be enforced by software (RV-F08); the export is a snapshot (RV-F11); there is no list of incidents that still lack a review (RV-F13).
+Status: **awaiting your approval.**

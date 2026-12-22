@@ -1,5 +1,5 @@
 # review: Tasks
-Status: Proposed. Gate B is not requested. Order follows dependencies; MOD-01, MOD-02, MOD-03, MOD-04 and MOD-06 are complete, so nothing waits on another module (the questions OQ-31 to OQ-34 are answered, D-033).
+Status: Proposed. Gate B requested 2026-12-23, awaiting approval. Order follows dependencies; MOD-01, MOD-02, MOD-03, MOD-04 and MOD-06 are complete, so nothing waits on another module (the questions OQ-31 to OQ-34 are answered, D-033).
 
 | ID | Task | Depends on | Tests | State |
 |---|---|---|---|---|
