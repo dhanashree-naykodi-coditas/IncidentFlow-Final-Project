@@ -71,3 +71,5 @@ Fixed: TL-CR-01 (details entries now show old and new values), TL-CR-02 (counter
 - Limits you would be accepting: no real browser or screen-reader check (structure and text only); IC-T10 "open actions stay open" can only be proven once MOD-02 exists; a long timeline is shown in full (no paging, A-09); the event-type list needs a schema change when MOD-02 adds types (TL-N02); my own review, not a formal checklist run (DEC-001).
 - Cross-module: this request covers MOD-01 `incident-core` and MOD-03 `timeline` together because they share code and tests; each is accepted separately in its own review file.
 Gate C accepted by the user in chat, 2026-12-22. Module complete. Accepted limits and open items are those listed in the Gate C request above; TL-CR-05 stays with MOD-02.
+### Code review of the MOD-02 change (2026-12-22)
+The change in `repository.py` (new type, one-time rebuild) and `service.py` (action wording) was reviewed together with MOD-02: see [actions/review.md](../actions/review.md), Code review section. No finding against this module apart from AC-CR-08 (test wording). TL-CR-05 is fixed.
