@@ -12,4 +12,4 @@ Updated: 2026-12-22
 | 6 Implementation | — | MOD-06 `access` implemented 2026-12-22 (`src/`, `tests/`), 17 tests passing; code review done; CR-01 (High) and the Low findings fixed, 27 tests pass; CR-02 accepted (D-025), CR-03 fixed; no Medium or higher finding open; **Gate C accepted by user 2026-12-22**. MOD-06 complete. Other modules blocked until their Gate B |
 | 7 Verification | Gate C | Not started |
 
-Session exports in `sessions/` per DEC-008: sess1.txt, sess2.txt (native `/export`); sess3.txt, sess4.txt, sess5.txt (converted transcripts). sess5.txt is the full conversation of the app session "Project structure setup" up to its export point (superset of sess4.txt, exported earlier from the same session).
+Session exports in `sessions/` per DEC-008: sess1.txt, sess2.txt (native `/export`); sess3.txt, sess4.txt, sess5.txt, sess6.txt (converted transcripts). sess4, sess5 and sess6 all come from the app session "Project structure setup", each exported at a later point, so sess6.txt (up to MOD-03 Gate B approval) contains the earlier two.
