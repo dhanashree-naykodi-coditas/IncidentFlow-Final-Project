@@ -16,7 +16,7 @@ Incident lifecycle and lead role (MOD-01), the timeline itself (MOD-03), combine
 | Step | File | Status |
 |---|---|---|
 | Requirements | `requirements.md` | Drafted |
-| Specification | `spec.md` | Drafted; three points depend on OQ-24, OQ-25, OQ-26 |
+| Specification | `spec.md` | Drafted; open points answered (D-029) |
 | Design | `design.md` | Drafted |
 | Tests | `tests.md` | Drafted |
 | Tasks | `tasks.md` | Drafted |
@@ -24,6 +24,6 @@ Incident lifecycle and lead role (MOD-01), the timeline itself (MOD-03), combine
 | Gate B | `review.md` | Not requested |
 
 ## Risks
-- The owner rule is worded two ways in the approved baseline (BR-003 "exactly one owner"; EC-001 two people claiming at once): OQ-24.
-- Edits and reopening need a new event type in a module that is already complete (OQ-25).
+- The owner rule is worded two ways in the approved baseline; D-029 reads BR-003 as "never more than one owner" (keep in mind if the client says otherwise).
+- Edits need a new event type in a module that is already complete (task AC-K1, including the existing-database question, TL-N02).
 - This module lands after MOD-01 and MOD-03 are complete: it must reuse their guards, message keys and error handling, not reinvent them.

@@ -1,5 +1,5 @@
 # actions: Specification
-Owner of: observable behaviour of MOD-02. Status: Proposed. Points marked **(OQ-nn)** show my proposed answer to an open question; they are not decisions until you answer.
+Owner of: observable behaviour of MOD-02. Status: Proposed. Points marked (D-029) follow your answers to OQ-24, OQ-25 and OQ-26.
 
 ## Action fields
 id, incident id, title (required, trimmed, at most 200 characters; A-10), status (open or done), owner (a person or nobody yet, D-029), due date (optional calendar date, no time of day, F-04 below), created by, created at (UTC), last changed (UTC). Storage: `design.md`.
@@ -7,11 +7,11 @@ id, incident id, title (required, trimmed, at most 200 characters; A-10), status
 ## Operations
 | Operation | Who | Rules | Timeline event (via MOD-03 `record`) |
 |---|---|---|---|
-| create_action | responder | incident must exist; title required; owner is the creator (default) or nobody yet **(D-029)**; due date optional; status starts open; allowed on a closed incident **(D-029)** | `action_created` (action id, title, owner, due date) |
+| create_action | responder | incident must exist; title required; owner is the creator (default) or nobody yet (D-029); due date optional; status starts open; allowed on a closed incident (D-029) | `action_created` (action id, title, owner, due date) |
 | claim_action | responder | succeeds only if the action has no owner; otherwise rejected and shows the current owner (EC-001) | `action_owner_changed` (old none, new owner) |
-| reassign_action | responder | any responder may set another active responder as owner, or release it to nobody **(D-029)**; no-op if unchanged | `action_owner_changed` (old, new) |
-| set_status | responder | open to done, and done back to open **(D-029)**; no-op if unchanged | `action_status_changed` (old, new) |
-| edit_action | responder | change title and/or due date **(D-029)**; a due date can be cleared; no-op if nothing changes | `action_details_changed` (new type, needs a MOD-03 change, D-029) |
+| reassign_action | responder | any responder may set another active responder as owner, or release it to nobody (D-029); no-op if unchanged | `action_owner_changed` (old, new) |
+| set_status | responder | open to done, and done back to open (D-029); no-op if unchanged | `action_status_changed` (old, new) |
+| edit_action | responder | change title and/or due date (D-029); a due date can be cleared; no-op if nothing changes | `action_details_changed` (new type, needs a MOD-03 change, D-029) |
 | get_action, list_for_incident, open_for_incident | anyone who can reach the app (D-024) | read only; list order: open actions first (earliest due date first, no due date last, then by id), done actions after | none |
 
 All writes need a signed-in responder; the actor is always the signed-in person (REQ-014).

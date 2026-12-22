@@ -12,9 +12,9 @@ Status: **Proposed. Gate B not requested.** External checklists do not exist her
 ## Findings
 | ID | Finding | Severity | Proposed fix | Status |
 |---|---|---|---|---|
-| AC-F01 | The approved baseline words ownership two ways: BR-003 "exactly one owner, who self-assigns", REQ-006 "with one owner", and EC-001 "two responders claim the same action at once", which only happens when an action can exist unowned | Medium | OQ-24: allow "nobody yet", creator is the default owner; reading BR-003 as "never more than one owner" | Open (OQ-24) |
-| AC-F02 | Correcting a title or due date, and reopening a done action, need an event for the timeline. The approved event list (MOD-03 spec) has no edit type. Adding one changes a complete module and its stored type check (TL-N02) | Medium | OQ-25: add `action_details_changed` to MOD-03 (task AC-K1); reopening uses the existing `action_status_changed` | Open (OQ-25) |
-| AC-F03 | REQ-007 says actions stay open and can be completed after close, but not whether new follow-up actions can be created then. MOD-05's review lists follow-up actions, which suggests yes | Medium | OQ-26: allow it | Open (OQ-26) |
+| AC-F01 | The approved baseline words ownership two ways: BR-003 "exactly one owner, who self-assigns", REQ-006 "with one owner", and EC-001 "two responders claim the same action at once", which only happens when an action can exist unowned | Medium | OQ-24: allow "nobody yet", creator is the default owner; reading BR-003 as "never more than one owner" | Closed: recommended answer accepted by you (D-029) |
+| AC-F02 | Correcting a title or due date, and reopening a done action, need an event for the timeline. The approved event list (MOD-03 spec) has no edit type. Adding one changes a complete module and its stored type check (TL-N02) | Medium | OQ-25: add `action_details_changed` to MOD-03 (task AC-K1); reopening uses the existing `action_status_changed` | Closed: recommended answer accepted by you (D-029) |
+| AC-F03 | REQ-007 says actions stay open and can be completed after close, but not whether new follow-up actions can be created then. MOD-05's review lists follow-up actions, which suggests yes | Medium | OQ-26: allow it | Closed: recommended answer accepted by you (D-029) |
 | AC-F04 | Due date meaning: a plain calendar date; "today" is the UTC date, so for people across time zones "overdue" may differ by hours | Low | Accept for the baseline; note in the spec | Proposed |
 | AC-F05 | Reaching the actions page needs a link on the incident page, which is MOD-01 (complete). MOD-04 will replace it | Low | One-line link now, recorded as a change to MOD-01's notes | Proposed |
 | AC-F06 | The action text field ("title", at most 200 characters) is my inference from D-015 and the MOD-03 payload list | Low | Recorded as assumption A-10 | Assumed (A-10) |
@@ -43,7 +43,7 @@ Data inventory: action titles (free text, may hold sensitive details), owner nam
 | AC-U05 | After closing an incident, people may assume actions are closed too | Low | The actions page says "Incident is closed. Actions stay open as follow-ups." (the MOD-01 close page already says so) | Proposed |
 
 ## Result
-No Critical or High findings. Three Medium questions need your answers before Gate B: OQ-24, OQ-25, OQ-26 (each with a recommendation in `docs/OPEN_QUESTIONS.md`). Medium security and UX findings (AC-S01, AC-U01, AC-U02) are designed in. Low findings are proposed to be accepted as they are when you approve Gate B.
+No Critical or High findings. The three Medium questions were answered by you as D-029 (OQ-24, OQ-25, OQ-26). Medium security and UX findings (AC-S01, AC-U01, AC-U02) are designed in. Low findings are proposed to be accepted as they are when you approve Gate B.
 
 ## Gate B
 Not requested. The approval line (user, date) is added here only when you approve.

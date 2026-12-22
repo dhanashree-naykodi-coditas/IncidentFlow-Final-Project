@@ -1,5 +1,5 @@
 # actions: Tests
-Owner of: scenarios and (later) results. Status: Proposed. No tests are run before implementation. Scenarios marked OQ depend on that question's answer.
+Owner of: scenarios and (later) results. Status: Proposed. No tests are run before implementation. Scenarios marked D-029 follow your answers to OQ-24..26.
 
 | ID | Scenario | Expected | Covers |
 |---|---|---|---|
