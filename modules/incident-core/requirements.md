@@ -1,5 +1,5 @@
 # incident-core: Requirements
-Owner of: module-level requirement refinements only. Project requirements stay in `docs/requirements/` and are referenced by ID, not copied. Status: Proposed.
+Owner of: module-level requirement refinements only. Project requirements stay in `docs/requirements/` and are referenced by ID, not copied. Status: Approved (Gate B, 2026-12-22).
 
 | ID | Refines | Module-level statement (what this module must satisfy) | Status |
 |---|---|---|---|
@@ -12,4 +12,4 @@ Owner of: module-level requirement refinements only. Project requirements stay i
 | incident-core-R07 | REQ-009 | Every state change in R01-R06 is recorded through the MOD-03 contract in the same transaction | Proposed |
 | incident-core-R08 | BR-006 | Only responders change an incident; everyone in the organisation can read | Proposed |
 
-Gaps are logged in `docs/OPEN_QUESTIONS.md` (OQ-15; OQ-16 answered as D-020), not decided here.
+Gaps are logged in `docs/OPEN_QUESTIONS.md` (none open: OQ-15 answered as D-021, OQ-16 as D-020), not decided here.

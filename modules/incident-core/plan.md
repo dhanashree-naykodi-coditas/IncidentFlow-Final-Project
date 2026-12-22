@@ -1,5 +1,5 @@
 # incident-core: Plan
-Module: MOD-01 (approved G3). Status: **Proposed** (Gate B not yet requested). Templates from the FDE workspace do not exist (DEC-001); structure follows CLAUDE.md.
+Module: MOD-01 (approved G3). Status: **Approved** (Gate B approved by the user 2026-12-22; implementation not started). Templates from the FDE workspace do not exist (DEC-001); structure follows CLAUDE.md.
 
 ## Purpose
 Owns the incident record and its lifecycle (see `DEPENDENCIES.md` for the module's scope and the REQ/BR/EC it covers). It is the root that MOD-02 to MOD-05 refer to.
@@ -21,7 +21,7 @@ Actions (MOD-02), status updates and timeline storage (MOD-03), combined read vi
 | Tests | `tests.md` | Drafted |
 | Tasks | `tasks.md` | Drafted |
 | Review | `review.md` | Self-review done; security/privacy and UX reviews not yet run |
-| Gate B | `review.md` | Requested 2026-12-22; awaiting user approval |
+| Gate B | `review.md` | Approved by the user 2026-12-22 |
 
 ## Risks
 - Placeholder severity criteria (OQ-08) appear in the UI text.

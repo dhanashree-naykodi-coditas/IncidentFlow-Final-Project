@@ -1,5 +1,5 @@
 # incident-core: Tests
-Owner of: test scenarios and (later) results. Status: Proposed. Layers: unit for domain rules; integration for service + database; a few end-to-end page checks. No tests are run before implementation (Gate B).
+Owner of: test scenarios and (later) results. Status: Approved (Gate B, 2026-12-22). Layers: unit for domain rules; integration for service + database; a few end-to-end page checks. No tests are run before implementation (Gate B).
 
 | ID | Scenario | Expected | Covers |
 |---|---|---|---|

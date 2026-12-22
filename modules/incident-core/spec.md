@@ -1,5 +1,5 @@
 # incident-core: Specification
-Owner of: observable behaviour of MOD-01. Status: Proposed (module Gate B pending). Lifecycle points formerly marked OQ-16 were accepted by the user 2026-12-22 (D-020).
+Owner of: observable behaviour of MOD-01. Status: Approved (Gate B, 2026-12-22). Lifecycle points formerly marked OQ-16 were accepted by the user 2026-12-22 (D-020).
 
 ## Incident fields
 title (required, non-empty, trimmed), severity (Sev1/Sev2/Sev3), status, affected service (free text, optional at declaration), impact (free text, optional at declaration), lead (a person or none), declared_by, declared_at (UTC). Data types and storage: `design.md`.

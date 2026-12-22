@@ -1,5 +1,5 @@
 # incident-core: Design
-Owner of: how MOD-01 is built. Status: Proposed. Stack: DEC-016 (Python, FastAPI, server-rendered pages); data store: DEC-010; event recording: DEC-011; access: DEC-012, MOD-06. Project data model: `docs/ARCHITECTURE.md`.
+Owner of: how MOD-01 is built. Status: Approved (Gate B, 2026-12-22). Stack: DEC-016 (Python, FastAPI, server-rendered pages); data store: DEC-010; event recording: DEC-011; access: DEC-012, MOD-06. Project data model: `docs/ARCHITECTURE.md`.
 
 ## Structure
 | Part | Responsibility |

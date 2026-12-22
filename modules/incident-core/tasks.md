@@ -1,5 +1,5 @@
 # incident-core: Tasks
-Status: Proposed. Implementation is blocked until Gate B for this module. Order follows dependencies: MOD-01 first, but the MOD-03 `record` contract (accepted, D-021) must be built before IC-K4.
+Status: Approved (Gate B, 2026-12-22). Implementation may start (Gate B approved); IC-K4 waits for MOD-03 (TL-K2). Order follows dependencies: MOD-01 first, but the MOD-03 `record` contract (accepted, D-021) must be built before IC-K4.
 
 | ID | Task | Depends on | Tests | State |
 |---|---|---|---|---|
