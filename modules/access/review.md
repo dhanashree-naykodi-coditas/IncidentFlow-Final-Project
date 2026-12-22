@@ -1,5 +1,5 @@
 # access: Review
-Status: **Gate B not requested.** External checklists do not exist here (DEC-001); this is my own design-level walk-through, not a formal checklist run. Findings are Proposed until the user agrees. Shared findings XC-01..XC-12 are owned in `modules/incident-core/review.md`.
+Status: **Gate B requested 2026-12-22, awaiting approval.** External checklists do not exist here (DEC-001); this is my own design-level walk-through, not a formal checklist run. Findings are Proposed until the user agrees. Shared findings XC-01..XC-12 are owned in `modules/incident-core/review.md`.
 
 ## Reviews done
 | Review | Result |
