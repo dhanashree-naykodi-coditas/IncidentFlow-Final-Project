@@ -7,7 +7,7 @@ from fastapi.responses import RedirectResponse, Response
 
 from .. import ui
 from ..access.service import AccessService
-from ..access.web import csrf_dep, get_service, responder_dep
+from ..access.web import COOKIE, csrf_dep, get_service, responder_dep
 from ..actions import domain as action_domain
 from ..actions import service as actions
 from ..db import utcnow
@@ -34,18 +34,20 @@ PAGE = ui.template("review_page.html", """
 <form method="post" action="/incidents/{{ i.id }}/review"><input type="hidden" name="csrf_token" value="{{ token }}">
 <input type="hidden" name="version" value="{{ version }}">
 {% for key, label, guide in fields %}<p><label for="f-{{ key }}">{{ label }}</label><br>
-<span class="note" id="g-{{ key }}">{{ guide }}</span><br>
-<textarea id="f-{{ key }}" name="{{ key }}" rows="6" cols="80" maxlength="{{ max_field }}" aria-describedby="g-{{ key }}">{{ f[key] }}</textarea></p>
+<span class="note" id="g-{{ key }}">{{ guide }} Up to {{ max_field }} characters.
+<span id="count-f-{{ key }}"></span><span id="count-sr-f-{{ key }}" class="sr-only" aria-live="polite"></span></span><br>
+<textarea id="f-{{ key }}" name="{{ key }}" rows="6" cols="80" maxlength="{{ max_field }}" data-counter aria-describedby="g-{{ key }}">{{ f[key] }}</textarea></p>
 {% endfor %}<p class="note">Summary and root cause must be filled in before the review can be marked complete.</p>
 <button type="submit" name="submit_as" value="draft">Save draft</button>
 <button type="submit" name="submit_as" value="complete">Save and mark complete</button></form>
+<script src="/static/counter.js" defer></script>
 {% else %}
 <h2>The review</h2>
 {% for key, label, guide in fields %}<h3>{{ label }}</h3>
 {% if f[key] %}<div class="pre">{{ f[key] }}</div>{% else %}<p class="note">(empty)</p>{% endif %}{% endfor %}
 {% if reopenable %}<form method="post" action="/incidents/{{ i.id }}/review/reopen"><input type="hidden" name="csrf_token" value="{{ token }}">
 <input type="hidden" name="version" value="{{ version }}"><button type="submit">Reopen the review for changes</button></form>
-{% elif review and review.status == "complete" and not writable %}<p class="note">The incident is open again. The review can be changed once the incident is resolved.</p>
+{% elif review and not writable %}<p class="note">The incident is open again. The review can be changed once the incident is resolved.</p>
 {% elif not review and not writable %}<p class="note">A review can be written once the incident is resolved or closed.</p>
 {% elif not (person and person.is_responder) %}<p class="note">Sign in as a responder to write or change the review.</p>{% endif %}
 {% endif %}
@@ -74,7 +76,7 @@ def _page(request, svc, incident, status_code=200, error=None, typed=None, versi
     review = repo.get(svc.conn, incident.id)
     writable = domain.can_write(incident.status)
     complete = review is not None and review.status == "complete"
-    person = svc.current_person(request.cookies.get("session"))
+    person = svc.current_person(request.cookies.get(COOKIE))
     responder = bool(person and person.is_responder and person.active)
     editable = responder and writable and not complete
     f = typed if typed is not None else (review.fields() if review else {k: "" for k in domain.FIELDS})

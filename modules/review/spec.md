@@ -49,6 +49,8 @@ Free text (titles, updates, review fields) is written with every line indented, 
 - Blameless (BR-005): the form says to describe causes and learnings, not people; nothing checks the text.
 - The actor of every change is the signed-in person, never a form field.
 - All stored text is shown as text on pages, never as markup.
+- Control characters (other than line break and tab), line and paragraph separators and bidirectional override characters are refused in the five fields (400, text kept) and shown as `?` in the export, whatever module wrote them (RV-CR-01).
+- Each field shows how many characters are left (RV-CR-04); a draft on an incident that is open again says why it cannot be changed (RV-CR-02).
 
 ## Pages
 - `GET /incidents/{id}/review`: state, form (for responders, when allowed), follow-up actions with a link to add one, "Export as text" and "Download" links.
@@ -63,6 +65,7 @@ Free text (titles, updates, review fields) is written with every line indented, 
 | Incident not resolved or closed | Save refused with the reason; nothing saved |
 | First save with every field blank | Refused: nothing to save |
 | Field over 5,000 characters | Refused naming the field; text kept |
+| Control characters in a field | Refused naming the field; text kept |
 | Complete without summary or root cause | Refused naming what is missing; text kept |
 | Version out of date (someone saved first) | Refused (409) saying who saved and when; the typed text is kept on the page |
 | Complete review saved without reopening | Refused with the reason |

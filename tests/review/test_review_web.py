@@ -246,10 +246,56 @@ def test_page_structure(make_client, conn, team):
     page = make_client("riya").get(f"/incidents/{iid}/review").text
     assert page.count("<h1>") == 1 and page.count("<h2>") >= 3
     assert page.count("<label") == 5 and 'aria-describedby="g-summary"' in page
-    assert "<button" in page and "placeholder" not in page and "<script" not in page and "style=" not in page
+    assert "<button" in page and "placeholder" not in page and "style=" not in page
+    assert re.findall(r"<script(?![^>]*\bsrc=)", page) == [] and page.count("<script") == 1      # one external script, none inline
 
 
 def test_closed_incident_review_page_is_editable_for_responders(make_client, conn, team):
     iid = declare(conn, team, "closed")
     assert make_client("riya").get(f"/incidents/{iid}/review").text.count("<textarea") == 5
     assert post(make_client("riya"), iid, version="0", **FULL).status_code == 303
+
+
+# RV-T32 (RV-CR-02): a draft on an incident that is open again says why there is no form
+def test_draft_on_a_reopened_incident_says_why(make_client, conn, team):
+    iid = declare(conn, team)
+    c = make_client("riya")
+    post(c, iid, version="0", summary="draft text")
+    IncidentService(conn).change_status(team["riya"], iid, "investigating")
+    page = c.get(f"/incidents/{iid}/review")
+    assert "<textarea" not in page.text and "draft text" in page.text
+    assert "The incident is open again. The review can be changed once the incident is resolved." in page.text
+
+
+# RV-T33 (RV-CR-03): the typed text given back is whole when line breaks count twice in the browser
+def test_conflict_page_gives_back_the_whole_text(make_client, conn, team):
+    iid = declare(conn, team)
+    c = make_client("riya")
+    post(c, iid, version="0", summary="start")
+    text = "line\r\n" * 900            # 4,500 characters for the server, 5,400 as sent by a browser
+    r = post(c, iid, version="0", summary=text)                                   # stale on purpose
+    assert r.status_code == 409 and r.text.count("line") == 900
+    assert post(c, iid, version="1", summary=text).status_code == 303             # and it was a valid text
+
+
+# RV-T34 (RV-CR-04): every field has a remaining-characters count, bound by the shared script
+def test_character_counters(make_client, conn, team):
+    iid = declare(conn, team)
+    c = make_client("riya")
+    page = c.get(f"/incidents/{iid}/review").text
+    assert page.count("data-counter") == 5 and page.count('src="/static/counter.js"') == 1
+    for key in ("summary", "impact", "root_cause", "went_well", "went_badly"):
+        assert f'id="count-f-{key}"' in page and f'id="count-sr-f-{key}"' in page
+    assert "Up to 5000 characters." in page
+    js = c.get("/static/counter.js")
+    assert "textarea[data-counter]" in js.text and "getElementById('text')" in js.text      # the update box still works
+    assert c.get(f"/incidents/{iid}/timeline").text.count('src="/static/counter.js"') == 1
+
+
+# RV-T30 (page side)
+def test_control_characters_are_refused_on_the_page(make_client, conn, team):
+    iid = declare(conn, team)
+    c = make_client("riya")
+    r = post(c, iid, version="0", summary="ok", root_cause="bad \x1b[2J here")
+    assert r.status_code == 400 and "root cause contains control characters" in r.text and "ok" in r.text
+    assert get_review(conn, iid) is None

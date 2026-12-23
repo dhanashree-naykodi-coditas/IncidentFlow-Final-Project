@@ -27,17 +27,24 @@ textarea{max-width:100%}
 # Remaining-characters counter. The visible count updates on every key; the screen-reader
 # region is told only at a few milestones so it does not announce each keystroke (TL-CR-02).
 COUNTER_JS = """(function () {
-  var t = document.getElementById('text'), c = document.getElementById('count'), s = document.getElementById('count-sr');
-  if (!t || !c || !s) { return; }
-  var max = t.maxLength, last = null, marks = [100, 50, 10, 0];
-  function update() {
-    var left = max - t.value.length;
-    c.textContent = left + ' characters left';
-    if (marks.indexOf(left) > -1 && left !== last) { s.textContent = left + ' characters left'; }
-    last = left;
+  function bind(t, c, s) {
+    if (!t || !c || !s) { return; }
+    var max = t.maxLength, last = null, marks = [100, 50, 10, 0];
+    function update() {
+      var left = max - t.value.length;
+      c.textContent = left + ' characters left';
+      if (marks.indexOf(left) > -1 && left !== last) { s.textContent = left + ' characters left'; }
+      last = left;
+    }
+    t.addEventListener('input', update);
+    update();
   }
-  t.addEventListener('input', update);
-  update();
+  bind(document.getElementById('text'), document.getElementById('count'), document.getElementById('count-sr'));
+  var boxes = document.querySelectorAll('textarea[data-counter]');
+  for (var i = 0; i < boxes.length; i++) {
+    var id = boxes[i].id;
+    bind(boxes[i], document.getElementById('count-' + id), document.getElementById('count-sr-' + id));
+  }
 })();
 """
 

@@ -15,3 +15,4 @@ Owner of: deviations and decisions made while building MOD-03. Code: `src/incide
 | TL-N10 | MOD-02 change (D-029): new type `action_details_changed`; an older database is rebuilt once at start (see actions AN-06), the one sanctioned rewrite of the table, entries copied unchanged and still append-only afterwards | TL-N02 |
 | TL-N11 | `describe` now gives readable sentences for all four action events and tolerates missing details (TL-CR-05 fixed) | TL-CR-05 |
 | TL-N12 | MOD-05 change (D-033, RV-K1): new event types `review_completed` and `review_reopened` and their wording; the existing rebuild brings an older database up to date | OQ-33 |
+| TL-N13 | The shared counter script (`/static/counter.js`) now also binds any textarea marked `data-counter` (used by the review fields). The update box on the timeline page is unchanged and its test still passes | RVN-13 |

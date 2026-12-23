@@ -12,6 +12,10 @@ GUIDES = {
     "went_badly": "What got in the way: things to change.",
 }
 MAX_FIELD = 5000                              # A-11
+# Control characters (other than line break and tab), the line and paragraph separators and the bidirectional
+# override characters. They can clear or recolour a terminal or reverse text when a file is printed or pasted
+# (RV-CR-01): refused in the review fields, shown as "?" in the export.
+_CONTROL = re.compile("[\x00-\x08\x0b-\x1f\x7f-\x9f\u2028\u2029\u202a-\u202e\u2066-\u2069]")
 REQUIRED_TO_COMPLETE = ("summary", "root_cause")
 WRITABLE_STATUSES = ("resolved", "closed")    # OQ-31, D-033
 
@@ -49,6 +53,8 @@ def clean_fields(raw: dict) -> dict:
         text = (raw.get(key) or "").replace("\r\n", "\n").replace("\r", "\n").strip()
         if len(text) > MAX_FIELD:
             raise ValidationError(f"{LABELS[key].lower()} is too long: at most {MAX_FIELD} characters")
+        if _CONTROL.search(text):
+            raise ValidationError(f"{LABELS[key].lower()} contains control characters, which cannot be saved")
         out[key] = text
     return out
 
@@ -69,14 +75,19 @@ def state_words(state: str) -> str:
 
 
 # -- plain-text export --------------------------------------------------------------------------
+def plain(text) -> str:
+    """Text for the export: control and bidirectional-override characters become a visible "?" (RV-CR-01)."""
+    return _CONTROL.sub("?", str(text if text is not None else ""))
+
+
 def oneline(text) -> str:
     """Free text on a single line: line breaks and runs of spaces become one space."""
-    return re.sub(r"\s+", " ", str(text if text is not None else "")).strip()
+    return re.sub(r"\s+", " ", plain(text)).strip()
 
 
 def indent(text) -> str:
     """Free text on lines of its own, every line indented, so no line can look like a heading."""
-    lines = str(text if text is not None else "").replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    lines = plain(text).replace("\r\n", "\n").replace("\r", "\n").split("\n")
     return "\n".join(("    " + ln) if ln.strip() else "" for ln in lines)
 
 

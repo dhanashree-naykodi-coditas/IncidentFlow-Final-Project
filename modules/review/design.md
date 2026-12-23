@@ -20,7 +20,7 @@ incident_id (integer primary key, foreign key to Incident, one per incident), su
 - **Export built from read models.** The service reads the incident (MOD-01 repository `get`), the timeline (MOD-03 `list_entries` and `describe`), the review and the actions inside one read transaction, then formats. Free text is indented line by line.
 - **Export is never HTML.** Content type `text/plain; charset=utf-8`; the global `nosniff` header applies; the download file name uses only the incident id.
 - **Status gate** reads the incident's status through MOD-01's repository (the pattern accepted in D-028 and AC-F07).
-- **No script, no inline style.** Plain HTML; the stylesheet gets one rule that keeps line breaks in shown review text (the lesson of IV-CR-02).
+- **No inline script or style.** Plain HTML with one external script, the shared remaining-characters counter (RV-CR-04); the stylesheet gets one rule that keeps line breaks in shown review text (the lesson of IV-CR-02).
 
 ## Interfaces
 - Provides: the pages and routes above; `save_review`, `complete_review`, `reopen_review`, `get_review`, `state_of`, `export_text`.

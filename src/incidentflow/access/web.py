@@ -11,7 +11,7 @@ from .service import AccessService, NotAllowed, SignInError, Throttled
 
 COOKIE = "session"
 DRAFT_FIELDS = ("title", "text", "affected_service", "impact", "summary", "root_cause", "went_well", "went_badly")
-DRAFT_LIMIT = 5000
+DRAFT_LIMIT = 10000   # a browser sends each line break as two characters, the server counts one (RV-CR-03)
 NO_STORE = {"Cache-Control": "no-store"}  # pages may carry a token (CR-08)
 LOCAL_HOSTS = {"localhost", "127.0.0.1", "::1", "[::1]"}
 LOCAL_PEERS = {"127.0.0.1", "::1"}

@@ -324,3 +324,31 @@ def test_review_events_read_as_sentences(rv, conn, team, clock):
     rv.reopen_review(team["riya"], iid, 1)
     said = [tl.describe(e) for e in tl.list_entries(conn, iid) if e.event_type.startswith("review_")]
     assert said == ["Review marked complete", "Review reopened for changes"]
+
+
+# RV-T30 (RV-CR-01): control characters are not saved in the review fields
+@pytest.mark.parametrize("bad", ["\x1b[2J", "bell\x07", "nul\x00", "\u202eevil", "a\u2028b", "del\x7f", "c1\x85x"])
+def test_control_characters_are_refused_in_review_fields(rv, conn, team, clock, bad):
+    iid = incident(conn, team, clock)
+    with pytest.raises(ValidationError, match="summary contains control characters"):
+        rv.save_review(team["riya"], iid, {"summary": bad}, 0)
+    assert get_review(conn, iid) is None
+
+
+def test_tabs_and_line_breaks_are_kept(rv, conn, team, clock):
+    iid = incident(conn, team, clock)
+    rv.save_review(team["riya"], iid, {"summary": "a\tb\r\nc"}, 0)
+    assert get_review(conn, iid).summary == "a\tb\nc"
+
+
+# RV-T31 (RV-CR-01): text that other modules accepted cannot reach a terminal through the export
+def test_export_replaces_control_characters(rv, conn, team, clock):
+    iid = incident(conn, team, clock)
+    nasty = "hi \x1b[2J\x1b[31mRED\x07 \u202ereversed\u2028 sep\x00 end\tkept"
+    tl.post_update(conn, team["riya"], iid, nasty, now=clock)
+    ActionService(conn, now=clock).create_action(team["riya"], iid, nasty)
+    text = rv.export_text(iid)
+    for ch in ("\x1b", "\x07", "\x00", "\u202e", "\u2028"):
+        assert ch not in text, repr(ch)
+    assert "hi ?[2J?[31mRED? ?reversed? sep? end\tkept" in text           # replaced one for one; the tab is kept
+    assert "[open] hi ?[2J" in text
